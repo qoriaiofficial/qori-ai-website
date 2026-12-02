@@ -1,0 +1,70 @@
+---
+layout: base
+---
+{%- assign fecha_meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
+{%- assign mes = page.date | date: "%-m" | minus: 1 -%}
+<article class="max-w-3xl mx-auto px-4 md:px-8">
+    <a href="/noticias/" class="inline-flex items-center gap-2 text-xs md:text-sm text-text-secondary hover:text-gold-highlight transition mb-6 md:mb-8">← Todas las noticias</a>
+
+    <header class="mb-8 md:mb-10">
+        <span class="eyebrow-gold">Noticias de IA</span>
+        <h1 class="text-3xl md:text-5xl font-['Playfair_Display'] font-normal tracking-tight leading-tight text-white mt-3 mb-4 md:mb-5">{{ page.title }}</h1>
+        {%- if page.description %}
+        <p class="text-text-secondary text-base md:text-xl font-light leading-relaxed mb-5">{{ page.description }}</p>
+        {%- endif %}
+        <p class="text-xs md:text-sm text-text-secondary">
+            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} de {{ fecha_meses[mes] }} de {{ page.date | date: "%Y" }}</time>
+            <span aria-hidden="true"> · </span><span>{{ page.author | default: "Equipo QORI AI" }}</span>
+        </p>
+    </header>
+
+    {%- if page.image %}
+    <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" width="1200" height="675"
+         class="w-full h-auto rounded-2xl md:rounded-3xl border border-white/10 mb-10 md:mb-12" decoding="async">
+    {%- endif %}
+
+    <section class="mb-10 md:mb-12">
+        <h2 class="text-xl md:text-2xl font-bold text-white mb-4">Qué pasó</h2>
+        <div class="qori-prose">{{ content }}</div>
+    </section>
+
+    {%- if page.que_significa %}
+    <section class="glass-panel rounded-2xl md:rounded-3xl p-6 md:p-8 border-l-2 border-l-gold-highlight">
+        <h2 class="text-xl md:text-2xl font-bold text-gold-highlight mb-4">Qué significa para tu negocio</h2>
+        <div class="qori-prose">{{ page.que_significa | markdownify }}</div>
+    </section>
+    {%- endif %}
+
+{% include oro-box.html placement="articulo" %}
+
+    {%- if page.fuente_url %}
+    <p class="text-sm text-text-secondary mb-3">
+        Fuente: <a href="{{ page.fuente_url }}" target="_blank" rel="noopener nofollow" class="text-gold-highlight underline underline-offset-4 hover:text-white transition">{{ page.fuente_nombre | default: page.fuente_url }}</a>{% if page.fuente_2_url %} · <a href="{{ page.fuente_2_url }}" target="_blank" rel="noopener nofollow" class="text-gold-highlight underline underline-offset-4 hover:text-white transition">{{ page.fuente_2_nombre | default: page.fuente_2_url }}</a>{% endif %}
+    </p>
+    {%- endif %}
+    <p class="text-sm text-text-secondary italic">Creado por personas, potenciado con IA.</p>
+</article>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page.description | default: "" | jsonify }},
+    {%- if page.image %}
+    "image": [{{ page.image | absolute_url | jsonify }}],
+    {%- endif %}
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+    "inLanguage": "es-PE",
+    "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+    "author": { "@type": "Organization", "name": "Equipo QORI AI", "url": "https://universoqoriia.com" },
+    "publisher": {
+        "@type": "Organization",
+        "name": "QORI AI",
+        "url": "https://universoqoriia.com",
+        "logo": { "@type": "ImageObject", "url": "https://universoqoriia.com/logo.png" }
+    }{% if page.fuente_url %},
+    "isBasedOn": {% if page.fuente_2_url %}[{{ page.fuente_url | jsonify }}, {{ page.fuente_2_url | jsonify }}]{% else %}{{ page.fuente_url | jsonify }}{% endif %}{% endif %}
+}
+</script>

@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -5,4 +8,28 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://universoqoriia.com/noticias/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://universoqoriia.com/newsletter/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+{%- for post in site.posts %}
+  <url>
+    <loc>{{ post.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
+    <priority>0.6</priority>
+  </url>
+{%- endfor %}
+{%- for ed in site.ediciones %}
+  <url>
+    <loc>{{ ed.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ ed.date | date_to_xmlschema }}</lastmod>
+    <priority>0.4</priority>
+  </url>
+{%- endfor %}
 </urlset>

@@ -1144,7 +1144,8 @@
                 <a href="#qoribot" class="hover:text-white transition">QoriBot</a>
                 <a href="#method" class="hover:text-white transition">Método</a>
                 <a href="#recursos" class="hover:text-white transition">Recursos</a>
-                <a href="#cursos" class="hover:text-white transition">Cursos</a>
+                <a href="/noticias/" class="hover:text-white transition">Noticias</a>
+                <a href="#recursos" class="hover:text-white transition">Cursos</a>
                 <a href="#comunidad" class="hover:text-white transition">Comunidad</a>
                 <!-- NUEVO ENLACE MANIFIESTO -->
                 <a href="javascript:void(0)" onclick="openModal('modal-manifiesto')" class="hover:text-white transition">Manifiesto</a>
@@ -1168,7 +1169,8 @@
         <a href="#qoribot" onclick="closeMobileNav()">QoriBot</a>
         <a href="#method" onclick="closeMobileNav()">Método</a>
         <a href="#recursos" onclick="closeMobileNav()">Recursos</a>
-        <a href="#cursos" onclick="closeMobileNav()">Cursos</a>
+        <a href="/noticias/" onclick="closeMobileNav()">Noticias</a>
+        <a href="#recursos" onclick="closeMobileNav()">Cursos</a>
         <a href="#comunidad" onclick="closeMobileNav()">Comunidad</a>
         <a href="javascript:void(0)" onclick="closeMobileNav(); openModal('modal-manifiesto');">Manifiesto</a>
     </div>
@@ -1893,6 +1895,29 @@
     </section>
 
     <!-- SECTION 9: MEMBERSHIP / SALES -->
+    <!-- EL ORO DE LA SEMANA: newsletter semanal (misma lista de Brevo).
+         El formulario lo maneja /assets/js/qori.js; no lleva action de sibforms
+         para que el script del formulario de cierre (#newsletter) siga
+         encontrando el suyo con form[action*="sibforms.com"]. -->
+    <section id="oro-de-la-semana" class="py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="text-gold-highlight text-xs md:text-sm font-bold uppercase tracking-widest">Newsletter semanal</span>
+            <h2 class="text-3xl md:text-6xl font-['Playfair_Display'] font-normal tracking-tight text-white mt-3 mb-4 md:mb-6">El Oro de la Semana</h2>
+            <p class="text-text-secondary text-sm md:text-lg mb-8 md:mb-10">Cada viernes, solo lo que vale oro.</p>
+            <form class="oro-form flex flex-col sm:flex-row sm:flex-wrap gap-3 max-w-lg mx-auto w-full" method="post" data-endpoint="https://d9968807.sibforms.com/serve/MUIFAHTD7AOP46mdHNhl5pkmffieZVgMOpLhPbPvAR1pTQGS9W2hP9GyUc_5UoT5xntNUrHr-gYPlfuMEq3KTzhL3WPoaKP7EgcJ0zutoJg0iNeRS2YO2mjK6bz_CmzbVVJ6pyJh7sfQr-KBZBixkRaP9bcT152sBqn2hM6SCR0DCxq-Ir246SgLwnEG8bKyj0pcPTiGJS9UZOLaew==" data-placement="inicio">
+                <label class="sr-only" for="oro-email-inicio">Tu correo</label>
+                <input id="oro-email-inicio" type="email" name="EMAIL" required autocomplete="email" placeholder="Ingresa tu correo" class="flex-1 bg-bg-secondary border border-white/10 px-4 md:px-6 py-3 md:py-4 rounded-full text-sm md:text-white placeholder-gray-500 focus:outline-none focus:border-gold-highlight transition">
+                <button type="submit" class="bg-gold-highlight text-black px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-sm md:text-base hover:bg-white transition glow-gold whitespace-nowrap text-center">
+                    Suscribirme
+                </button>
+                <input type="text" name="email_address_check" value="" class="input--hidden">
+                <p class="oro-msg empty:hidden w-full text-center text-xs md:text-sm" role="status"></p>
+            </form>
+            <a href="/newsletter/" class="inline-block mt-6 md:mt-8 text-xs md:text-sm text-text-secondary hover:text-gold-highlight underline underline-offset-4 transition">Qué incluye y ediciones anteriores</a>
+        </div>
+        <script src="/assets/js/qori.js" defer></script>
+    </section>
+
     <section id="membresia" class="py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-secondary">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-10 md:mb-20 reveal">
@@ -3701,6 +3726,28 @@
             });
             qTT('Download');
         });
+    </script>
+    <script>
+        // Enlaces directos a los modales legales (p. ej. /#libro desde /noticias/).
+        (function () {
+            var abrir = {
+                libro: function () { openLibroReclamaciones(); },
+                terminos: function () { openModal('modal-terminos'); },
+                privacidad: function () { openModal('modal-privacidad'); },
+                cookies: function () { openModal('modal-cookies'); },
+                reembolsos: function () { openModal('modal-reembolsos'); },
+                manifiesto: function () { openModal('modal-manifiesto'); }
+            };
+            function abrirDesdeHash() {
+                var fn = abrir[location.hash.slice(1)];
+                if (!fn) return;
+                fn();
+                // Quitar el hash para que el mismo enlace vuelva a funcionar.
+                history.replaceState(null, '', location.pathname + location.search);
+            }
+            abrirDesdeHash();
+            window.addEventListener('hashchange', abrirDesdeHash);
+        })();
     </script>
 </body>
 </html>

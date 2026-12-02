@@ -1,0 +1,40 @@
+# Jekyll (GitHub Pages). index.html NO lleva front matter: Jekyll lo copia
+# tal cual, sin pasar por Liquid, para no tocar los scripts de checkout.
+title: QORI AI
+description: Noticias de Inteligencia Artificial explicadas para tu negocio, por el Equipo QORI AI.
+url: https://universoqoriia.com
+lang: es
+locale: es_PE
+timezone: America/Lima
+logo: /logo.png
+
+# Noticias = posts de Jekyll (carpeta _posts, que llena Decap CMS).
+permalink: /noticias/:title/
+
+collections:
+  ediciones:
+    output: true
+    permalink: /newsletter/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: noticia, author: Equipo QORI AI }
+  - scope: { path: "", type: ediciones }
+    values: { layout: edicion }
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: noticias/feed.xml
+  posts_limit: 30
+
+# Endpoint del formulario de Brevo (misma lista que el resto del sitio).
+brevo_form: https://d9968807.sibforms.com/serve/MUIFAHTD7AOP46mdHNhl5pkmffieZVgMOpLhPbPvAR1pTQGS9W2hP9GyUc_5UoT5xntNUrHr-gYPlfuMEq3KTzhL3WPoaKP7EgcJ0zutoJg0iNeRS2YO2mjK6bz_CmzbVVJ6pyJh7sfQr-KBZBixkRaP9bcT152sBqn2hM6SCR0DCxq-Ir246SgLwnEG8bKyj0pcPTiGJS9UZOLaew==
+
+exclude:
+  - README.md
+  - .github/
+  - astra/
+  - checkout-site/
+  - source-docx/

@@ -1,0 +1,179 @@
+/* Estilos compartidos de las páginas Jekyll (Noticias, Newsletter).
+   Las reglas de marca están copiadas tal cual del <style> de index.html. */
+        html { scroll-padding-top: 80px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        .inca-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L37.5 15H22.5L30 0ZM0 15L15 22.5V7.5L0 15ZM60 15L45 22.5V7.5L60 15ZM30 60L22.5 45H37.5L30 60Z' fill='none' stroke='%23ffffff' stroke-opacity='0.02' stroke-width='1'/%3E%3C/svg%3E");
+        }
+        .glass-panel {
+            background-color: #0D0D0D;
+            background-image: linear-gradient(180deg, #101010 0%, #0B0B0B 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.75),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+        /* (D) Los glows se proyectan hacia abajo en lugar de rodear el
+           elemento: mantienen el halo de color y ganan elevacion. */
+        .glow-gold { box-shadow: 0 22px 60px -20px rgba(244, 211, 94, 0.35), 0 0 40px rgba(244, 211, 94, 0.2); }
+        .glow-blue { box-shadow: 0 22px 60px -20px rgba(51, 207, 255, 0.35), 0 0 40px rgba(51, 207, 255, 0.2); }
+        /* box-shadow no se acumula entre reglas: sin esto, .glow-* pisaria
+           por completo la profundidad de .glass-panel. Estas variantes
+           combinan ambas sombras para los paneles que llevan glow. */
+        .glass-panel.glow-gold {
+            box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.75),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+                        0 22px 60px -20px rgba(244, 211, 94, 0.35),
+                        0 0 40px rgba(244, 211, 94, 0.2);
+        }
+
+        #mobile-nav {
+            display: none;
+            position: fixed;
+            top: 65px;
+            right: 16px;
+            width: 220px;
+            z-index: 49;
+            background: rgba(13, 13, 13, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 6px;
+            padding: 8px;
+            box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.8);
+        }
+        #mobile-nav.open { display: flex; flex-direction: column; }
+        #mobile-nav a {
+            display: block;
+            padding: 13px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #B8B8B8;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: color .25s ease, background .25s ease;
+        }
+        #mobile-nav a:hover,
+        #mobile-nav a:focus-visible {
+            color: #FFFFFF;
+            background: rgba(212, 175, 55, 0.10);
+        }
+        #nav-toggle .nav-icon-close { display: none; }
+        #nav-toggle.open .nav-icon-open { display: none; }
+        #nav-toggle.open .nav-icon-close { display: block; }
+        /* Red de seguridad: si se cruza el breakpoint con el menu
+           abierto, el panel no puede quedarse visible en escritorio. */
+        @media (min-width: 1024px) {
+            #mobile-nav { display: none !important; }
+        }
+
+
+        .lr-aviso {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto 28px;
+            padding: 14px 18px;
+            background: #FFD100;
+            color: #000000;
+            border: 2px solid #000000;
+            border-radius: 6px;
+            text-align: left;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            transition: filter .25s ease, transform .25s ease;
+        }
+        .lr-aviso:hover { filter: brightness(1.06); transform: translateY(-2px); }
+        .lr-aviso:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+        .lr-aviso svg { flex-shrink: 0; color: #000000; }
+        .lr-aviso-txt { display: flex; flex-direction: column; gap: 3px; }
+        .lr-aviso-titulo {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+        .lr-aviso-legal { font-size: 9.5px; line-height: 1.45; font-weight: 600; }
+        a.lr-aviso { text-decoration: none; }
+        @media (max-width: 760px) {
+            .lr-aviso { flex-direction: row; gap: 11px; padding: 12px 14px; }
+            .lr-aviso-titulo { font-size: 11.5px; }
+            .lr-aviso-legal { font-size: 8.5px; }
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            pointer-events: none;
+            opacity: .028;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.8' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+        }
+
+
+        .logo-blend {
+            mix-blend-mode: screen;
+            filter: brightness(1.1);
+        }
+
+        /* Estilo de Botón Secundario (Outline) */
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(244, 211, 94, 0.5);
+            color: #F4D35E;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: #F4D35E;
+            color: #050505;
+        }
+
+/* ===== Nuevo: artículos y newsletter ===== */
+.qori-prose { color: #D6D6D6; font-size: 1rem; line-height: 1.75; }
+.qori-prose p { margin: 0 0 1em; }
+.qori-prose a { color: #F4D35E; text-decoration: underline; text-underline-offset: 3px; }
+.qori-prose ul, .qori-prose ol { margin: 0 0 1em 1.25em; }
+.qori-prose ul { list-style: disc; }
+.qori-prose ol { list-style: decimal; }
+.qori-prose li { margin: .35em 0; }
+.qori-prose strong { color: #FFFFFF; }
+.qori-prose h2, .qori-prose h3 { color: #FFFFFF; font-weight: 700; margin: 1.4em 0 .5em; }
+@media (min-width: 768px) { .qori-prose { font-size: 1.0625rem; } }
+
+.eyebrow-gold { color: #F4D35E; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+
+/* Banner dorado del newsletter */
+.oro-banner {
+    background: linear-gradient(135deg, #F4D35E 0%, #D4AF37 100%);
+    color: #050505;
+    box-shadow: 0 22px 60px -20px rgba(244, 211, 94, 0.35);
+}
+.oro-banner .oro-input {
+    background: #FFFFFF; color: #050505; border: 1px solid rgba(0,0,0,.15);
+}
+.oro-banner .oro-input::placeholder { color: #6B6B6B; }
+.oro-banner .oro-btn { background: #050505; color: #F4D35E; }
+.oro-banner .oro-btn:hover { background: #1A1A1A; }
+.oro-banner .oro-msg.ok { color: #0B4D2A; }
+.oro-banner .oro-msg.err { color: #8B0000; }
+
+/* Formularios del newsletter en fondo oscuro */
+.oro-input { background: #0D0D0D; color: #FFFFFF; border: 1px solid rgba(255,255,255,.1); }
+.oro-input::placeholder { color: #6B7280; }
+.oro-input:focus { outline: none; border-color: #F4D35E; }
+.oro-btn { background: #F4D35E; color: #050505; }
+.oro-btn:hover { background: #FFFFFF; }
+.oro-btn:disabled { opacity: .7; cursor: wait; }
+.oro-msg:empty { display: none; }
+.oro-msg.ok { color: #3DDC84; }
+.oro-msg.err { color: #EF4444; }
+.input--hidden { display: none !important; }
