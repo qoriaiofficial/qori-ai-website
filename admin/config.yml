@@ -68,6 +68,12 @@ collections:
         label: "Fuente: enlace"
         widget: string
         pattern: ['^https?://\S+$', "Debe ser un enlace que empiece por https://"]
+      - { name: fuente_2_nombre, label: "Segunda fuente: nombre (opcional)", widget: string, required: false }
+      - name: fuente_2_url
+        label: "Segunda fuente: enlace (opcional)"
+        widget: string
+        required: false
+        pattern: ['^https?://\S+$', "Debe ser un enlace que empiece por https://"]
 
   - name: ediciones
     label: Ediciones del newsletter

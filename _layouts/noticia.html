@@ -39,7 +39,7 @@ layout: base
 
     {%- if page.fuente_url %}
     <p class="text-sm text-text-secondary mb-3">
-        Fuente: <a href="{{ page.fuente_url }}" target="_blank" rel="noopener nofollow" class="text-gold-highlight underline underline-offset-4 hover:text-white transition">{{ page.fuente_nombre | default: page.fuente_url }}</a>
+        Fuente: <a href="{{ page.fuente_url }}" target="_blank" rel="noopener nofollow" class="text-gold-highlight underline underline-offset-4 hover:text-white transition">{{ page.fuente_nombre | default: page.fuente_url }}</a>{% if page.fuente_2_url %} · <a href="{{ page.fuente_2_url }}" target="_blank" rel="noopener nofollow" class="text-gold-highlight underline underline-offset-4 hover:text-white transition">{{ page.fuente_2_nombre | default: page.fuente_2_url }}</a>{% endif %}
     </p>
     {%- endif %}
     <p class="text-sm text-text-secondary italic">Creado por personas, potenciado con IA.</p>
@@ -65,6 +65,6 @@ layout: base
         "url": "https://universoqoriia.com",
         "logo": { "@type": "ImageObject", "url": "https://universoqoriia.com/logo.png" }
     }{% if page.fuente_url %},
-    "isBasedOn": {{ page.fuente_url | jsonify }}{% endif %}
+    "isBasedOn": {% if page.fuente_2_url %}[{{ page.fuente_url | jsonify }}, {{ page.fuente_2_url | jsonify }}]{% else %}{{ page.fuente_url | jsonify }}{% endif %}{% endif %}
 }
 </script>
