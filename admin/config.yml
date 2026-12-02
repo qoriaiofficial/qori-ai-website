@@ -25,10 +25,14 @@ logo_url: https://qoriaiofficial.github.io/Downloads/qori%20ia%20logo%20web.png
 
 media_folder: assets/uploads
 public_folder: /assets/uploads
-media_library:
-  name: default
-  config:
-    max_file_size: 512000   # el panel ya comprime a ~200 KB; esto es solo un tope
+# Compresión automática al subir (función nativa de Decap 3.18): JPEG, máx. 1400 px
+# de ancho, calidad 70, sin metadatos. Una foto típica queda en ~100-200 KB.
+media_processing:
+  enabled: true
+  format: { enabled: true, default: jpeg }
+  quality: 70
+  width: 1400
+  strip_metadata: true
 
 slug:
   encoding: ascii
@@ -56,7 +60,7 @@ collections:
         label: Imagen
         widget: image
         choose_url: false
-        hint: "Se comprime automáticamente a ~200 KB al subirla. Formato horizontal (16:9) se ve mejor."
+        hint: "Se comprime automáticamente al subirla (JPEG, ~200 KB). Formato horizontal (16:9) se ve mejor."
       - { name: body, label: Qué pasó, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
       - { name: que_significa, label: Qué significa para tu negocio, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
       - { name: fuente_nombre, label: "Fuente: nombre", widget: string, hint: "Ej.: Reuters, The Verge, blog oficial de OpenAI" }
