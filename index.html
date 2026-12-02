@@ -1216,6 +1216,22 @@
         </div>
     </section>
 
+    <!-- Banda El Oro de la Semana: mismo formulario de Brevo que #oro-de-la-semana
+         (misma lista, doble opt-in, honeypot). Lo maneja /assets/js/qori.js. -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+    <section id="oro-banda" aria-label="Newsletter El Oro de la Semana" class="bg-black border-y border-gold-primary/70 px-4 md:px-8 py-5 md:py-6">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+            <p class="text-sm md:text-base text-text-secondary text-center lg:text-left lg:flex-1"><span class="font-['Cinzel'] font-semibold text-gold-highlight tracking-wide">El Oro de la Semana</span> · Lo más importante de la IA y la tecnología, cada viernes en tu correo. Gratis.</p>
+            <form class="oro-form flex flex-col sm:flex-row sm:flex-wrap gap-3 w-full lg:w-auto lg:flex-1 lg:max-w-md" method="post" data-endpoint="https://d9968807.sibforms.com/serve/MUIFAHTD7AOP46mdHNhl5pkmffieZVgMOpLhPbPvAR1pTQGS9W2hP9GyUc_5UoT5xntNUrHr-gYPlfuMEq3KTzhL3WPoaKP7EgcJ0zutoJg0iNeRS2YO2mjK6bz_CmzbVVJ6pyJh7sfQr-KBZBixkRaP9bcT152sBqn2hM6SCR0DCxq-Ir246SgLwnEG8bKyj0pcPTiGJS9UZOLaew==" data-placement="inicio_banda">
+                <label class="sr-only" for="oro-email-banda">Tu correo</label>
+                <input id="oro-email-banda" type="email" name="EMAIL" required autocomplete="email" placeholder="Ingresa tu correo" class="flex-1 min-w-0 bg-bg-secondary border border-white/10 px-5 py-3 rounded-full text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-highlight transition">
+                <button type="submit" class="bg-gold-highlight text-black px-6 py-3 rounded-full font-semibold text-sm hover:bg-white transition whitespace-nowrap text-center">Suscríbete</button>
+                <input type="text" name="email_address_check" value="" class="input--hidden">
+                <p class="oro-msg empty:hidden w-full text-center lg:text-left text-xs md:text-sm" role="status"></p>
+            </form>
+        </div>
+    </section>
+
     <!-- SECTION 2: MEET QORIBOT -->
     <section id="qoribot" class="relative min-h-screen flex items-center py-20 md:py-32 px-4 md:px-8 overflow-hidden">
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-ai-blue/5 blur-[150px] rounded-full"></div>
