@@ -1,0 +1,15 @@
+---
+layout: base
+---
+{%- assign fecha_meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
+{%- assign mes = page.date | date: "%-m" | minus: 1 -%}
+<article class="max-w-3xl mx-auto px-4 md:px-8">
+    <a href="/newsletter/" class="inline-flex items-center gap-2 text-xs md:text-sm text-text-secondary hover:text-gold-highlight transition mb-6 md:mb-8">← El Oro de la Semana</a>
+    <header class="mb-8 md:mb-10">
+        <span class="eyebrow-gold">El Oro de la Semana</span>
+        <h1 class="text-3xl md:text-5xl font-['Playfair_Display'] font-normal tracking-tight leading-tight text-white mt-3 mb-4">{{ page.title }}</h1>
+        <time datetime="{{ page.date | date_to_xmlschema }}" class="text-xs md:text-sm text-text-secondary">{{ page.date | date: "%-d" }} de {{ fecha_meses[mes] }} de {{ page.date | date: "%Y" }}</time>
+    </header>
+    <div class="qori-prose">{{ content }}</div>
+{% include oro-box.html placement="edicion" %}
+</article>

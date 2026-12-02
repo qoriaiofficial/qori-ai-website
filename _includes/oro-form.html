@@ -1,0 +1,16 @@
+{%- comment -%}
+  Formulario "El Oro de la Semana": misma lista de Brevo que el resto del sitio
+  (doble opt-in). Lo maneja /assets/js/qori.js. Parámetros:
+    placement = noticias_banner | articulo | edicion | newsletter_pagina | inicio  (para GA4)
+{%- endcomment -%}
+<form class="oro-form flex flex-col sm:flex-row sm:flex-wrap gap-3 w-full" method="post"
+      data-endpoint="{{ site.brevo_form }}" data-placement="{{ include.placement }}">
+    <label class="sr-only" for="oro-email-{{ include.placement }}">Tu correo</label>
+    <input id="oro-email-{{ include.placement }}" type="email" name="EMAIL" required autocomplete="email" placeholder="Ingresa tu correo"
+           class="oro-input flex-1 min-w-0 px-4 md:px-6 py-3 md:py-4 rounded-full text-sm transition">
+    <button type="submit" class="oro-btn px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-sm md:text-base transition whitespace-nowrap">
+        Suscribirme
+    </button>
+    <input type="text" name="email_address_check" value="" class="input--hidden">
+    <p class="oro-msg w-full text-xs md:text-sm font-medium" role="status"></p>
+</form>

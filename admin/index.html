@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>QORI AI · Panel de contenido</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url">
+    <script>
+    /* Compresión de imágenes antes de subirlas.
+       Decap no comprime: solo puede rechazar archivos grandes. Este listener
+       intercepta el selector de archivos del panel (fase de captura, antes que
+       Decap), reduce la imagen a ~200 KB como máximo (JPEG, máx. 1600 px de ancho)
+       y vuelve a lanzar el evento con el archivo ya comprimido. */
+    (function () {
+        var TARGET = 200 * 1024;
+        var WIDTHS = [1600, 1400, 1200, 1000, 800];
+        var QUALITIES = [0.82, 0.74, 0.66, 0.58, 0.5];
+
+        function toBlob(canvas, q) {
+            return new Promise(function (res) { canvas.toBlob(res, 'image/jpeg', q); });
+        }
+
+        async function compress(file) {
+            if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+            var bmp;
+            try { bmp = await createImageBitmap(file); } catch (e) { return file; }
+            if (file.type === 'image/jpeg' && file.size <= TARGET && bmp.width <= WIDTHS[0]) return file;
+            var best = null;
+            for (var w = 0; w < WIDTHS.length; w++) {
+                var width = Math.min(bmp.width, WIDTHS[w]);
+                var height = Math.round(bmp.height * width / bmp.width);
+                var canvas = document.createElement('canvas');
+                canvas.width = width; canvas.height = height;
+                var ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#050505';                 // fondo para PNG con transparencia
+                ctx.fillRect(0, 0, width, height);
+                ctx.drawImage(bmp, 0, 0, width, height);
+                for (var q = 0; q < QUALITIES.length; q++) {
+                    var blob = await toBlob(canvas, QUALITIES[q]);
+                    if (!blob) continue;
+                    best = blob;
+                    if (blob.size <= TARGET) break;
+                }
+                if (best && best.size <= TARGET) break;
+                if (width < WIDTHS[w]) break;              // la imagen ya era más pequeña
+            }
+            if (!best || best.size >= file.size) return file;
+            var name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+            return new File([best], name, { type: 'image/jpeg', lastModified: Date.now() });
+        }
+
+        document.addEventListener('change', async function (e) {
+            var input = e.target;
+            if (!(input instanceof HTMLInputElement) || input.type !== 'file' || input.__qoriComprimido) return;
+            var files = Array.prototype.slice.call(input.files || []);
+            if (!files.some(function (f) { return /^image\/(jpeg|png|webp)$/.test(f.type); })) return;
+            e.stopImmediatePropagation();
+            e.stopPropagation();
+            var out = await Promise.all(files.map(compress));
+            var dt = new DataTransfer();
+            out.forEach(function (f) { dt.items.add(f); });
+            input.files = dt.files;
+            input.__qoriComprimido = true;
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+            input.__qoriComprimido = false;
+        }, true);
+    })();
+    </script>
+</head>
+<body>
+    <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
+</body>
+</html>

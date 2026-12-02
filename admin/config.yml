@@ -1,0 +1,80 @@
+# Decap CMS: panel de Noticias y Ediciones del newsletter.
+# Inicio de sesión con GitHub (cuenta qoriaiofficial) a través del Worker
+# qori-decap-oauth. Cada publicación es un commit en la rama main.
+locale: es
+
+backend:
+  name: github
+  repo: qoriaiofficial/qori-ai-website
+  branch: main
+  base_url: https://qori-decap-oauth.qoriaiofficial.workers.dev
+  auth_endpoint: auth
+  commit_messages:
+    create: 'Noticias: crear {{collection}} "{{slug}}"'
+    update: 'Noticias: actualizar {{collection}} "{{slug}}"'
+    delete: 'Noticias: borrar {{collection}} "{{slug}}"'
+    uploadMedia: 'Noticias: subir imagen "{{path}}"'
+    deleteMedia: 'Noticias: borrar imagen "{{path}}"'
+
+# Solo se usa en localhost (pruebas con decap-server); en el sitio real no tiene efecto.
+local_backend: true
+
+site_url: https://universoqoriia.com
+display_url: https://universoqoriia.com/noticias/
+logo_url: https://qoriaiofficial.github.io/Downloads/qori%20ia%20logo%20web.png
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+media_library:
+  name: default
+  config:
+    max_file_size: 512000   # el panel ya comprime a ~200 KB; esto es solo un tope
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: noticias
+    label: Noticias
+    label_singular: Noticia
+    folder: _posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "noticias/{{slug}}/"
+    summary: "{{title}} · {{day}}/{{month}}/{{year}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: date, label: Fecha, widget: datetime }
+      - name: description
+        label: Resumen
+        widget: text
+        hint: "1 o 2 frases. Aparece en la lista de noticias, en Google y al compartir en redes (ideal: menos de 160 caracteres)."
+      - name: image
+        label: Imagen
+        widget: image
+        choose_url: false
+        hint: "Se comprime automáticamente a ~200 KB al subirla. Formato horizontal (16:9) se ve mejor."
+      - { name: body, label: Qué pasó, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
+      - { name: que_significa, label: Qué significa para tu negocio, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
+      - { name: fuente_nombre, label: "Fuente: nombre", widget: string, hint: "Ej.: Reuters, The Verge, blog oficial de OpenAI" }
+      - name: fuente_url
+        label: "Fuente: enlace"
+        widget: string
+        pattern: ['^https?://\S+$', "Debe ser un enlace que empiece por https://"]
+
+  - name: ediciones
+    label: Ediciones del newsletter
+    label_singular: Edición
+    folder: _ediciones
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} · {{day}}/{{month}}/{{year}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Título, widget: string, hint: "Ej.: El Oro de la Semana #1" }
+      - { name: date, label: Fecha de envío, widget: datetime }
+      - { name: description, label: Resumen, widget: text, required: false }
+      - { name: body, label: Contenido, widget: markdown }
