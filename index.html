@@ -1145,7 +1145,7 @@
                 <a href="#method" class="hover:text-white transition">Método</a>
                 <a href="#recursos" class="hover:text-white transition">Recursos</a>
                 <a href="/noticias/" class="hover:text-white transition">Noticias</a>
-                <a href="#cursos" class="hover:text-white transition">Cursos</a>
+                <a href="#recursos" class="hover:text-white transition">Cursos</a>
                 <a href="#comunidad" class="hover:text-white transition">Comunidad</a>
                 <!-- NUEVO ENLACE MANIFIESTO -->
                 <a href="javascript:void(0)" onclick="openModal('modal-manifiesto')" class="hover:text-white transition">Manifiesto</a>
@@ -1170,7 +1170,7 @@
         <a href="#method" onclick="closeMobileNav()">Método</a>
         <a href="#recursos" onclick="closeMobileNav()">Recursos</a>
         <a href="/noticias/" onclick="closeMobileNav()">Noticias</a>
-        <a href="#cursos" onclick="closeMobileNav()">Cursos</a>
+        <a href="#recursos" onclick="closeMobileNav()">Cursos</a>
         <a href="#comunidad" onclick="closeMobileNav()">Comunidad</a>
         <a href="javascript:void(0)" onclick="closeMobileNav(); openModal('modal-manifiesto');">Manifiesto</a>
     </div>
@@ -3726,6 +3726,28 @@
             });
             qTT('Download');
         });
+    </script>
+    <script>
+        // Enlaces directos a los modales legales (p. ej. /#libro desde /noticias/).
+        (function () {
+            var abrir = {
+                libro: function () { openLibroReclamaciones(); },
+                terminos: function () { openModal('modal-terminos'); },
+                privacidad: function () { openModal('modal-privacidad'); },
+                cookies: function () { openModal('modal-cookies'); },
+                reembolsos: function () { openModal('modal-reembolsos'); },
+                manifiesto: function () { openModal('modal-manifiesto'); }
+            };
+            function abrirDesdeHash() {
+                var fn = abrir[location.hash.slice(1)];
+                if (!fn) return;
+                fn();
+                // Quitar el hash para que el mismo enlace vuelva a funcionar.
+                history.replaceState(null, '', location.pathname + location.search);
+            }
+            abrirDesdeHash();
+            window.addEventListener('hashchange', abrirDesdeHash);
+        })();
     </script>
 </body>
 </html>

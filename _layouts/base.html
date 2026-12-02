@@ -62,8 +62,9 @@
                 <a href="/#method" class="hover:text-white transition">Método</a>
                 <a href="/#recursos" class="hover:text-white transition">Recursos</a>
                 <a href="/noticias/" class="{% if page.url contains '/noticias/' %}text-gold-highlight{% else %}hover:text-white{% endif %} transition">Noticias</a>
-                <a href="/#cursos" class="hover:text-white transition">Cursos</a>
+                <a href="/#recursos" class="hover:text-white transition">Cursos</a>
                 <a href="/#comunidad" class="hover:text-white transition">Comunidad</a>
+                <a href="/#manifiesto" class="hover:text-white transition">Manifiesto</a>
             </div>
             <a href="/#membresia" class="relative z-20 text-xs md:text-sm font-medium bg-gold-highlight text-black px-4 md:px-6 py-2 md:py-2.5 rounded-full hover:bg-white transition">
                 Explorar Gratis
@@ -82,8 +83,9 @@
         <a href="/#method">Método</a>
         <a href="/#recursos">Recursos</a>
         <a href="/noticias/">Noticias</a>
-        <a href="/#cursos">Cursos</a>
+        <a href="/#recursos">Cursos</a>
         <a href="/#comunidad">Comunidad</a>
+        <a href="/#manifiesto">Manifiesto</a>
     </div>
 
     <main class="pt-24 md:pt-32">
@@ -92,9 +94,9 @@
 
     <footer class="w-full bg-black border-t border-white/5 pt-12 pb-12 mt-16 md:mt-24">
         <div class="max-w-7xl mx-auto px-4 md:px-8">
-            <!-- Aviso del Libro de Reclamaciones (Anexo III). El libro virtual
-                 está en la página principal. -->
-            <a href="/" class="lr-aviso" aria-label="Ir al Libro de Reclamaciones en la página principal">
+            <!-- Aviso del Libro de Reclamaciones (Anexo III). /#libro abre el libro
+                 virtual en la página principal. -->
+            <a href="/#libro" class="lr-aviso" aria-label="Abrir el Libro de Reclamaciones">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.6 5.2 8.6 4.5 6 4.5c-.9 0-1.7.1-2.5.2v13c.8-.1 1.6-.2 2.5-.2 2.6 0 4.6.7 6 2 1.4-1.3 3.4-2 6-2 .9 0 1.7.1 2.5.2v-13c-.8-.1-1.6-.2-2.5-.2-2.6 0-4.6.7-6 2Z"/><path d="M12 6.5v12"/></svg>
                 <span class="lr-aviso-txt">
                     <span class="lr-aviso-titulo">Libro de Reclamaciones</span>
@@ -112,6 +114,10 @@
             <a href="https://www.tiktok.com/@universo_qori_ia" target="_blank" rel="noopener" class="text-xs md:text-sm text-text-secondary hover:text-white transition">TikTok</a>
             <a href="https://x.com/qoriaiofficial" target="_blank" rel="noopener" class="text-xs md:text-sm text-text-secondary hover:text-white transition">X</a>
             <a href="{{ '/noticias/feed.xml' | relative_url }}" class="text-xs md:text-sm text-text-secondary hover:text-white transition">RSS</a>
+            <a href="/#terminos" class="text-xs md:text-sm text-text-secondary hover:text-white transition">Términos y Condiciones</a>
+            <a href="/#privacidad" class="text-xs md:text-sm text-text-secondary hover:text-white transition">Privacidad</a>
+            <a href="/#cookies" class="text-xs md:text-sm text-text-secondary hover:text-white transition">Cookies</a>
+            <a href="/#reembolsos" class="text-xs md:text-sm text-text-secondary hover:text-white transition">Reembolsos</a>
         </div>
     </footer>
 
