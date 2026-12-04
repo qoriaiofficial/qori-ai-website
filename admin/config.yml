@@ -51,6 +51,7 @@ collections:
     sortable_fields: [date, title]
     fields:
       - { name: title, label: Título, widget: string }
+      - { name: etiqueta, label: "Etiqueta (opcional)", widget: string, required: false, hint: "Ej.: Estudio. Si se deja vacío, el artículo dice «Noticias de IA»." }
       - { name: date, label: Fecha, widget: datetime }
       - name: description
         label: Resumen
