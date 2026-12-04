@@ -1,6 +1,6 @@
 ---
 title: "QORI AI abre su preventa de Navidad: tazas, mouse pads y el Productivity Journal"
-date: "2026-12-02T17:00:00.000Z"
+date: "2026-12-02T15:00:00.000Z"
 description: "Hasta el lunes 7 de diciembre está abierta la preventa de Navidad QORI AI, con stickers de regalo en cada pedido y entregas en Lima y provincias."
 image: "/assets/uploads/preventa-navidad-qori-ai.jpg"
 que_significa: "Si buscas un regalo para tu equipo, tus clientes o para ti, son productos pensados para el trabajo diario: el journal para planificar 2027, la taza para el escritorio y el mouse pad para tus horas frente a la computadora. Para pedidos de varias unidades, escríbenos por WhatsApp y te enviamos una cotización. Imagen referencial."

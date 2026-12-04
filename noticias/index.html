@@ -35,6 +35,9 @@ description: "Las noticias de IA que importan, explicadas en simple: qué pasó 
             <img src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async" class="w-full aspect-[16/9] object-cover border-b border-white/5">
             {%- endif %}
             <div class="p-5 md:p-6 flex flex-col flex-1">
+                {%- if post.etiqueta %}
+                <span class="eyebrow-gold mb-1">{{ post.etiqueta }}</span>
+                {%- endif %}
                 <time datetime="{{ post.date | date_to_xmlschema }}" class="text-xs text-text-secondary mb-2">{{ post.date | date: "%-d" }} de {{ fecha_meses[mes] }} de {{ post.date | date: "%Y" }}</time>
                 <h2 class="text-lg md:text-xl font-bold text-white leading-snug mb-2 group-hover:text-gold-highlight transition">{{ post.title }}</h2>
                 {%- if post.description %}

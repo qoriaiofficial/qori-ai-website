@@ -1,6 +1,6 @@
 ---
 title: "Cyber Week 2026: la IA ya influye en una de cada cinco compras online"
-date: "2026-12-02T15:00:00.000Z"
+date: "2026-12-02T17:00:00.000Z"
 description: "Salesforce proyectó que la IA y los agentes de compra influirían en el 21 % de las ventas online de la Cyber Week en el mundo. Esta Navidad, tus clientes también le preguntan a la IA antes de comprar."
 image: "/assets/uploads/cyber-week-ia.jpg"
 que_significa: "Cada vez más clientes le preguntan a la IA qué comprar y dónde. Si tu negocio no tiene información clara en internet (productos, precios, horario, fotos y WhatsApp), es difícil que la IA te recomiende. Para esta Navidad: describe bien cada producto, pon el precio y responde rápido los mensajes."
