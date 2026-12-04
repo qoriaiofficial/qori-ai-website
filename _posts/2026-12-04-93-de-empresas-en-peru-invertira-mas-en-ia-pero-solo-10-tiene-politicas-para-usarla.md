@@ -1,5 +1,5 @@
 ---
-title: "93 % de empresas en Perú invertirá más en IA, pero solo 10 % tiene políticas para usarla"
+title: "93 % de empresas en Perú invertirá más en IA, pero solo 10 % tiene políticas para usarla"
 etiqueta: "Estudio"
 date: "2026-12-04T15:00:00.000Z"
 description: "Dos estudios de EY Perú muestran que las organizaciones peruanas siguen aumentando su inversión en datos e inteligencia artificial, aunque muy pocas tienen políticas aprobadas para usarla."
