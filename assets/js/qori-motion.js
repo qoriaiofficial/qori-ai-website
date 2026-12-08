@@ -1,14 +1,13 @@
 /* QORI AI motion layer (homepage only). Adds movement only: no layout, copy or image changes.
    Needs gsap.min.js + ScrollTrigger.min.js (3.12.5) loaded before this file.
-   Respects prefers-reduced-motion: the page stays exactly as it is today. */
+   Respects prefers-reduced-motion: the page stays exactly as it is today.
+   Desktop only: on screens <=760px nothing runs and the page stays exactly as it is today. */
 (function () {
   if (!window.gsap || !window.ScrollTrigger) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia && matchMedia('(max-width: 760px)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add('qm-on');
-  /* Phones (<=760px): only the header/hero intro and nav hide/show run. Scroll effects are skipped
-     to keep the main thread light on mobile; desktop keeps everything. */
-  var small = window.matchMedia && matchMedia('(max-width: 760px)').matches;
 
   /* Fix: Tailwind's "transition" class animates opacity/transform in CSS. That fights GSAP:
      ScrollTrigger.refresh() re-reads the end values mid-fade and records 0, leaving elements
@@ -28,10 +27,8 @@
   }
 
   /* Gold scroll progress line */
-  if (!small) {
-    var bar = document.createElement('div'); bar.id = 'qm-progress'; document.body.appendChild(bar);
-    gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
-  }
+  var bar = document.createElement('div'); bar.id = 'qm-progress'; document.body.appendChild(bar);
+  gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 
   /* ---------- HEADER ---------- */
   var nav = document.querySelector('nav');
@@ -86,17 +83,13 @@
       heroBtns.forEach(function (b) { b.classList.add('qm-shine'); setTimeout(function () { b.classList.remove('qm-shine'); }, 1100); });
       h1.innerHTML = original;
     });
-  /* The intro has set its start states: show the header and hero (hidden on phones by the qm-pre class from <head>). */
-  document.documentElement.classList.remove('qm-pre');
 
   /* Slow cinematic drift of the hero image after the intro */
 
-  /* Parallax: image moves slower than the page, copy eases away (desktop only) */
-  if (!small) {
+  /* Parallax: image moves slower than the page, copy eases away */
   gsap.to(hero.querySelector('.landscapes'), { yPercent: 12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to(hero.querySelector('.hero-copy'), { y: -60, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: hero, start: '35% top', end: 'bottom top', scrub: true } });
   gsap.to(hero.querySelector('.region-caption'), { y: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: '30% top', end: '80% top', scrub: true } });
-  }
 
   /* Nav: hides on scroll down, returns on scroll up */
   var lastY = 0;
@@ -107,8 +100,7 @@
     lastY = y;
   }, onLeaveBack: function () { nav.classList.remove('qm-hide'); } });
 
-  /* ---------- EXPERIENCE (desktop only) ---------- */
-  if (!small) {
+  /* ---------- EXPERIENCE ---------- */
   /* Newsletter band: text and form settle in when it comes into view */
   var band = document.getElementById('oro-banda');
   if (band) {
@@ -153,7 +145,6 @@
     if (img.closest('nav') || img.naturalWidth && img.naturalWidth < 200) return;
     gsap.fromTo(img, { y: 24 }, { y: -24, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  }
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
