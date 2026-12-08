@@ -1147,14 +1147,6 @@
         .input--hidden { display: none !important; }
     </style>
     <link rel="stylesheet" href="/assets/css/qori-motion.css">
-    <script>
-        // Capa de movimiento: oculta cabecera y hero hasta que arranca la entrada (max. 1 s). Solo si el movimiento esta permitido.
-        (function () {
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            var d = document.documentElement; d.classList.add('qm-pre');
-            setTimeout(function () { d.classList.remove('qm-pre'); }, 1000);
-        })();
-    </script>
 </head>
 <body class="bg-bg-primary inca-pattern">
 

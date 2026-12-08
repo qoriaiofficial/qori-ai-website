@@ -86,8 +86,6 @@
       heroBtns.forEach(function (b) { b.classList.add('qm-shine'); setTimeout(function () { b.classList.remove('qm-shine'); }, 1100); });
       h1.innerHTML = original;
     });
-  /* The intro has set its start states: show the header and hero (hidden by the qm-pre class from <head>). */
-  document.documentElement.classList.remove('qm-pre');
 
   /* Slow cinematic drift of the hero image after the intro */
 

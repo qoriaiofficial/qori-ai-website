@@ -18,8 +18,6 @@
 .qm-edge{position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#D4AF37 20%,#F4D35E 50%,#D4AF37 80%,transparent);transform:scaleX(0);transform-origin:center;pointer-events:none;opacity:.7}
 .glass-panel.qm-card{transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease,opacity 1.2s!important}
 .glass-panel.qm-card:hover{transform:translateY(-6px)!important;border-color:rgba(244,211,94,.45)!important;box-shadow:0 26px 60px -30px rgba(212,175,55,.55);background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(244,211,94,.10),transparent 60%),linear-gradient(180deg,#101010 0%,#0B0B0B 100%)}
-/* Until the intro starts (qori-motion.js), header and hero copy stay hidden so the final layout never flashes first. Set in <head> only when motion is allowed; a 1 s timeout there always shows them. */
-.qm-pre nav,.qm-pre #top .main{visibility:hidden}
 /* While GSAP animates an element, CSS transitions stay off (see calm() in qori-motion.js) */
 .qm-anim{transition:none!important}
 @media (prefers-reduced-motion: reduce){.qm-btn::before{display:none}}
