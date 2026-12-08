@@ -77,7 +77,7 @@
     .fromTo(scenery, { scale: 1.12 }, { scale: 1, duration: 3.2, ease: 'power2.out' }, 0)
     .from(hero.querySelectorAll('.scene-meta > *'), { y: 10, opacity: 0, duration: 0.8, stagger: 0.15 }, 0.4)
     .from(h1.querySelectorAll('.qm-ch'), { yPercent: 105, opacity: 0, rotateX: -75, transformOrigin: '50% 100%', duration: 0.95, stagger: 0.035 }, 0.55)
-    .from(hero.querySelector('.hero-copy p'), { y: 22, opacity: 0, duration: 0.9 }, '-=0.5')
+    .from(hero.querySelector('.hero-copy p'), { y: 22, opacity: 0, duration: 0.9 }, 0.6) // with the title letters, so the paragraph (largest text) paints early
     .from(calm(heroBtns), { y: 18, opacity: 0, duration: 0.7, stagger: 0.12, onComplete: settle }, '-=0.55')
     .from(hero.querySelector('.hero-footnote'), { opacity: 0, x: -12, duration: 0.7 }, '-=0.35')
     .from(hero.querySelector('.caption-rule'), { scaleX: 0, transformOrigin: 'left', duration: 0.8 }, '-=0.6')
