@@ -1,0 +1,23 @@
+/* QORI AI motion layer: homepage only */
+#qm-progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:60;background:linear-gradient(90deg,#8a6a2a,#F4D35E);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.qm-on nav{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.qm-on nav.qm-hide{transform:translateY(-105%)}
+.qm-ul{position:relative}
+.qm-ul::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:#F4D35E;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.qm-ul:hover::after{transform:scaleX(1)}
+.qm-w{display:inline-block;white-space:nowrap}
+.qm-ch{display:inline-block;will-change:transform}
+/* overflow:clip clips the shine like hidden but keeps the button text baseline, so lines around buttons keep their height (hidden is the fallback for old browsers) */
+.qm-btn{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.qm-btn::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+.qm-btn:hover::before,.qm-btn.qm-shine::before{animation:qmshine .9s ease}
+@keyframes qmshine{to{left:130%}}
+.qm-btn{transition:transform .25s ease,box-shadow .25s ease,background-color .2s,color .2s,border-color .2s}
+.qm-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(244,211,94,.55)}
+.qm-rel{position:relative}
+.qm-edge{position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#D4AF37 20%,#F4D35E 50%,#D4AF37 80%,transparent);transform:scaleX(0);transform-origin:center;pointer-events:none;opacity:.7}
+.glass-panel.qm-card{transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease,opacity 1.2s!important}
+.glass-panel.qm-card:hover{transform:translateY(-6px)!important;border-color:rgba(244,211,94,.45)!important;box-shadow:0 26px 60px -30px rgba(212,175,55,.55);background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(244,211,94,.10),transparent 60%),linear-gradient(180deg,#101010 0%,#0B0B0B 100%)}
+/* While GSAP animates an element, CSS transitions stay off (see calm() in qori-motion.js) */
+.qm-anim{transition:none!important}
+@media (prefers-reduced-motion: reduce){.qm-btn::before{display:none}}
