@@ -58,7 +58,6 @@
   }
   split(h1);
 
-  var sweep = document.createElement('div'); sweep.className = 'qm-sweep'; hero.appendChild(sweep);
   var heroBtns = hero.querySelectorAll('.hero-copy a');
   heroBtns.forEach(function (b) { b.classList.add('qm-btn'); });
 
@@ -77,11 +76,9 @@
     .from(hero.querySelector('.hero-footnote'), { opacity: 0, x: -12, duration: 0.7 }, '-=0.35')
     .from(hero.querySelector('.caption-rule'), { scaleX: 0, transformOrigin: 'left', duration: 0.8 }, '-=0.6')
     .from(hero.querySelectorAll('.region-caption > *:not(.caption-rule)'), { y: 14, opacity: 0, duration: 0.7, stagger: 0.1 }, '-=0.5')
-    .fromTo(sweep, { xPercent: -120, opacity: 1 }, { xPercent: 340, duration: 2.2, ease: 'power2.inOut', onComplete: function () { gsap.set(sweep, { opacity: 0 }); } }, 1.0)
     .add(function () {
       heroBtns.forEach(function (b) { b.classList.add('qm-shine'); setTimeout(function () { b.classList.remove('qm-shine'); }, 1100); });
       h1.innerHTML = original;
-      var e2 = h1.querySelector('em'); if (e2) e2.classList.add('qm-glint');
     });
 
   /* Slow cinematic drift of the hero image after the intro */
@@ -101,13 +98,9 @@
   }, onLeaveBack: function () { nav.classList.remove('qm-hide'); } });
 
   /* ---------- EXPERIENCE ---------- */
-  /* Newsletter band: gold light sweep each time it comes into view */
+  /* Newsletter band: text and form settle in when it comes into view */
   var band = document.getElementById('oro-banda');
   if (band) {
-    band.classList.add('qm-band');
-    var bs = document.createElement('div'); bs.className = 'qm-sweep qm-sweep-band'; band.appendChild(bs);
-    ScrollTrigger.create({ trigger: band, start: 'top 85%', onEnter: run, onEnterBack: run });
-    function run() { gsap.fromTo(bs, { xPercent: -120, opacity: 1 }, { xPercent: 300, duration: 1.8, ease: 'power2.inOut', onComplete: function () { gsap.set(bs, { opacity: 0 }); } }); }
     gsap.from(calm(band.querySelectorAll('p, form > *:not(.input--hidden):not(.oro-msg)')), { y: 16, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', onComplete: settle, scrollTrigger: { trigger: band, start: 'top 88%' } });
   }
 
