@@ -6,6 +6,9 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add('qm-on');
+  /* Phones (<=760px): only the header/hero intro and nav hide/show run. Scroll effects are skipped
+     to keep the main thread light on mobile; desktop keeps everything. */
+  var small = window.matchMedia && matchMedia('(max-width: 760px)').matches;
 
   /* Fix: Tailwind's "transition" class animates opacity/transform in CSS. That fights GSAP:
      ScrollTrigger.refresh() re-reads the end values mid-fade and records 0, leaving elements
@@ -25,8 +28,10 @@
   }
 
   /* Gold scroll progress line */
-  var bar = document.createElement('div'); bar.id = 'qm-progress'; document.body.appendChild(bar);
-  gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+  if (!small) {
+    var bar = document.createElement('div'); bar.id = 'qm-progress'; document.body.appendChild(bar);
+    gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+  }
 
   /* ---------- HEADER ---------- */
   var nav = document.querySelector('nav');
@@ -37,6 +42,7 @@
 
   var hero = document.getElementById('top');
   var land = hero.querySelector('.landscape');
+  var scenery = hero.querySelectorAll('.landscape, .hero-video'); // still image and, on desktop, the hero video zoom together
   var h1 = hero.querySelector('.hero-copy h1');
   var em = h1.querySelector('em');
   var original = h1.innerHTML;
@@ -68,7 +74,7 @@
     .from(logo, { scale: 0.85, opacity: 0, duration: 1.1 }, 0.2)
     .from(calm(links), { y: -8, opacity: 0, duration: 0.6, stagger: 0.05, onComplete: settle }, 0.35)
     .from(calm(cta), { scale: 0.8, opacity: 0, duration: 0.7, ease: 'back.out(2)', onComplete: settle }, 0.6)
-    .fromTo(land, { scale: 1.12 }, { scale: 1, duration: 3.2, ease: 'power2.out' }, 0)
+    .fromTo(scenery, { scale: 1.12 }, { scale: 1, duration: 3.2, ease: 'power2.out' }, 0)
     .from(hero.querySelectorAll('.scene-meta > *'), { y: 10, opacity: 0, duration: 0.8, stagger: 0.15 }, 0.4)
     .from(h1.querySelectorAll('.qm-ch'), { yPercent: 105, opacity: 0, rotateX: -75, transformOrigin: '50% 100%', duration: 0.95, stagger: 0.035 }, 0.55)
     .from(hero.querySelector('.hero-copy p'), { y: 22, opacity: 0, duration: 0.9 }, '-=0.5')
@@ -80,13 +86,17 @@
       heroBtns.forEach(function (b) { b.classList.add('qm-shine'); setTimeout(function () { b.classList.remove('qm-shine'); }, 1100); });
       h1.innerHTML = original;
     });
+  /* The intro has set its start states: show the header and hero (hidden by the qm-pre class from <head>). */
+  document.documentElement.classList.remove('qm-pre');
 
   /* Slow cinematic drift of the hero image after the intro */
 
-  /* Parallax: image moves slower than the page, copy eases away */
+  /* Parallax: image moves slower than the page, copy eases away (desktop only) */
+  if (!small) {
   gsap.to(hero.querySelector('.landscapes'), { yPercent: 12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to(hero.querySelector('.hero-copy'), { y: -60, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: hero, start: '35% top', end: 'bottom top', scrub: true } });
   gsap.to(hero.querySelector('.region-caption'), { y: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: '30% top', end: '80% top', scrub: true } });
+  }
 
   /* Nav: hides on scroll down, returns on scroll up */
   var lastY = 0;
@@ -97,7 +107,8 @@
     lastY = y;
   }, onLeaveBack: function () { nav.classList.remove('qm-hide'); } });
 
-  /* ---------- EXPERIENCE ---------- */
+  /* ---------- EXPERIENCE (desktop only) ---------- */
+  if (!small) {
   /* Newsletter band: text and form settle in when it comes into view */
   var band = document.getElementById('oro-banda');
   if (band) {
@@ -142,6 +153,7 @@
     if (img.closest('nav') || img.naturalWidth && img.naturalWidth < 200) return;
     gsap.fromTo(img, { y: 24 }, { y: -24, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
+  }
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
