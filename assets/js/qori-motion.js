@@ -7,6 +7,23 @@
   gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add('qm-on');
 
+  /* Fix: Tailwind's "transition" class animates opacity/transform in CSS. That fights GSAP:
+     ScrollTrigger.refresh() re-reads the end values mid-fade and records 0, leaving elements
+     invisible. calm() switches CSS transitions off while GSAP animates an element; settle()
+     then hands the element back to the site's CSS (hover effects, nav hide) by clearing
+     GSAP's inline styles. */
+  function calm(els) {
+    if (!els) return els;
+    (els.length !== undefined ? Array.prototype.slice.call(els) : [els]).forEach(function (e) { e && e.classList.add('qm-anim'); });
+    return els;
+  }
+  function settle() {
+    this.targets().forEach(function (e) {
+      gsap.set(e, { clearProps: 'opacity,transform,translate,rotate,scale,letterSpacing' });
+      e.classList.remove('qm-anim');
+    });
+  }
+
   /* Gold scroll progress line */
   var bar = document.createElement('div'); bar.id = 'qm-progress'; document.body.appendChild(bar);
   gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
@@ -48,19 +65,19 @@
   if (land) land.style.transition = 'opacity 1s ease';
 
   var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  tl.from(nav, { yPercent: -100, opacity: 0, duration: 0.9 }, 0)
+  tl.from(calm(nav), { yPercent: -100, opacity: 0, duration: 0.9, onComplete: settle }, 0)
     .from(logo, { scale: 0.85, opacity: 0, duration: 1.1 }, 0.2)
-    .from(links, { y: -8, opacity: 0, duration: 0.6, stagger: 0.05 }, 0.35)
-    .from(cta, { scale: 0.8, opacity: 0, duration: 0.7, ease: 'back.out(2)' }, 0.6)
+    .from(calm(links), { y: -8, opacity: 0, duration: 0.6, stagger: 0.05, onComplete: settle }, 0.35)
+    .from(calm(cta), { scale: 0.8, opacity: 0, duration: 0.7, ease: 'back.out(2)', onComplete: settle }, 0.6)
     .fromTo(land, { scale: 1.12 }, { scale: 1, duration: 3.2, ease: 'power2.out' }, 0)
     .from(hero.querySelectorAll('.scene-meta > *'), { y: 10, opacity: 0, duration: 0.8, stagger: 0.15 }, 0.4)
     .from(h1.querySelectorAll('.qm-ch'), { yPercent: 105, opacity: 0, rotateX: -75, transformOrigin: '50% 100%', duration: 0.95, stagger: 0.035 }, 0.55)
     .from(hero.querySelector('.hero-copy p'), { y: 22, opacity: 0, duration: 0.9 }, '-=0.5')
-    .from(heroBtns, { y: 18, opacity: 0, duration: 0.7, stagger: 0.12 }, '-=0.55')
+    .from(calm(heroBtns), { y: 18, opacity: 0, duration: 0.7, stagger: 0.12, onComplete: settle }, '-=0.55')
     .from(hero.querySelector('.hero-footnote'), { opacity: 0, x: -12, duration: 0.7 }, '-=0.35')
     .from(hero.querySelector('.caption-rule'), { scaleX: 0, transformOrigin: 'left', duration: 0.8 }, '-=0.6')
     .from(hero.querySelectorAll('.region-caption > *:not(.caption-rule)'), { y: 14, opacity: 0, duration: 0.7, stagger: 0.1 }, '-=0.5')
-    .fromTo(sweep, { xPercent: -120 }, { xPercent: 260, duration: 2.2, ease: 'power2.inOut' }, 1.0)
+    .fromTo(sweep, { xPercent: -120, opacity: 1 }, { xPercent: 340, duration: 2.2, ease: 'power2.inOut', onComplete: function () { gsap.set(sweep, { opacity: 0 }); } }, 1.0)
     .add(function () {
       heroBtns.forEach(function (b) { b.classList.add('qm-shine'); setTimeout(function () { b.classList.remove('qm-shine'); }, 1100); });
       h1.innerHTML = original;
@@ -90,8 +107,8 @@
     band.classList.add('qm-band');
     var bs = document.createElement('div'); bs.className = 'qm-sweep qm-sweep-band'; band.appendChild(bs);
     ScrollTrigger.create({ trigger: band, start: 'top 85%', onEnter: run, onEnterBack: run });
-    function run() { gsap.fromTo(bs, { xPercent: -120 }, { xPercent: 320, duration: 1.8, ease: 'power2.inOut' }); }
-    gsap.from(band.querySelectorAll('p, form > *:not(.input--hidden):not(.oro-msg)'), { y: 16, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: band, start: 'top 88%' } });
+    function run() { gsap.fromTo(bs, { xPercent: -120, opacity: 1 }, { xPercent: 300, duration: 1.8, ease: 'power2.inOut', onComplete: function () { gsap.set(bs, { opacity: 0 }); } }); }
+    gsap.from(calm(band.querySelectorAll('p, form > *:not(.input--hidden):not(.oro-msg)')), { y: 16, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', onComplete: settle, scrollTrigger: { trigger: band, start: 'top 88%' } });
   }
 
   /* Sections: gold line draws along each section's top edge */
@@ -102,7 +119,7 @@
 
   /* Section eyebrows and headings: letter spacing settles in */
   document.querySelectorAll('section .reveal > span.uppercase').forEach(function (el) {
-    gsap.from(el, { letterSpacing: '0.6em', opacity: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
+    gsap.from(calm(el), { letterSpacing: '0.6em', opacity: 0, duration: 1.4, ease: 'power3.out', onComplete: settle, scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
 
   /* Cards: arrive one after another instead of all at once */
@@ -112,7 +129,7 @@
   });
   document.querySelectorAll('.reveal').forEach(function (wrap) {
     var kids = wrap.querySelectorAll(':scope > .glass-panel');
-    if (kids.length > 1) gsap.from(kids, { y: 46, opacity: 0, duration: 0.9, stagger: 0.13, ease: 'power3.out', scrollTrigger: { trigger: wrap, start: 'top 85%' } });
+    if (kids.length > 1) gsap.from(calm(kids), { y: 46, opacity: 0, duration: 0.9, stagger: 0.13, ease: 'power3.out', onComplete: settle, scrollTrigger: { trigger: wrap, start: 'top 85%' } });
   });
 
   /* Cards: lift and gold glow that follows the cursor */

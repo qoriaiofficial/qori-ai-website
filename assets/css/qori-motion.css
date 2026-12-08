@@ -7,12 +7,13 @@
 .qm-ul:hover::after{transform:scaleX(1)}
 .qm-w{display:inline-block;white-space:nowrap}
 .qm-ch{display:inline-block;will-change:transform}
-.qm-sweep{position:absolute;top:0;bottom:0;left:0;width:30%;z-index:5;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(244,211,94,.10) 40%,rgba(255,240,190,.18) 50%,rgba(244,211,94,.10) 60%,transparent);mix-blend-mode:screen;transform:translateX(-120%)}
+.qm-sweep{position:absolute;top:0;bottom:0;left:0;width:30%;z-index:5;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(244,211,94,.10) 40%,rgba(255,240,190,.18) 50%,rgba(244,211,94,.10) 60%,transparent);mix-blend-mode:screen;opacity:0}
 .qm-band{position:relative;overflow:hidden}
 .qm-sweep-band{width:35%;background:linear-gradient(100deg,transparent,rgba(244,211,94,.16) 45%,rgba(255,240,190,.26) 50%,rgba(244,211,94,.16) 55%,transparent)}
 .qm-glint{background:linear-gradient(100deg,#F4D35E 0%,#F4D35E 42%,#fff4c4 50%,#F4D35E 58%,#F4D35E 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:qmglint 7s ease-in-out 1s infinite;padding-right:.08em}
 @keyframes qmglint{0%,70%{background-position:100% 0}100%{background-position:0% 0}}
-.qm-btn{position:relative;overflow:hidden;isolation:isolate}
+/* overflow:clip clips the shine like hidden but keeps the button text baseline, so lines around buttons keep their height (hidden is the fallback for old browsers) */
+.qm-btn{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
 .qm-btn::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
 .qm-btn:hover::before,.qm-btn.qm-shine::before{animation:qmshine .9s ease}
 @keyframes qmshine{to{left:130%}}
@@ -22,4 +23,6 @@
 .qm-edge{position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#D4AF37 20%,#F4D35E 50%,#D4AF37 80%,transparent);transform:scaleX(0);transform-origin:center;pointer-events:none;opacity:.7}
 .glass-panel.qm-card{transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease,opacity 1.2s!important}
 .glass-panel.qm-card:hover{transform:translateY(-6px)!important;border-color:rgba(244,211,94,.45)!important;box-shadow:0 26px 60px -30px rgba(212,175,55,.55);background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(244,211,94,.10),transparent 60%),linear-gradient(180deg,#101010 0%,#0B0B0B 100%)}
+/* While GSAP animates an element, CSS transitions stay off (see calm() in qori-motion.js) */
+.qm-anim{transition:none!important}
 @media (prefers-reduced-motion: reduce){.qm-btn::before{display:none}.qm-glint{animation:none}}
