@@ -106,6 +106,8 @@
       gsap.to(scenery, { scale: 1.08, duration: 22, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     });
 
+  document.documentElement.classList.remove('qm-pre'); // intro has started: show the hero (its from-states are already set)
+
   /* Slow cinematic drift of the hero image after the intro */
 
   /* Scroll: the hero holds for a moment while the camera pushes into the landscape,
