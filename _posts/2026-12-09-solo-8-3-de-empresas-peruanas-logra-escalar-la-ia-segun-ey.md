@@ -1,7 +1,7 @@
 ---
 title: "Solo 8,3 % de empresas peruanas logra escalar la IA, según EY"
 etiqueta: "Estudio"
-date: "2026-12-11T15:00:00.000Z"
+date: "2026-12-09T18:00:00.000Z"
 description: "El estudio AI Pulse Perú 2026 de EY muestra que la mayoría de organizaciones peruanas sigue experimentando con la IA y que la falta de personal capacitado es la principal barrera."
 image: "/assets/uploads/oro2-1-ey-ai-pulse.jpg"
 que_significa: "La IA no se escala comprando herramientas, sino preparando a las personas. Si tu equipo usa IA por su cuenta, empieza por una capacitación corta y unas reglas claras: qué herramientas usar, qué datos nunca compartir y quién revisa antes de publicar."

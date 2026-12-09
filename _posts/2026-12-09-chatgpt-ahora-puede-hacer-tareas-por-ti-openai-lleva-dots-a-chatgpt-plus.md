@@ -1,7 +1,7 @@
 ---
 title: "ChatGPT ahora puede hacer tareas por ti: OpenAI lleva su agente «dots» a ChatGPT Plus"
 etiqueta: "Herramientas"
-date: "2026-12-11T15:00:00.000Z"
+date: "2026-12-09T18:00:00.000Z"
 description: "El agente personal de OpenAI, que puede redactar correos, hacer reservas y vigilar precios, empezó a llegar a los suscriptores de ChatGPT Plus."
 image: "/assets/uploads/oro2-4-chatgpt-dots.jpg"
 que_significa: "Los asistentes de IA pasan de responder a actuar. Antes de darle a un agente acceso a tu correo o tus cuentas, define qué puede hacer solo y qué necesita tu aprobación, y nunca le confíes pagos o datos sensibles sin revisar."

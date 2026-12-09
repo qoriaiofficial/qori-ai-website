@@ -1,7 +1,7 @@
 ---
 title: "Perú lidera el control de datos en la región, pero solo 5 % de empresas usa la IA a escala"
 etiqueta: "Estudio"
-date: "2026-12-11T15:00:00.000Z"
+date: "2026-12-09T18:00:00.000Z"
 description: "El estudio Tech Pulse LATAM 2026 compara cinco países: el Perú destaca en soberanía de datos, pero queda último en adopción de IA a escala."
 image: "/assets/uploads/oro2-2-tech-pulse.jpg"
 que_significa: "Cuidar tus datos ya es una fortaleza; el siguiente paso es usarlos bien. La mitad de las organizaciones peruanas no tiene reglas para la IA generativa: si tu equipo usa ChatGPT u otra herramienta, pónganse de acuerdo hoy en qué información nunca se comparte."

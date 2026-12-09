@@ -1,7 +1,7 @@
 ---
 title: "Google lanza traducción de voz en tiempo real en más de 70 idiomas"
 etiqueta: "Herramientas"
-date: "2026-12-11T15:00:00.000Z"
+date: "2026-12-09T18:00:00.000Z"
 description: "Gemini 4 Live Translate traduce conversaciones habladas casi al instante y llega a la app Google Traductor en Android y iPhone."
 image: "/assets/uploads/oro2-3-gemini-translate.jpg"
 que_significa: "Para negocios que atienden turistas o clientes de otros países, como restaurantes, hoteles y tiendas, la barrera del idioma es cada vez menor. Prueba la traducción con frases de tu negocio antes de usarla con clientes y revisa siempre los datos importantes, como precios y horarios."
