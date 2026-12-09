@@ -173,5 +173,10 @@
     gsap.fromTo(img, { y: 24 }, { y: -24, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  window.addEventListener('load', function () {
+    ScrollTrigger.refresh();
+    /* The pin adds height above the sections, so a link opened straight to #section lands short: go there again once the layout is final */
+    var id = location.hash.slice(1), t = id && document.getElementById(id);
+    if (t) requestAnimationFrame(function () { t.scrollIntoView(); });
+  });
 })();
