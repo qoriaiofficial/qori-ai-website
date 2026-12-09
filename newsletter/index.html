@@ -41,8 +41,34 @@ description: "Newsletter de QORI AI. Cada viernes, solo lo que vale oro: las not
             </li>
             {%- endfor %}
         </ul>
-        {%- else %}
-        <p class="text-text-secondary">La primera edición llega pronto. Suscríbete para recibirla.</p>
         {%- endif %}
+
+        {%- comment -%} Archivo de ediciones enviadas (datos en _data/ediciones_newsletter.yml), la más reciente primero {%- endcomment -%}
+        <div class="space-y-6 md:space-y-8">
+            {%- for ed in site.data.ediciones_newsletter %}
+            {%- assign mes = ed.fecha | date: "%-m" | minus: 1 %}
+            <article class="glass-panel rounded-2xl md:rounded-3xl p-6 md:p-10 border border-white/5" aria-labelledby="edicion-{{ ed.numero }}">
+                <p class="eyebrow-gold">Edición #{{ ed.numero }} · <time datetime="{{ ed.fecha | date: '%Y-%m-%d' }}">{{ ed.fecha | date: "%-d" }} de {{ fecha_meses[mes] }} de {{ ed.fecha | date: "%Y" }}</time></p>
+                <h3 id="edicion-{{ ed.numero }}" class="text-xl md:text-2xl font-['Playfair_Display'] font-normal text-white leading-snug mt-3 mb-5 md:mb-6">{{ ed.asunto }}</h3>
+                <ol class="space-y-3 mb-6 md:mb-8">
+                    {%- for n in ed.noticias %}
+                    <li class="flex gap-3 text-sm md:text-base">
+                        <span class="text-gold-highlight font-semibold shrink-0" aria-hidden="true">{{ forloop.index }}.</span>
+                        <a href="/noticias/{{ n.slug }}/" class="text-white hover:text-gold-highlight underline decoration-white/20 underline-offset-4 hover:decoration-gold-highlight transition">{{ n.titulo }}</a>
+                    </li>
+                    {%- endfor %}
+                </ol>
+                <div class="rounded-xl md:rounded-2xl border-l-2 border-gold-primary bg-white/[0.03] p-4 md:p-6">
+                    <h4 class="text-sm md:text-base font-bold text-gold-highlight mb-2">Consejo de la semana</h4>
+                    <p class="text-sm md:text-base text-text-secondary leading-relaxed">{{ ed.consejo }}</p>
+                </div>
+            </article>
+            {%- endfor %}
+        </div>
+
+        <div class="text-center mt-10 md:mt-14">
+            <p class="text-white text-base md:text-lg mb-4">¿Quieres recibir la próxima edición? Suscríbete gratis.</p>
+            <a href="#oro-email-newsletter_pagina" class="oro-btn inline-block px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-sm md:text-base transition">Suscríbete gratis</a>
+        </div>
     </section>
 </div>
