@@ -1,0 +1,34 @@
+# Archivo de "El Oro de la Semana" en /newsletter/ (la más reciente primero).
+# Cada noticia enlaza a su post de /noticias/ (slug = nombre del archivo en _posts sin la fecha).
+# No se incluye la parte "Desde QORI AI" (ofertas) de cada correo.
+- numero: 2
+  fecha: 2026-12-09
+  asunto: "Solo 8 de cada 100 empresas peruanas logran escalar la IA"
+  noticias:
+    - titulo: "Solo 8,3 % de empresas peruanas logra escalar la IA, según EY"
+      slug: solo-8-3-de-empresas-peruanas-logra-escalar-la-ia-segun-ey
+    - titulo: "Perú lidera el control de datos en la región, pero solo 5 % de empresas usa la IA a escala"
+      slug: peru-lidera-el-control-de-datos-pero-solo-5-de-empresas-usa-la-ia-a-escala
+    - titulo: "Google lanza traducción de voz en tiempo real en más de 70 idiomas"
+      slug: google-lanza-traduccion-de-voz-en-tiempo-real-en-mas-de-70-idiomas
+    - titulo: "ChatGPT ahora puede hacer tareas por ti: OpenAI lleva su agente «dots» a ChatGPT Plus"
+      slug: chatgpt-ahora-puede-hacer-tareas-por-ti-openai-lleva-dots-a-chatgpt-plus
+    - titulo: "ElevenLabs suma edición de video con IA a su herramienta Flows"
+      slug: elevenlabs-suma-edicion-de-video-con-ia-a-flows
+  consejo: "Antes de usar una respuesta de la IA en tu negocio, verifícala en 3 pasos: 1) Pídele la fuente y ábrela tú mismo. 2) Compárala con una segunda fuente confiable: un sitio oficial o un medio reconocido. 3) Si son precios, leyes o trámites, confírmalos en la web oficial, por ejemplo gob.pe o SUNAT. Si dos fuentes no coinciden, no lo publiques."
+
+- numero: 1
+  fecha: 2026-12-04
+  asunto: "La IA ya influye en 1 de cada 5 compras"
+  noticias:
+    - titulo: "Cyber Week 2026: la IA ya influye en una de cada cinco compras online"
+      slug: cyber-week-2026-la-ia-ya-influye-en-una-de-cada-cinco-compras-online
+    - titulo: "Amazon lanza Ergo, una IA para empresas que también se puede descargar"
+      slug: amazon-lanza-ergo-una-ia-para-empresas-que-tambien-se-puede-descargar
+    - titulo: "93 % de empresas en Perú invertirá más en IA, pero solo 10 % tiene políticas para usarla"
+      slug: 93-de-empresas-en-peru-invertira-mas-en-ia-pero-solo-10-tiene-politicas-para-usarla
+    - titulo: "El Estado ofrece cursos gratis de IA con certificación de IBM para jóvenes y escolares"
+      slug: el-estado-ofrece-cursos-gratis-de-ia-con-certificacion-de-ibm-para-jovenes-y-escolares
+    - titulo: "AI Content Fest: talleres gratis de IA para emprendedores en Lima este 12 de diciembre"
+      slug: ai-content-fest-talleres-gratis-de-ia-para-emprendedores-en-lima-este-12-de-diciembre
+  consejo: "5 formas de usar la IA para vender más esta Navidad, con herramientas gratuitas: 1) Escribe la descripción de cada producto con su precio y beneficios. 2) Prepara respuestas rápidas para las preguntas que más te hacen por WhatsApp. 3) Arma un catálogo simple para enviar en un solo mensaje. 4) Crea ideas de publicaciones navideñas para toda la semana. 5) Adapta tus textos para clientes de otras ciudades. Revisa siempre lo que escribe la IA antes de publicarlo y nunca pongas datos de tus clientes en una IA."
