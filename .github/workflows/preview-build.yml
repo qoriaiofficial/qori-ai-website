@@ -22,7 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Show future-dated posts in this preview only
-        run: printf '\nfuture: true\n' >> _config.yml
+        run: |
+          printf '\nfuture: true\n' >> _config.yml
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
