@@ -1,12 +1,26 @@
 /* QORI AI motion layer (homepage only). Adds movement only: no layout, copy or image changes.
    Needs gsap.min.js + ScrollTrigger.min.js (3.12.5) loaded before this file.
    Respects prefers-reduced-motion: the page stays exactly as it is today.
-   Desktop only: on screens <=760px nothing runs and the page stays exactly as it is today. */
+   Desktop: full layer. Phones (<=760px): a light title intro only. */
 (function () {
   if (!window.gsap || !window.ScrollTrigger) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.matchMedia && matchMedia('(max-width: 760px)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- PHONES (<=760px): light intro only, no letter splitting, no scroll effects ---------- */
+  if (window.matchMedia && matchMedia('(max-width: 760px)').matches) {
+    var mh = document.getElementById('top');
+    if (!mh) return;
+    var ml = mh.querySelector('.landscape');
+    if (ml) ml.classList.add('qm-kenburns');
+    var mc = function (sel) { return mh.querySelectorAll(sel); };
+    var mt = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.8 } });
+    [mc('.scene-meta > *'), mc('.hero-copy h1'), mc('.hero-copy p'), mc('.hero-copy a'), mc('.hero-footnote')].forEach(function (els, i) {
+      Array.prototype.forEach.call(els, function (e) { e.classList.add('qm-anim'); });
+      mt.from(els, { y: 18, opacity: 0, stagger: 0.08, onComplete: function () { this.targets().forEach(function (e) { gsap.set(e, { clearProps: 'opacity,transform' }); e.classList.remove('qm-anim'); }); } }, 0.15 + i * 0.12);
+    });
+    return;
+  }
   document.documentElement.classList.add('qm-on');
 
   /* Fix: Tailwind's "transition" class animates opacity/transform in CSS. That fights GSAP:
@@ -44,52 +58,63 @@
   var em = h1.querySelector('em');
   var original = h1.innerHTML;
 
-  function split(node) {
+  /* Title: each word rises out of its own mask, from blurred to sharp */
+  function maskWords(node) {
     Array.prototype.slice.call(node.childNodes).forEach(function (n) {
       if (n.nodeType === 3) {
         var frag = document.createDocumentFragment();
         n.textContent.split(/(\s+)/).forEach(function (part) {
           if (!part) return;
           if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-          var w = document.createElement('span'); w.className = 'qm-w';
-          Array.prototype.forEach.call(part, function (c) { var s = document.createElement('span'); s.className = 'qm-ch'; s.textContent = c; w.appendChild(s); });
-          frag.appendChild(w);
+          var m = document.createElement('span'); m.className = 'qm-mask';
+          var w = document.createElement('span'); w.className = 'qm-word'; w.textContent = part;
+          m.appendChild(w); frag.appendChild(m);
         });
         n.parentNode.replaceChild(frag, n);
-      } else if (n.nodeType === 1 && n.tagName !== 'BR') split(n);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') maskWords(n);
     });
   }
-  split(h1);
+  maskWords(h1);
+  var words = h1.querySelectorAll('.qm-word');
+  var emWords = em ? em.querySelectorAll('.qm-word') : [];
 
   var heroBtns = hero.querySelectorAll('.hero-copy a');
   heroBtns.forEach(function (b) { b.classList.add('qm-btn'); });
 
   if (land) land.style.transition = 'opacity 1s ease';
 
+  var copy = hero.querySelector('.hero-copy');
+  var T = 0.9; // the landscape plays alone for a moment, like a film opening
   var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  tl.from(calm(nav), { yPercent: -100, opacity: 0, duration: 0.9, onComplete: settle }, 0)
-    .from(logo, { scale: 0.85, opacity: 0, duration: 1.1 }, 0.2)
-    .from(calm(links), { y: -8, opacity: 0, duration: 0.6, stagger: 0.05, onComplete: settle }, 0.35)
-    .from(calm(cta), { scale: 0.8, opacity: 0, duration: 0.7, ease: 'back.out(2)', onComplete: settle }, 0.6)
-    .fromTo(scenery, { scale: 1.12 }, { scale: 1, duration: 3.2, ease: 'power2.out' }, 0)
-    .from(hero.querySelectorAll('.scene-meta > *'), { y: 10, opacity: 0, duration: 0.8, stagger: 0.15 }, 0.4)
-    .from(h1.querySelectorAll('.qm-ch'), { yPercent: 105, opacity: 0, rotateX: -75, transformOrigin: '50% 100%', duration: 0.95, stagger: 0.035 }, 0.55)
-    .from(hero.querySelector('.hero-copy p'), { y: 22, opacity: 0, duration: 0.9 }, 0.6) // with the title letters, so the paragraph (largest text) paints early
-    .from(calm(heroBtns), { y: 18, opacity: 0, duration: 0.7, stagger: 0.12, onComplete: settle }, '-=0.55')
-    .from(hero.querySelector('.hero-footnote'), { opacity: 0, x: -12, duration: 0.7 }, '-=0.35')
-    .from(hero.querySelector('.caption-rule'), { scaleX: 0, transformOrigin: 'left', duration: 0.8 }, '-=0.6')
-    .from(hero.querySelectorAll('.region-caption > *:not(.caption-rule)'), { y: 14, opacity: 0, duration: 0.7, stagger: 0.1 }, '-=0.5')
+  tl.fromTo(scenery, { scale: 1.16 }, { scale: 1.02, duration: 4.2, ease: 'power2.out' }, 0)
+    .from(calm(nav), { yPercent: -100, opacity: 0, duration: 0.9, onComplete: settle }, T + 0.2)
+    .from(logo, { scale: 0.85, opacity: 0, duration: 1.1 }, T + 0.3)
+    .from(calm(links), { y: -8, opacity: 0, duration: 0.6, stagger: 0.05, onComplete: settle }, T + 0.45)
+    .from(calm(cta), { scale: 0.8, opacity: 0, duration: 0.7, ease: 'back.out(2)', onComplete: settle }, T + 0.7)
+    .from(hero.querySelectorAll('.scene-meta > *'), { y: 10, opacity: 0, duration: 0.8, stagger: 0.15 }, T)
+    .from(words, { yPercent: 115, opacity: 0, filter: 'blur(12px)', duration: 1.1, stagger: 0.12, ease: 'expo.out' }, T + 0.1)
+    .from(emWords, { scale: 1.12, transformOrigin: '0% 80%', duration: 1.6, ease: 'expo.out' }, T + 0.45)
+    .from(hero.querySelector('.hero-copy p'), { y: 22, opacity: 0, duration: 0.9 }, T + 0.15) // early, so the largest text paints soon
+    .from(calm(heroBtns), { y: 18, opacity: 0, duration: 0.7, stagger: 0.12, onComplete: settle }, T + 0.75)
+    .from(hero.querySelector('.hero-footnote'), { opacity: 0, x: -12, duration: 0.7 }, T + 1.0)
+    .from(hero.querySelector('.caption-rule'), { scaleX: 0, transformOrigin: 'left', duration: 0.8 }, T + 1.0)
+    .from(hero.querySelectorAll('.region-caption > *:not(.caption-rule)'), { y: 14, opacity: 0, duration: 0.7, stagger: 0.1 }, T + 1.1)
     .add(function () {
       heroBtns.forEach(function (b) { b.classList.add('qm-shine'); setTimeout(function () { b.classList.remove('qm-shine'); }, 1100); });
       h1.innerHTML = original;
+      /* Slow, endless camera push on the landscape (video + still together) */
+      gsap.to(scenery, { scale: 1.08, duration: 22, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     });
 
   /* Slow cinematic drift of the hero image after the intro */
 
-  /* Parallax: image moves slower than the page, copy eases away */
-  gsap.to(hero.querySelector('.landscapes'), { yPercent: 12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to(hero.querySelector('.hero-copy'), { y: -60, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: hero, start: '35% top', end: 'bottom top', scrub: true } });
-  gsap.to(hero.querySelector('.region-caption'), { y: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: '30% top', end: '80% top', scrub: true } });
+  /* Scroll: the hero holds for a moment while the camera pushes into the landscape,
+     the title rises and fades, then the next section slides up over it */
+  var push = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=65%', pin: true, scrub: 0.6, anticipatePin: 1 } });
+  push.to(hero.querySelector('.landscapes'), { scale: 1.28, ease: 'none' }, 0)
+      .to(copy, { y: -90, opacity: 0, ease: 'none' }, 0)
+      .to(hero.querySelector('.region-caption'), { y: -40, opacity: 0, ease: 'none' }, 0)
+      .to(hero.querySelector('.scene-meta'), { opacity: 0, ease: 'none' }, 0);
 
   /* Nav: hides on scroll down, returns on scroll up */
   var lastY = 0;

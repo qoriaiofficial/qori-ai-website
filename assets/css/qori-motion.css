@@ -21,3 +21,11 @@
 /* While GSAP animates an element, CSS transitions stay off (see calm() in qori-motion.js) */
 .qm-anim{transition:none!important}
 @media (prefers-reduced-motion: reduce){.qm-btn::before{display:none}}
+
+/* v2: word masks for the title reveal */
+.qm-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .06em .12em;margin:0 -.06em -.12em}
+.qm-word{display:inline-block;will-change:transform,filter}
+/* v2: phones get a slow, cheap (compositor-only) settle on the still image */
+@keyframes qmkb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.qm-kenburns{animation:qmkb 6s cubic-bezier(.2,.7,.2,1) both}
+.landscapes{transform-origin:50% 45%}
