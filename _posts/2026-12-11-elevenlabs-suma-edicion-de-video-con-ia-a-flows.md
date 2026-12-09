@@ -1,7 +1,7 @@
 ---
 title: "ElevenLabs suma edición de video con IA a su herramienta Flows"
 etiqueta: "Creación"
-date: "2026-12-11T15:00:00.000Z"
+date: "2026-12-11T14:59:59.000Z"
 description: "La empresa conocida por sus voces con IA añadió una línea de tiempo de video y un asistente que arma ediciones a partir de instrucciones escritas."
 image: "/assets/uploads/oro2-5-elevenlabs-flows.jpg"
 que_significa: "Crear video para redes es cada vez más accesible. Si ya usas voces con IA en tu contenido, ahora puedes montar la edición en el mismo lugar. Igual revisa el resultado: el buen contenido sigue necesitando criterio humano."
