@@ -1,6 +1,22 @@
 # Archivo de "El Oro de la Semana" en /newsletter/ (la más reciente primero).
 # Cada noticia enlaza a su post de /noticias/ (slug = nombre del archivo en _posts sin la fecha).
 # No se incluye la parte "Desde QORI AI" (ofertas) de cada correo.
+- numero: 3
+  fecha: 2026-12-18
+  asunto: "La IA ya recomienda marcas en el Perú: ¿aparece la tuya?"
+  noticias:
+    - titulo: "La IA ya recomienda marcas en el Perú: ¿aparece la tuya?"
+      slug: la-ia-ya-recomienda-marcas-en-el-peru
+    - titulo: "17,3 % de los peruanos en edad de trabajar ya usa IA generativa"
+      slug: 17-de-cada-100-peruanos-ya-usa-ia-generativa
+    - titulo: "La brecha de IA entre empresas crece: 8,1 veces"
+      slug: la-brecha-de-ia-entre-empresas-crece
+    - titulo: "OpenAI lanzó GPT-6.3 Astra, su nuevo modelo principal"
+      slug: openai-lanza-gpt-6-3-astra
+    - titulo: "El nuevo agente Gemini llama a negocios por ti"
+      slug: el-agente-gemini-llama-a-negocios-por-ti
+  consejo: "Revisa qué dice la IA de tu negocio: pregúntale a ChatGPT o Gemini por los mejores de tu rubro en tu ciudad, revisa tu perfil de Google, publica precios y contacto claros, y busca aparecer en medios y directorios."
+
 - numero: 2
   fecha: 2026-12-09
   asunto: "Solo 8 de cada 100 empresas peruanas logran escalar la IA"
