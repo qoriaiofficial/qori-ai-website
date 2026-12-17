@@ -1,5 +1,6 @@
 ---
 title: "El nuevo agente Gemini llama a negocios por ti"
+etiqueta: "Agentes"
 date: "2026-12-17T11:59:56.000Z"
 image: "/assets/uploads/oro3-5-gemini-agente.jpg"
 fuente_nombre: "Thurrott, 14 de diciembre de 2026"
