@@ -3,7 +3,7 @@
 # No se incluye la parte "Desde QORI AI" (ofertas) de cada correo.
 - numero: 3
   fecha: 2026-12-18
-  asunto: "El Oro de la Semana #3 · La IA ya recomienda marcas en el Perú: ¿aparece la tuya?"
+  asunto: "La IA ya recomienda marcas en el Perú: ¿aparece la tuya?"
   noticias:
     - titulo: "La IA ya recomienda marcas en el Perú: ¿aparece la tuya?"
       slug: la-ia-ya-recomienda-marcas-en-el-peru
