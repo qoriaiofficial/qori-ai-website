@@ -717,3 +717,16 @@ body::after {
 
 /* Campo trampa del formulario de Brevo (misma regla que su sib-styles.css) */
 .input--hidden { display: none !important; }
+
+/* Cierre: sin la imagen central, el paisaje del fondo se ve más y sostiene la sección.
+   El velo oscurece detrás del texto y funde arriba y abajo con el negro de la página. */
+.cierre-fondo { opacity: .62; }
+.cierre-velo { background:
+    linear-gradient(to bottom, #000 0, rgba(0,0,0,.25) 24%, rgba(0,0,0,.25) 72%, #000 100%),
+    radial-gradient(ellipse 62% 48% at 50% 52%, rgba(0,0,0,.78) 0, rgba(0,0,0,.62) 55%, rgba(0,0,0,0) 100%); }
+@media (max-width: 760px) {
+    .cierre-fondo { object-position: 46% 50%; }
+    .cierre-velo { background:
+        linear-gradient(to bottom, #000 0, rgba(0,0,0,.3) 20%, rgba(0,0,0,.3) 78%, #000 100%),
+        radial-gradient(ellipse 120% 42% at 50% 50%, rgba(0,0,0,.74) 0, rgba(0,0,0,.6) 60%, rgba(0,0,0,0) 100%); }
+}

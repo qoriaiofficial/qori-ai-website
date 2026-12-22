@@ -105,7 +105,7 @@ Each item was clicked from 5 page types, on desktop and phone.
 
 ## Images that loaded from z-cdn-media.chatglm.cn
 
-The 7 images are now in `assets/img/aprende/` and nothing on the site loads from that domain (checked on 21 pages, desktop and phone). `banner-pie-antiguo.webp` is the old footer banner, saved but not in use.
+The 7 images are now in `assets/img/aprende/` and nothing on the site loads from that domain (checked on 21 pages, desktop and phone). `banner-pie-antiguo.webp` is the old footer banner, saved but not in use. `futuro-del-peru.webp` is also saved but not in use: its small print says "Miles de peruanos ya están aprendiendo", a claim QORI AI can't back.
 
 ## Downloads (in Recursos, on /aprende/)
 
