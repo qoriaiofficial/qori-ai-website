@@ -102,6 +102,9 @@
     .escena-velo { background: linear-gradient(to bottom, rgba(5,5,5,.5) 0, rgba(5,5,5,0) 16%, rgba(5,5,5,0) 40%, rgba(5,5,5,.72) 62%, rgba(5,5,5,.94) 100%); }
     .parada { min-height: 135vh; align-items: flex-end; padding-bottom: 104px; }
     .parada .caja { padding-top: 90px; background: linear-gradient(to bottom, rgba(5,5,5,0), rgba(5,5,5,.80) 90px); }
+    /* El fondo oscuro sigue por debajo del botón y se desvanece: el mapa no reaparece como una franja. */
+    .parada .caja { position: relative; }
+    .parada .caja::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 300px; background: linear-gradient(to bottom, rgba(5,5,5,.80) 0, rgba(5,5,5,.80) 104px, rgba(5,5,5,0)); }
     .portada { min-height: 100vh; min-height: 100svh; padding: 0 0 100px; }
     .qoribot-espacio { right: 14px; top: calc(var(--nav-alto) + 10px); bottom: auto; width: 104px; }
 }

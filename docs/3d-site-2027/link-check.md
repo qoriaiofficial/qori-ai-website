@@ -103,6 +103,10 @@ Each item was clicked from 5 page types, on desktop and phone.
 - X (Twitter), in the footer of every page and in the old home. No other link was removed.
 - The banner image above the old home footer (an image, not a link) is not in the new shared footer.
 
+## Images that loaded from z-cdn-media.chatglm.cn
+
+The 7 images are now in `assets/img/aprende/` and nothing on the site loads from that domain (checked on 21 pages, desktop and phone). `banner-pie-antiguo.webp` is the old footer banner, saved but not in use.
+
 ## Downloads (in Recursos, on /aprende/)
 
 All 5 files on qoriaiofficial.github.io answer 200: Biblioteca de Prompts, Playbook Amazon Afiliados, 2 wallpapers and the free course PDF.
