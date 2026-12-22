@@ -12,7 +12,7 @@
     background: #FFF8EA; color: #221A0C; font-size: 17px; font-weight: 550; line-height: 1.4; box-shadow: 0 12px 30px -10px rgba(10, 8, 4, .5); opacity: 0; transform: translateY(8px) scale(.97); transform-origin: 40px 100%; transition: opacity .22s ease, transform .22s ease; pointer-events: none; }
 .globo::after { content: ''; position: absolute; left: 44px; top: 100%; width: 20px; height: 14px; background: inherit; clip-path: polygon(0 0, 100% 0, 30% 100%); margin-top: -1px; }
 .globo.abierto { opacity: 1; transform: none; }
-.portada .globo { left: min(40vw, 100vw - 700px); max-width: 236px; }
+.portada .globo { left: calc(max(24px, (100vw - 1180px) / 2 + 24px) + 464px); max-width: 236px; }
 .sin-movimiento .globo { transition: none; }
 .sin-movimiento .guia.quieto .guia-cuerpo { animation: none; }
 
@@ -20,7 +20,8 @@
     .guia { width: clamp(78px, 21vw, 150px); }
     .fija { flex-direction: column; justify-content: flex-end; align-items: stretch; }
     .portada { flex-direction: column; justify-content: flex-end; align-items: stretch; }
-    .fija .globo, .portada .globo { position: relative; order: -1; left: auto; bottom: auto; max-width: none; margin: 0 calc(clamp(78px, 21vw, 150px) + 46px) 26px 14px; padding: 11px 14px; font-size: 16px; line-height: 1.38; border-radius: 16px; transform-origin: 100% 60%; align-self: flex-start; }
+    .fija .globo, .portada .globo { position: relative; order: -1; left: auto; bottom: auto; max-width: none; margin: 0 calc(clamp(78px, 21vw, 150px) + 46px) 26px 14px; padding: 11px 14px; font-size: 16px; line-height: 1.38; border-radius: 16px; transform-origin: 100% 60%; align-self: flex-end; }
+    .portada .globo { align-self: flex-start; }
     .portada .globo { margin: 0 14px -46px calc(clamp(78px, 21vw, 150px) + 34px); z-index: 3; transform-origin: 0 60%; }
     .portada .globo::after { left: auto !important; right: 100%; clip-path: polygon(100% 0, 0 60%, 100% 100%) !important; }
     .globo::after { left: 100%; top: 50%; width: 14px; height: 18px; margin: -4px 0 0 -1px; clip-path: polygon(0 0, 100% 60%, 0 100%); }
@@ -42,3 +43,4 @@
     .cierre-guia .globo { position: relative; left: auto; bottom: auto; margin: 0; transform-origin: 0 50%; }
     .cierre-guia .globo::after { left: auto; right: 100%; top: 50%; width: 14px; height: 18px; margin: -9px -1px 0 0; clip-path: polygon(100% 0, 0 60%, 100% 100%); }
 }
+@media (max-height: 540px) and (min-aspect-ratio: 9/10) { .guia, .fija .globo, .portada .globo { display: none; } }

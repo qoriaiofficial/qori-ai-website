@@ -155,3 +155,22 @@ html.viaje .tramo { height: 55vh; }
         @keyframes subir { from { transform: translateY(36px); } to { transform: none; } }
     }
 }
+/* Pantallas bajas (teléfono acostado): el servicio completo tiene que caber */
+@media (max-height: 540px) and (min-aspect-ratio: 9/10) {
+    .fija { padding-bottom: 82px; }
+    .ficha { width: 460px; margin-left: 20px; padding: 22px 22px 14px; }
+    .ficha .lugar { display: none; }
+    .ficha h2 { font-size: 15.5px; line-height: 1.4; }
+    .ficha h2 span { font-size: 27px; margin-bottom: 6px; }
+    .ficha .precio { margin: 4px 0 8px; font-size: 15px; }
+    .ficha .precio strong { font-size: 2em; }
+    .parada .ficha .btn-oro { width: auto; padding: 10px 20px; font-size: 15px; }
+    .portada h1 { font-size: 36px; }
+    .portada-texto { margin: 12px 0 16px; font-size: 16px; }
+}
+@media (max-height: 690px) and (max-aspect-ratio: 9/10) {
+    .ficha { padding: 28px 20px 18px; }
+    .ficha h2 { font-size: 16.5px; line-height: 1.42; }
+    .ficha h2 span { font-size: 29px; margin-bottom: 6px; }
+    .ficha .precio { margin: 8px 0 12px; }
+}

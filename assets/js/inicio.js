@@ -102,7 +102,7 @@
 
     function cuadro(ahora) {
         id = 0;
-        var dt = antes ? Math.min((ahora - antes) / 1000, 1) : .016, y = window.scrollY; antes = ahora;
+        var dt = antes ? Math.min(Math.max((ahora - antes) / 1000, 0), 1) : .016, y = window.scrollY; antes = ahora;
         if (y > limite + 50 && ys > limite) { antes = 0; return; }                               // ya no se ve
         if (document.body.style.overflow === 'hidden') { antes = 0; return; }                     // hay una ventana abierta encima
         ys = quieto || Math.abs(y - ys) < .4 ? y : ys + (y - ys) * (1 - Math.exp(-dt * 8.5));

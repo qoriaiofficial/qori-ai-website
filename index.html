@@ -26,7 +26,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         <div class="postal" data-postal="3" data-srcset="/assets/img/recorrido/region-selva-800.webp 800w, /assets/img/recorrido/region-selva-1100.webp 1100w, /assets/img/aprende/region-selva.webp 1536w"></div>
         <div class="pines"><span data-pin="costa">Costa</span><span data-pin="sierra">Sierra</span><span data-pin="selva">Selva</span></div>
         <!-- GUÍA QORIBOT: solo los 4 renders de Prime, recortados y aprobados por él.
-             Se activa con "guia: true" en la cabecera de esta página. -->
+             Se activa en la cabecera de esta página: "guia: true", y "guia" en css y en js (antes de inicio). -->
         {% if page.guia %}{% include guia-qoribot.html %}{% endif %}
     </div>
 

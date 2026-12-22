@@ -15,7 +15,7 @@
         W = window.innerWidth; H = window.innerHeight; vertical = W / H <= .9;
         ancho = guia.offsetWidth;
         sitio = paradas.map(function (p, i) {
-            if (!vertical) return { x: i ? textos[i].getBoundingClientRect().right + 34 : Math.min(W * .40, W - 700) };
+            if (!vertical) return { x: i ? textos[i].getBoundingClientRect().right + 34 : Math.max(24, (W - 1180) / 2 + 24) + 470 };
             return { x: i ? W - ancho - 22 : 14 };
         });
     }
