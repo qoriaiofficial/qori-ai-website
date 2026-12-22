@@ -3,6 +3,10 @@
 @font-face { font-family: 'Playfair Display'; src: url('/assets/fonts/playfair.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Playfair Display'; src: url('/assets/fonts/playfair-italic.woff2') format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
 
+/* Letras de reserva con las mismas medidas: el texto no salta cuando llega la tipografía. */
+@font-face { font-family: 'Inter reserva'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); ascent-override: 90.49%; descent-override: 22.56%; line-gap-override: 0%; size-adjust: 107.06%; }
+@font-face { font-family: 'Playfair reserva'; src: local('Times New Roman'), local('Noto Serif'), local('Liberation Serif'); ascent-override: 97.25%; descent-override: 22.56%; line-gap-override: 0%; size-adjust: 111.26%; }
+
 /* Base mínima, sin peso: cualquier otra regla le gana. */
 :where(*, *::before, *::after) { box-sizing: border-box; border: 0 solid; }
 :where(html) { line-height: 1.5; -webkit-text-size-adjust: 100%; }
@@ -19,7 +23,7 @@
     --texto: #FFFFFF; --texto-2: #B8B8B8;
     --linea: rgba(212, 175, 55, .22);
     --nav-alto: 76px;
-    --serif: 'Playfair Display', Georgia, serif;
+    --serif: 'Playfair Display', 'Playfair reserva', Georgia, serif;
 }
 @media (max-width: 1159px) { :root { --nav-alto: 64px; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -112,7 +116,7 @@ main.interior + .pie { margin-top: 72px; }
 
         html { scroll-padding-top: calc(var(--nav-alto) + 8px); }
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', 'Inter reserva', sans-serif;
             background-color: #050505;
             color: #FFFFFF;
             overflow-x: hidden;

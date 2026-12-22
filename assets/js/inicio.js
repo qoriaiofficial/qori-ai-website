@@ -23,6 +23,18 @@
     }
     if (!apto()) return;
 
+    // Sin tarjeta gráfica el navegador dibuja el 3D con el procesador y la página se traba.
+    // Se revisa antes de descargar nada: en ese caso queda la imagen fija.
+    function hayGrafica() {
+        if (forzar) return true;
+        var gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+        if (!gl) return false;
+        var info = gl.getExtension('WEBGL_debug_renderer_info');
+        var nombre = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+        var cerrar = gl.getExtension('WEBGL_lose_context'); if (cerrar) cerrar.loseContext();
+        return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(nombre);
+    }
+
     function script(src) {
         return new Promise(function (ok, mal) {
             var s = document.createElement('script');
@@ -35,6 +47,7 @@
     }
 
     cuandoLibre(function () {
+        if (!hayGrafica()) return;
         Promise.all([
             import('/assets/js/mapa-3d.js?v=1'),
             script('/assets/js/vendor/gsap.min.js'),

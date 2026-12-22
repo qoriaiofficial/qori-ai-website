@@ -239,6 +239,10 @@ export async function crearMapa({ canvas, base = '/assets/3d/', permitirSoftware
     return balizas.map(q => { v3.copy(q.g.position); v3.y += 1.5 * q.g.scale.x; v3.project(camera); return { k: q.k, x: (v3.x + 1) / 2 * W, y: (1 - v3.y) / 2 * H, a: q.uA.value }; });
   }
 
+  // Los shaders se compilan en segundo plano (donde el equipo lo permite) para no trabar la página.
+  tamano(1);
+  if (renderer.extensions.has('KHR_parallel_shader_compile')) await renderer.compileAsync(scene, camera);
+
   return {
     tamano, cuadro, etiquetas,
     ir(n, ya) { meta = Math.min(Math.max(n, 0), 3); if (ya) p = meta; },
