@@ -9,23 +9,25 @@ js: [libro, modales, inicio]
 modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 ---
 <!-- ============ RECORRIDO: portada + 3 servicios sobre el mapa del Perú ============
-     El mapa es solo una capa: primero carga la imagen fija; el 3D (assets/js/mapa-3d.js) entra
-     cuando la página ya responde. Sin 3D, todo esto se lee y se usa igual. -->
+     Todo el texto, los precios y los botones son HTML normal. El mapa es una capa: primero carga la
+     imagen fija; el 3D (assets/js/mapa-3d.js) entra cuando la página ya responde. En teléfonos lentos,
+     ahorro de datos o "reducir movimiento" se usan imágenes fijas con los mismos colores.
+     Los .tramo son la distancia de viaje entre paradas (solo existen con JavaScript). -->
 <div id="recorrido" class="recorrido">
     <div class="escena" id="escena" aria-hidden="true">
-        <picture>
-            <source srcset="/assets/img/mapa-movil.webp" media="(max-aspect-ratio: 9/10)" width="780" height="1688">
-            <img src="/assets/img/mapa-escritorio.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+        <picture class="capa" data-foto="0">
+            <source srcset="/assets/img/mapa-movil.webp?v=2" media="(max-aspect-ratio: 9/10)" width="780" height="1688">
+            <img src="/assets/img/mapa-escritorio.webp?v=2" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
         </picture>
         <canvas id="mapa"></canvas>
-        <div class="escena-velo"></div>
+        <!-- Ilustraciones de cada región: aparecen completas al llegar y se funden con el terreno. -->
+        <div class="postal" data-postal="1" data-srcset="/assets/img/recorrido/region-costa-800.webp 800w, /assets/img/recorrido/region-costa-1100.webp 1100w, /assets/img/aprende/region-costa.webp 1536w"></div>
+        <div class="postal" data-postal="2" data-srcset="/assets/img/recorrido/region-sierra-800.webp 800w, /assets/img/recorrido/region-sierra-1100.webp 1100w, /assets/img/aprende/region-sierra.webp 1536w"></div>
+        <div class="postal" data-postal="3" data-srcset="/assets/img/recorrido/region-selva-800.webp 800w, /assets/img/recorrido/region-selva-1100.webp 1100w, /assets/img/aprende/region-selva.webp 1536w"></div>
         <div class="pines"><span data-pin="costa">Costa</span><span data-pin="sierra">Sierra</span><span data-pin="selva">Selva</span></div>
-        <!-- ==========================================================================
-             ESPACIO PARA EL GUÍA QORIBOT (FASE 2). Vacío a propósito.
-             Aquí van los renders 2D de QoriBot (no es un modelo 3D). El hueco ya está
-             reservado en inicio.css (.qoribot-espacio): no tapa textos ni el botón de WhatsApp.
-             ========================================================================== -->
-        <div class="qoribot-espacio" id="qoribot-guia" data-fase="2"></div>
+        <!-- GUÍA QORIBOT: solo los 4 renders de Prime, recortados y aprobados por él.
+             Se activa con "guia: true" en la cabecera de esta página. -->
+        {% if page.guia %}{% include guia-qoribot.html %}{% endif %}
     </div>
 
     <section id="top" class="parada portada" data-parada="0">
@@ -34,34 +36,45 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
             <p class="portada-texto">Redes, videos y página web hechos con inteligencia artificial, desde el Perú.</p>
             <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro btn-grande">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
         </div>
+        {% if page.guia %}<p class="globo">{{ site.data.guia.portada }}</p>{% endif %}
     </section>
 
-    <div id="servicios">
-        <section id="costa" class="parada" data-parada="1" aria-labelledby="s1">
-            <div class="caja">
+    <div class="tramo" aria-hidden="true"></div>
+    <section id="costa" class="parada servicio" data-parada="1" aria-labelledby="s1"><span id="servicios" class="ancla"></span>
+        <div class="fija">
+            <div class="ficha">
                 <p class="lugar">Costa</p>
                 <h2 id="s1"><span>Lanzamiento QORI:</span> configuramos tu Instagram y TikTok, editamos tus videos y armamos tu calendario de publicación.</h2>
                 <p class="precio">Desde <strong>S/ 1,000</strong> al mes</p>
                 <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
             </div>
-        </section>
-        <section id="sierra" class="parada" data-parada="2" aria-labelledby="s2">
-            <div class="caja">
+            {% if page.guia %}<p class="globo">{{ site.data.guia.costa }}</p>{% endif %}
+        </div>
+    </section>
+    <div class="tramo" aria-hidden="true"></div>
+    <section id="sierra" class="parada servicio" data-parada="2" aria-labelledby="s2">
+        <div class="fija">
+            <div class="ficha">
                 <p class="lugar">Sierra</p>
                 <h2 id="s2"><span>Web QORI:</span> la página web de tu negocio, con botón directo a WhatsApp.</h2>
                 <p class="precio">Desde <strong>S/ 2,200</strong></p>
                 <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
             </div>
-        </section>
-        <section id="selva" class="parada" data-parada="3" aria-labelledby="s3">
-            <div class="caja">
+            {% if page.guia %}<p class="globo">{{ site.data.guia.sierra }}</p>{% endif %}
+        </div>
+    </section>
+    <div class="tramo" aria-hidden="true"></div>
+    <section id="selva" class="parada servicio" data-parada="3" aria-labelledby="s3">
+        <div class="fija">
+            <div class="ficha">
                 <p class="lugar">Selva</p>
                 <h2 id="s3"><span>Gestión de marketing:</span> tu estrategia de marketing mensual, de la mano de nuestro equipo.</h2>
                 <p class="precio">Desde <strong>S/ 2,500</strong> al mes</p>
                 <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
             </div>
-        </section>
-    </div>
+            {% if page.guia %}<p class="globo">{{ site.data.guia.selva }}</p>{% endif %}
+        </div>
+    </section>
 </div>
 
 <!-- ============ PLANES ============ Cada tarjeta lleva grabado el relieve real de su región. -->
@@ -128,6 +141,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 <!-- ============ CIERRE ============ -->
 <section id="cierre" class="cierre" aria-labelledby="t-cierre">
     <div class="caja-ancha">
+        {% if page.guia %}<div class="cierre-guia">{% assign v = site.data.guia.vistas | first %}<img src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="QoriBot, el guía de QORI AI" width="{{ v.ancho }}" height="{{ v.alto }}" loading="lazy" decoding="async"><p class="globo abierto">{{ site.data.guia.cierre }}</p></div>{% endif %}
         <h2 id="t-cierre">¿Listo para empezar 2027 vendiendo más?</h2>
         <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro btn-grande">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
     </div>

@@ -1,30 +1,137 @@
-/* QORI AI: carga del mapa 3D en la página de inicio.
-   Orden: textos, botones e imagen fija primero. Cuando la página ya cargó y el navegador está
-   libre, se descargan three.js, el modelo y GSAP. Se quedan con la imagen fija: teléfonos
+/* QORI AI: el viaje de la página de inicio (portada → Costa → Sierra → Selva).
+   Todo sale de una sola cosa: cuánto se ha bajado en la página. Por eso al subir se deshace igual.
+   Orden de carga: textos, botones e imagen fija primero. Cuando la página ya cargó y el navegador está
+   libre, se descarga el mapa 3D. Se quedan con imágenes fijas (mismos colores y contenido): teléfonos
    antiguos, ahorro de datos, conexión lenta, "reducir movimiento" y equipos sin tarjeta gráfica.
-   Para revisar cada versión:  /?mapa=3d  (fuerza el 3D)   /?mapa=foto  (fuerza la imagen fija) */
+   Para revisar cada versión:  /?mapa=3d  (fuerza el 3D)   /?mapa=foto  (fuerza las imágenes fijas) */
 (function () {
     'use strict';
+    var $ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
     var escena = document.getElementById('escena'), lienzo = document.getElementById('mapa');
-    var recorrido = document.getElementById('recorrido');
-    if (!escena || !lienzo) return;
+    var recorrido = document.getElementById('recorrido'), paradas = $('.parada');
+    if (!escena || !lienzo || paradas.length !== 4) return;
+    var textos = paradas.map(function (p) { return p.querySelector('.caja, .ficha'); });
+    var postales = [null].concat($('.postal')), pines = {};
+    $('[data-pin]').forEach(function (e) { pines[e.dataset.pin] = e; });
 
-    var modo = new URLSearchParams(location.search).get('mapa');
-    var forzar = modo === '3d';
+    var modo = new URLSearchParams(location.search).get('mapa'), forzar = modo === '3d';
+    var quieto = !forzar && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var red = navigator.connection || {}, ahorro = !forzar && (red.saveData || /^(slow-2g|2g|3g)$/.test(red.effectiveType || ''));
+    if (quieto || ahorro) document.documentElement.classList.add('sin-movimiento');
+
+    /* ---------- Medidas: dónde empieza y termina la lectura de cada parada ---------- */
+    var alto = 1, ini = [], fin = [], limite = 0;
+    function medir() {
+        alto = window.innerHeight; if (window.QORI_GUIA) window.QORI_GUIA.medir();
+        paradas.forEach(function (p, i) {
+            var b = p.getBoundingClientRect(), y = b.top + window.scrollY;
+            ini[i] = i ? y : 0; fin[i] = Math.max(ini[i], y + b.height - alto);
+        });
+        limite = recorrido.getBoundingClientRect().bottom + window.scrollY;
+    }
+    function sube(x, a, b) { var t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); }
+
+    /* y → qué se ve. De 0 a 1 en cada viaje: se cierra el servicio, viaja la cámara, aparece la
+       ilustración de la región, se funde con el terreno y se abre el servicio siguiente. */
+    function estado(y) {
+        var e = { p: 0, t: 0, i: 0, texto: [0, 0, 0, 0], postal: [0, 0, 0, 0] };
+        for (var i = 3; i > 0 && y < ini[i]; i--);
+        e.i = i; e.p = i; e.texto[i] = 1;
+        if (y > fin[i] && i < 3) {
+            var t = e.t = (y - fin[i]) / (ini[i + 1] - fin[i]);
+            e.p = i + Math.min(Math.max((t - (i ? .05 : .10)) / (i ? .61 : .56), 0), 1);
+            e.texto[i] = 1 - sube(t, i ? 0 : .04, i ? .11 : .17); e.texto[i + 1] = sube(t, .90, 1);
+            e.postal[i + 1] = sube(t, .54, .66) * (1 - sube(t, .80, .93));
+        }
+        return e;
+    }
+
+    /* ---------- Imágenes: se piden solo cuando hacen falta ---------- */
+    var vertical = window.matchMedia('(max-aspect-ratio: 9/10)').matches;
+    var fotos = [escena.querySelector('[data-foto="0"]')], nombres = ['', 'costa', 'sierra', 'selva'];
+    function foto(i) {
+        if (!fotos[i]) {
+            var f = new Image(); f.className = 'capa'; f.alt = ''; f.decoding = 'async';
+            f.src = '/assets/img/recorrido/mapa-' + nombres[i] + (vertical ? '-movil' : '-escritorio') + '.webp?v=1';
+            escena.insertBefore(f, lienzo); fotos[i] = f; f.offsetWidth;
+        }
+        return fotos[i];
+    }
+    function cargarPostal(i) {
+        var d = postales[i]; if (!d || d.firstChild) return;
+        var im = new Image(1536, 1024); im.alt = ''; im.decoding = 'async';
+        im.sizes = vertical ? '94vw' : 'min(64vw, 1000px)'; im.srcset = d.dataset.srcset; d.appendChild(im);
+    }
+
+    /* ---------- Pintar ---------- */
+    var mapa = null, dpr = 1, ys = window.scrollY, id = 0, antes = 0, vista = -1, ultimo = null;
+    function poner(el, v) { v = v < .004 ? 0 : v > .996 ? 1 : +v.toFixed(3); if (el && el._v !== v) { el._v = v; el.style.setProperty('--ver', v); el.classList.toggle('cerrado', v < .5); if (el.dataset.postal) el.style.visibility = v ? 'visible' : 'hidden'; } return v; }
+    function pintar(e, dt) {
+        var fijo = !mapa, cubre = 0;
+        textos.forEach(function (x, i) { poner(x, quieto ? Math.round(e.texto[i]) : e.texto[i]); });
+        postales.forEach(function (x, i) { if (x) cubre = Math.max(cubre, poner(x, quieto ? (e.postal[i] > .5 ? 1 : 0) : e.postal[i])); });
+        var cerca = e.t > .02 ? e.i + 1 : 0; if (cerca) cargarPostal(cerca);
+        if (fijo) {
+            var v = e.t > .6 ? e.i + 1 : e.i; if (e.t > .05) foto(e.i + 1);
+            if (v !== vista) { foto(v); fotos.forEach(function (f, i) { if (f) f.classList.toggle('fuera', i !== v); }); vista = v; }
+            return false;
+        }
+        mapa.ir(e.p, true);
+        var sigue = mapa.cuadro(dt);
+        mapa.etiquetas().forEach(function (q) {
+            var s = pines[q.k]; if (!s) return;
+            s.style.opacity = (q.a * (1 - cubre)).toFixed(2); s.style.transform = 'translate(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px)';
+        });
+        return sigue;
+    }
+
+    // Si el equipo no mueve el mapa con fluidez: primero menos resolución; si no alcanza, imágenes fijas.
+    var suma = 0, n = 0, avisos = 0;
+    function vigilar(dt) {
+        if (forzar || dt > .5) return;
+        if (++n <= 6) return;
+        suma += dt; if (n < 40) return;
+        var medio = suma / 34; suma = 0; n = 0;
+        if (medio < .042) return;
+        if (dpr > 1) { dpr = Math.max(1, dpr * .7); mapa.tamano(dpr); } else if (++avisos > 1) apagar();
+    }
+    function apagar() {
+        var m = mapa; mapa = null; vista = -1; escena.classList.remove('viva'); pintar(ultimo, 0);
+        setTimeout(function () { m.destruir(); lienzo.style.display = 'none'; }, 1200);
+    }
+
+    function cuadro(ahora) {
+        id = 0;
+        var dt = antes ? Math.min((ahora - antes) / 1000, 1) : .016, y = window.scrollY; antes = ahora;
+        if (y > limite + 50 && ys > limite) { antes = 0; return; }                               // ya no se ve
+        if (document.body.style.overflow === 'hidden') { antes = 0; return; }                     // hay una ventana abierta encima
+        ys = quieto || Math.abs(y - ys) < .4 ? y : ys + (y - ys) * (1 - Math.exp(-dt * 8.5));
+        ultimo = estado(ys);
+        var sigue = pintar(ultimo, Math.min(dt, .1)) || ys !== y;
+        if (window.QORI_GUIA) window.QORI_GUIA.cuadro(ultimo, dt, quieto || ahorro);
+        if (mapa && sigue) vigilar(dt);
+        if (sigue && !document.hidden) seguir(); else antes = 0;                                  // en lectura, nada se mueve y no gasta batería
+    }
+    function seguir() { if (!id) id = requestAnimationFrame(cuadro); }
+
+    medir(); pintar(ultimo = estado(ys), 0); seguir();
+    window.addEventListener('scroll', seguir, { passive: true });
+    window.addEventListener('resize', function () { medir(); if (mapa) mapa.tamano(dpr); seguir(); });
+    window.addEventListener('load', function () { medir(); ys = window.scrollY; seguir(); });
+    document.addEventListener('visibilitychange', seguir);
+    document.addEventListener('click', function () { setTimeout(seguir, 60); });                  // al cerrar una ventana, el mapa sigue
+    if (window.ResizeObserver) new ResizeObserver(function () { medir(); seguir(); }).observe(recorrido);
+
+    /* ---------- Mapa 3D ---------- */
     function apto() {
         if (forzar) return true;
-        if (modo === 'foto') return false;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-        var c = navigator.connection;
-        if (c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || ''))) return false;
+        if (modo === 'foto' || quieto || ahorro) return false;
         if (navigator.deviceMemory && navigator.deviceMemory < 4) return false;
         if (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) return false;
         return 'noModule' in document.createElement('script') && !!window.WebGL2RenderingContext;
     }
-    if (!apto()) return;
-
     // Sin tarjeta gráfica el navegador dibuja el 3D con el procesador y la página se traba.
-    // Se revisa antes de descargar nada: en ese caso queda la imagen fija.
+    // Se revisa antes de descargar nada: en ese caso quedan las imágenes fijas.
     function hayGrafica() {
         if (forzar) return true;
         var gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
@@ -34,96 +141,19 @@
         var cerrar = gl.getExtension('WEBGL_lose_context'); if (cerrar) cerrar.loseContext();
         return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(nombre);
     }
-
-    function script(src) {
-        return new Promise(function (ok, mal) {
-            var s = document.createElement('script');
-            s.src = src; s.async = false; s.onload = ok; s.onerror = mal; document.head.appendChild(s);
-        });
-    }
     function cuandoLibre(fn) {
         var libre = window.requestIdleCallback ? function () { requestIdleCallback(fn, { timeout: 4000 }); } : function () { setTimeout(fn, 600); };
         if (document.readyState === 'complete') libre(); else window.addEventListener('load', libre);
     }
-
-    cuandoLibre(function () {
+    if (apto()) cuandoLibre(function () {
         if (!hayGrafica()) return;
-        Promise.all([
-            import('/assets/js/mapa-3d.js?v=1'),
-            script('/assets/js/vendor/gsap.min.js'),
-            script('/assets/js/vendor/ScrollTrigger.min.js')
-        ]).then(function (r) {
-            return r[0].crearMapa({ canvas: lienzo, permitirSoftware: forzar });
-        }).then(arrancar).catch(function () { /* se queda la imagen fija */ });
+        import('/assets/js/mapa-3d.js?v=2').then(function (m) {
+            return m.crearMapa({ canvas: lienzo, permitirSoftware: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
+        }).then(function (m) {
+            dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? 1.75 : 2);
+            m.tamano(dpr); mapa = m; pintar(ultimo = estado(ys), .016);
+            lienzo.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (mapa) apagar(); });
+            requestAnimationFrame(function () { escena.classList.add('viva'); seguir(); });
+        }).catch(function () { /* se quedan las imágenes fijas */ });
     });
-
-    function arrancar(mapa) {
-        var paradas = Array.prototype.slice.call(document.querySelectorAll('.parada'));
-        var pines = {};
-        document.querySelectorAll('[data-pin]').forEach(function (e) { pines[e.dataset.pin] = e; });
-        var dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? 1.75 : 2);
-        var centros = [], enPantalla = true, id = 0, antes = 0, vivo = true;
-
-        // Cada texto manda la cámara a su parada: cuando queda al centro (en vertical, cuando se ve
-        // completo hasta el botón), la cámara ya llegó.
-        function medir() {
-            var alto = window.innerHeight, vertical = window.innerWidth / alto <= 0.9;
-            centros = paradas.map(function (p, i) {
-                var b = p.getBoundingClientRect(), y = b.top + window.scrollY;
-                return i === 0 ? 0 : vertical ? y + b.height - alto : y + b.height / 2 - alto / 2;
-            });
-        }
-        function mover(ya) {
-            var y = window.scrollY, i = 0;
-            while (i < centros.length - 2 && y > centros[i + 1]) i++;
-            var f = (y - centros[i]) / (centros[i + 1] - centros[i]);
-            // Se detiene un momento en cada parada (15 % a cada lado).
-            mapa.ir(i + Math.min(Math.max((f - 0.15) / 0.7, 0), 1), ya);
-        }
-
-        // Si el equipo no llega a mover el mapa con fluidez: primero menos resolución, luego la imagen fija.
-        var suma = 0, n = 0;
-        function vigilar(dt) {
-            if (forzar || document.hidden) return;
-            if (++n <= 8) return;
-            suma += dt;
-            if (n < 48) return;
-            var medio = suma / 40; suma = 0; n = 0;
-            if (medio < 0.045) { vigilar = function () {}; return; }
-            if (dpr > 1) { dpr = 1; mapa.tamano(dpr); } else apagar();
-        }
-        function apagar() {
-            vivo = false; cancelAnimationFrame(id); escena.classList.remove('viva');
-            setTimeout(function () { mapa.destruir(); lienzo.remove(); }, 1500);
-        }
-
-        function cuadro(t) {
-            id = 0;
-            if (!vivo || !enPantalla || document.hidden) { antes = 0; return; }
-            id = requestAnimationFrame(cuadro);
-            if (document.body.style.overflow === 'hidden') { antes = 0; return; }      // hay una ventana abierta encima
-            var dt = antes ? (t - antes) / 1000 : 0.016; antes = t;
-            mapa.cuadro(Math.min(dt, 0.1));
-            mapa.etiquetas().forEach(function (e) {
-                var s = pines[e.k]; if (!s) return;
-                s.style.opacity = e.a.toFixed(2);
-                s.style.transform = 'translate(' + e.x.toFixed(1) + 'px,' + e.y.toFixed(1) + 'px) translate(-50%,-130%)';
-            });
-            if (antes) vigilar(dt);
-        }
-        function seguir() { if (!id && vivo) id = requestAnimationFrame(cuadro); }
-
-        gsap.registerPlugin(ScrollTrigger);
-        ScrollTrigger.create({
-            trigger: recorrido, start: 'top bottom', end: 'bottom top',
-            onUpdate: function () { mover(false); },
-            onToggle: function (st) { enPantalla = st.isActive; seguir(); },
-            onRefresh: function () { mapa.tamano(dpr); medir(); mover(false); }
-        });
-        document.addEventListener('visibilitychange', seguir);
-        lienzo.addEventListener('webglcontextlost', function (e) { e.preventDefault(); apagar(); });
-
-        mapa.tamano(dpr); medir(); mover(true); mapa.cuadro(0.016);
-        requestAnimationFrame(function () { escena.classList.add('viva'); seguir(); });
-    }
 })();

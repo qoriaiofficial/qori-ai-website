@@ -1,4 +1,4 @@
-"""Genera los SVG de curvas de nivel (tarjetas y cierre) con los mismos datos que generar_mapa.py.
+"""Genera los SVG de curvas de nivel (tarjetas y cierre) (mosaicos terrarium zoom 7).
 Uso:  python generar_curvas.py <carpeta con tiles/> <carpeta de salida>"""
 import glob, math, os, sys
 import numpy as np
