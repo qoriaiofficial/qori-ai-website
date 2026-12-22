@@ -1,4 +1,4 @@
-/* QORI AI motion layer (homepage only). Adds movement only: no layout, copy or image changes.
+/* QORI AI motion layer (only on /aprende/, the former homepage). Adds movement only: no layout, copy or image changes.
    Needs gsap.min.js + ScrollTrigger.min.js (3.12.5) loaded before this file.
    Respects prefers-reduced-motion: the page stays exactly as it is today.
    Desktop: full layer. Phones (<=760px): a light title intro only. */
@@ -47,9 +47,9 @@
   /* ---------- HEADER ---------- */
   var nav = document.querySelector('nav');
   var logo = nav && nav.querySelector('img');
-  var links = nav ? nav.querySelectorAll('div.hidden a') : [];
+  var links = nav ? nav.querySelectorAll('.menu a') : [];
   links.forEach(function (a) { a.classList.add('qm-ul'); });
-  var cta = nav && nav.querySelector('a[href="#membresia"]');
+  var cta = nav && nav.querySelector('.nav-wa');
 
   var hero = document.getElementById('top');
   var land = hero.querySelector('.landscape');

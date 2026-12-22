@@ -1,5 +1,5 @@
-# Jekyll (GitHub Pages). index.html NO lleva front matter: Jekyll lo copia
-# tal cual, sin pasar por Liquid, para no tocar los scripts de checkout.
+# Jekyll (GitHub Pages). Todas las páginas usan _layouts/base.html (menú, pie, botón de
+# WhatsApp y medición). El código del checkout vive en /assets/js/aprende.js, fuera de Liquid.
 title: QORI AI
 description: Noticias de Inteligencia Artificial explicadas para tu negocio, por el Equipo QORI AI.
 url: https://universoqoriia.com
@@ -29,6 +29,10 @@ feed:
   path: noticias/feed.xml
   posts_limit: 30
 
+# Enlace único de todos los botones de WhatsApp (home, menú, pie y botón flotante).
+whatsapp: https://wa.me/51900951112?text=Hola%2C%20vengo%20de%20la%20web%20de%20QORI%20AI%20y%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios
+correo: hola@universoqoriia.com
+
 # Endpoint del formulario de Brevo (misma lista que el resto del sitio).
 brevo_form: https://d9968807.sibforms.com/serve/MUIFAHTD7AOP46mdHNhl5pkmffieZVgMOpLhPbPvAR1pTQGS9W2hP9GyUc_5UoT5xntNUrHr-gYPlfuMEq3KTzhL3WPoaKP7EgcJ0zutoJg0iNeRS2YO2mjK6bz_CmzbVVJ6pyJh7sfQr-KBZBixkRaP9bcT152sBqn2hM6SCR0DCxq-Ir246SgLwnEG8bKyj0pcPTiGJS9UZOLaew==
 
@@ -38,3 +42,7 @@ exclude:
   - astra/
   - checkout-site/
   - source-docx/
+  - docs/
+  - tools/
+  - assets/3d/FUENTES.md
+  - assets/fonts/LICENCIAS.md

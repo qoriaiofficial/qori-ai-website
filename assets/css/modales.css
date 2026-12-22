@@ -1,0 +1,294 @@
+/* QORI AI: ventanas (legales, Manifiesto, Libro de Reclamaciones). Reglas traídas tal cual del antiguo index.html. */
+
+/* ========================================================
+   MODAL STYLES 
+   ======================================================== */
+.modal-backdrop {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: #050505e6;
+    backdrop-filter: blur(14px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+    animation: fade-in 0.25s;
+    overflow-y: auto;
+}
+.modal {
+    position: relative;
+    background: #0D0D0D;
+    border: 1px solid #D4AF372e;
+    border-radius: 9px;
+    width: min(800px, 100%);
+    padding: 48px;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    box-shadow: 0 25px 100px #0007;
+}
+.modal-close {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    z-index: 20;
+    border: 1px solid #D4AF373a;
+    background: #15201988;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #FFFFFF;
+    transition: color 0.2s;
+}
+.modal-close:hover { color: #F4D35E; }
+/* Etiqueta superior de los modales legales y del manifiesto.
+   Antes no coincidia con ninguna regla, por lo que se veia sin estilo.
+   Se limita a .eyebrow.gold para no afectar a los eyebrow de
+   #modal-checkout ni #modal-priority, que llevan su propio estilo. */
+.modal .eyebrow.gold {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #D4AF37;
+    margin-bottom: 4px;
+}
+.modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    line-height: 1.2;
+    font-weight: 400;
+    margin: 17px 0;
+    color: #FFFFFF;
+}
+.modal h2 em { color: #F4D35E; font-weight: 400; font-style: italic; }
+.modal-intro {
+    font-size: 12px;
+    color: #B8B8B8;
+    line-height: 1.8;
+    margin: 0 0 28px;
+}
+.modal-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 24px 0 8px;
+    color: #FFFFFF;
+}
+.modal-content p, .modal-content li {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #B8B8B8;
+    margin-bottom: 8px;
+}
+.modal-content ul {
+    padding-left: 20px;
+    margin-bottom: 8px;
+}
+@keyframes fade-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+
+/* MANIFIESTO STYLES */
+.manifesto-body { margin-top: 8px; }
+.m-eyebrow {
+    display: block;
+    color: #F4D35E;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 32px 0 10px;
+}
+.m-statement {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.35;
+    color: #FFFFFF;
+    margin: 30px 0 10px;
+}
+.m-statement em { color: #F4D35E; font-style: italic; }
+.m-support {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #B8B8B8;
+    margin: 0;
+    max-width: 560px;
+}
+.m-closing { text-align: center; margin-top: 50px; padding-top: 30px; border-top: 1px solid #D4AF372e; }
+.m-closing .m-statement { font-size: 24px; margin: 0 auto 24px; max-width: 480px; }
+.m-signature { font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; color: #F4D35E; margin: 0 0 8px; }
+.m-tagline { font-size: 11px; letter-spacing: 1.5px; color: #B8B8B8; }
+
+/* --- modal --- */
+#modal-libro-reclamaciones {
+    --lr-gold: #D4AF37;
+    --lr-line: rgba(255,255,255,.14);
+    --lr-muted: #B8B8B8;
+}
+#modal-libro-reclamaciones .modal { width: min(840px, 100%); }
+#modal-libro-reclamaciones .lr-body { font-family: 'Inter', sans-serif; color: #FFFFFF; }
+#modal-libro-reclamaciones .lr-body *, #modal-libro-reclamaciones .lr-body *::before { box-sizing: border-box; }
+#modal-libro-reclamaciones .lr-prov {
+    background: rgba(212,175,55,.06);
+    border: 1px solid rgba(212,175,55,.28);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    font-size: 12px;
+    color: var(--lr-muted);
+    line-height: 1.7;
+}
+#modal-libro-reclamaciones .lr-prov strong { color: #FFFFFF; font-weight: 600; }
+#modal-libro-reclamaciones .lr-seccion {
+    font-size: .7rem; font-weight: 700; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--lr-gold);
+    margin: 26px 0 12px; display: flex; align-items: center; gap: .6rem;
+}
+#modal-libro-reclamaciones .lr-seccion::before {
+    content: ''; width: 24px; height: 1.5px; background: var(--lr-gold);
+}
+#modal-libro-reclamaciones .lr-campo { margin-bottom: 14px; }
+#modal-libro-reclamaciones .lr-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#modal-libro-reclamaciones label.lr-label {
+    display: block; font-size: .78rem; font-weight: 600;
+    margin-bottom: .45rem; color: var(--lr-muted);
+}
+#modal-libro-reclamaciones .lr-opcional { color: rgba(255,255,255,.35); font-weight: 400; }
+#modal-libro-reclamaciones .lr-input {
+    width: 100%; padding: .8rem 1rem;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--lr-line); border-radius: 10px;
+    color: #FFFFFF; font-size: .92rem; font-family: inherit;
+    transition: border-color .3s, background .3s, box-shadow .3s;
+}
+#modal-libro-reclamaciones .lr-input:focus {
+    outline: none; border-color: var(--lr-gold);
+    background: rgba(255,255,255,.05);
+    box-shadow: 0 0 0 3px rgba(212,175,55,.1);
+}
+#modal-libro-reclamaciones .lr-input::placeholder { color: rgba(255,255,255,.3); }
+#modal-libro-reclamaciones textarea.lr-input { resize: vertical; min-height: 110px; line-height: 1.6; }
+#modal-libro-reclamaciones .lr-radios { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#modal-libro-reclamaciones .lr-radio {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: .85rem 1rem; border: 1px solid var(--lr-line);
+    border-radius: 10px; cursor: pointer; font-size: .85rem;
+    background: rgba(255,255,255,.02); transition: all .3s;
+}
+#modal-libro-reclamaciones .lr-radio:hover { border-color: rgba(212,175,55,.45); }
+#modal-libro-reclamaciones .lr-radio input { margin-top: 3px; accent-color: var(--lr-gold); flex-shrink: 0; }
+#modal-libro-reclamaciones .lr-radio-nota { display: block; font-size: .72rem; color: var(--lr-muted); margin-top: 2px; }
+#modal-libro-reclamaciones .lr-check {
+    display: flex; align-items: flex-start; gap: 11px;
+    font-size: .82rem; color: var(--lr-muted); line-height: 1.6;
+    margin: 6px 0 4px;
+}
+#modal-libro-reclamaciones .lr-check input { margin-top: 3px; accent-color: var(--lr-gold); flex-shrink: 0; }
+#modal-libro-reclamaciones .lr-nota {
+    font-size: .75rem; color: rgba(255,255,255,.4);
+    line-height: 1.6; margin-top: 16px;
+}
+#modal-libro-reclamaciones .lr-error {
+    display: none; margin-top: 12px; padding: 11px 14px;
+    border: 1px solid rgba(255,120,100,.4); border-radius: 8px;
+    background: rgba(255,120,100,.07);
+    font-size: .8rem; color: #ffb4a2;
+}
+#modal-libro-reclamaciones .lr-error.show { display: block; }
+#modal-libro-reclamaciones .lr-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    padding: .95rem 1.5rem; font-size: .92rem; font-weight: 700;
+    font-family: inherit; border-radius: 100px; cursor: pointer;
+    border: 1px solid transparent; transition: all .35s;
+}
+#modal-libro-reclamaciones .lr-btn-oro {
+    width: 100%; margin-top: 18px;
+    background: linear-gradient(135deg, #F4D35E, #b8941f);
+    color: #1a1505;
+    box-shadow: 0 10px 28px -10px rgba(212,175,55,.6);
+}
+#modal-libro-reclamaciones .lr-btn-oro:hover { transform: translateY(-2px); }
+#modal-libro-reclamaciones .lr-btn-linea {
+    background: transparent; color: #FFFFFF;
+    border-color: rgba(212,175,55,.35);
+}
+#modal-libro-reclamaciones .lr-btn-linea:hover { background: rgba(212,175,55,.12); }
+#modal-libro-reclamaciones .lr-btn.cargando { color: transparent !important; pointer-events: none; position: relative; }
+#modal-libro-reclamaciones .lr-btn.cargando::after {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 18px; height: 18px; margin: -9px 0 0 -9px;
+    border: 2px solid rgba(0,0,0,.25); border-top-color: #1a1505;
+    border-radius: 50%; animation: co-spin .7s linear infinite;
+}
+
+/* --- constancia --- */
+#modal-libro-reclamaciones .lr-ok-icono {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: linear-gradient(135deg, #F4D35E, #b8941f);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 22px; color: #1a1505;
+}
+#modal-libro-reclamaciones .lr-codigo {
+    font-size: 1.9rem; font-weight: 800; color: var(--lr-gold);
+    letter-spacing: .04em; margin: 4px 0 6px;
+}
+#modal-libro-reclamaciones .lr-acciones {
+    display: flex; gap: 12px; justify-content: center;
+    flex-wrap: wrap; margin-top: 26px;
+}
+#modal-libro-reclamaciones .lr-constancia {
+    text-align: left; border: 1px solid var(--lr-line);
+    border-radius: 12px; padding: 20px; margin-top: 24px;
+    font-size: .82rem; line-height: 1.75; color: var(--lr-muted);
+}
+#modal-libro-reclamaciones .lr-constancia dt {
+    color: rgba(255,255,255,.45); font-size: .7rem;
+    text-transform: uppercase; letter-spacing: .12em; margin-top: 12px;
+}
+#modal-libro-reclamaciones .lr-constancia dd { margin: 2px 0 0; color: #FFFFFF; }
+
+@media (max-width: 760px) {
+    .lr-aviso { flex-direction: row; gap: 11px; padding: 12px 14px; }
+    .lr-aviso-titulo { font-size: 11.5px; }
+    .lr-aviso-legal { font-size: 8.5px; }
+    #modal-libro-reclamaciones .lr-fila,
+    #modal-libro-reclamaciones .lr-radios { grid-template-columns: 1fr; }
+}
+
+/* Impresion de la constancia: solo la hoja, sin el resto del sitio. */
+@media print {
+    body > *:not(#modal-libro-reclamaciones) { display: none !important; }
+    #modal-libro-reclamaciones {
+        display: block !important; position: static !important;
+        background: #FFFFFF !important; backdrop-filter: none !important;
+        padding: 0 !important; overflow: visible !important;
+    }
+    #modal-libro-reclamaciones .modal {
+        background: #FFFFFF !important; color: #000000 !important;
+        border: 0 !important; box-shadow: none !important;
+        width: 100% !important; max-height: none !important;
+        padding: 0 !important; overflow: visible !important;
+    }
+    #modal-libro-reclamaciones .modal-close,
+    #modal-libro-reclamaciones .lr-acciones,
+    #modal-libro-reclamaciones #lr-form-estado { display: none !important; }
+    #modal-libro-reclamaciones .lr-body,
+    #modal-libro-reclamaciones .lr-constancia,
+    #modal-libro-reclamaciones .lr-constancia dd,
+    #modal-libro-reclamaciones .lr-ok h2 { color: #000000 !important; }
+    #modal-libro-reclamaciones .lr-codigo { color: #000000 !important; }
+    #modal-libro-reclamaciones .lr-constancia { border-color: #999 !important; }
+    #modal-libro-reclamaciones .lr-ok-icono { display: none !important; }
+}
+@keyframes co-spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+/* Teléfono: menos relleno para que el texto y los formularios respiren. */
+@media (max-width: 760px) {
+    .modal-backdrop { padding: 14px; }
+    .modal { padding: 34px 20px 28px; max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); }
+    .modal h2 { font-size: 32px; }
+}

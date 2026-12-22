@@ -1,6 +1,116 @@
-/* Estilos compartidos de las páginas Jekyll (Noticias, Newsletter).
-   Las reglas de marca están copiadas tal cual del <style> de index.html. */
-        html { scroll-padding-top: 80px; }
+/* QORI AI: estilos compartidos de todas las páginas (base, menú, pie, botón de WhatsApp, newsletter). */
+@font-face { font-family: 'Inter'; src: url('/assets/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('/assets/fonts/playfair.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('/assets/fonts/playfair-italic.woff2') format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
+
+/* Base mínima, sin peso: cualquier otra regla le gana. */
+:where(*, *::before, *::after) { box-sizing: border-box; border: 0 solid; }
+:where(html) { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+:where(body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset) { margin: 0; }
+:where(ul, ol) { list-style: none; padding: 0; }
+:where(img, svg, video, canvas) { display: block; }
+:where(a) { color: inherit; text-decoration: none; }
+:where(button, input, select, textarea) { font: inherit; color: inherit; margin: 0; padding: 0; background: none; }
+:where(button) { cursor: pointer; }
+
+:root {
+    --negro: #050505; --carbon: #0D0D0D;
+    --oro: #D4AF37; --oro-luz: #F4D35E;
+    --texto: #FFFFFF; --texto-2: #B8B8B8;
+    --linea: rgba(212, 175, 55, .22);
+    --nav-alto: 76px;
+    --serif: 'Playfair Display', Georgia, serif;
+}
+@media (max-width: 1159px) { :root { --nav-alto: 64px; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.saltar { position: fixed; left: 12px; top: -60px; z-index: 120; background: var(--oro-luz); color: var(--negro); padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+.saltar:focus { top: 12px; }
+main.interior { padding-top: calc(var(--nav-alto) + 40px); }
+@media (min-width: 768px) { main.interior { padding-top: calc(var(--nav-alto) + 56px); } }
+/* El botón flotante nunca pisa contenido: en escritorio se le reserva el margen derecho. */
+@media (min-width: 1360px) and (max-width: 1500px) { main .max-w-7xl { max-width: 1160px; } }
+
+/* ===== Botones ===== */
+.ico-wa { width: 20px; height: 20px; flex: none; }
+.btn-oro {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 26px; border-radius: 999px;
+    background: var(--oro-luz); color: #0B0904;
+    font-size: 16px; font-weight: 650; line-height: 1.2; text-align: center;
+    transition: background-color .2s ease;
+}
+.btn-oro:hover { background: #FFFFFF; }
+.btn-oro:focus-visible, .nav a:focus-visible, .pie a:focus-visible, .wa-flotante:focus-visible, #nav-toggle:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 4px; }
+
+/* ===== Menú ===== */
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; background: rgba(5, 5, 5, .93); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.nav-caja { height: var(--nav-alto); max-width: 1320px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
+.marca { display: flex; align-items: center; gap: 11px; margin-right: auto; }
+.marca img { width: 48px; height: 48px; }
+.marca span { font-size: 18px; font-weight: 600; letter-spacing: .15em; color: var(--oro-luz); white-space: nowrap; }
+.menu { display: flex; align-items: center; gap: 24px; }
+.menu a { font-size: 14px; color: #CFCFCF; white-space: nowrap; transition: color .2s ease; }
+.menu a:hover { color: #FFFFFF; }
+.menu a[aria-current="page"] { color: var(--oro-luz); }
+.nav-wa { padding: 11px 18px; font-size: 14px; white-space: nowrap; gap: 8px; }
+.nav-wa .ico-wa { width: 17px; height: 17px; }
+#nav-toggle { display: none; }
+@media (min-width: 1160px) and (max-width: 1300px) { .nav-caja { gap: 20px; } .menu { gap: 17px; } .menu a { font-size: 13.5px; } .marca span { font-size: 16px; } }
+@media (max-width: 1159px) {
+    .nav-caja { padding: 0 14px 0 18px; gap: 12px; }
+    .marca img { width: 42px; height: 42px; }
+    #nav-toggle { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; color: #FFFFFF; }
+    #nav-toggle .nav-icon-close, #nav-toggle.open .nav-icon-open { display: none; }
+    #nav-toggle.open .nav-icon-close { display: block; }
+    .menu {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        padding: 8px 20px 24px; background: #0A0906; border-bottom: 1px solid var(--linea);
+        max-height: calc(100vh - var(--nav-alto)); overflow-y: auto;
+    }
+    .menu.open { display: flex; }
+    .menu a { padding: 15px 4px; font-size: 17px; color: #FFFFFF; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+    .menu a:last-child { border-bottom: 0; }
+}
+/* En teléfono el botón verde flotante ya está siempre a la vista: el del menú sobra. */
+@media (max-width: 640px) { .nav-wa { display: none; } }
+
+/* ===== Botón flotante de WhatsApp ===== */
+.wa-flotante {
+    position: fixed; z-index: 46; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #25D366; color: #FFFFFF; box-shadow: 0 6px 22px rgba(0, 0, 0, .55);
+    transition: background-color .2s ease;
+}
+.wa-flotante:hover { background: #1EBE5A; }
+.wa-flotante .ico-wa { width: 34px; height: 34px; }
+/* Franja: por debajo de 1360 px no hay margen libre a la derecha, así que el contenido se funde en
+   negro antes de llegar al botón. El botón nunca queda encima de un texto o de otro botón. */
+.wa-franja { display: none; }
+@media (max-width: 1359px) {
+    .wa-franja {
+        display: block; position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; pointer-events: none;
+        height: calc(92px + env(safe-area-inset-bottom, 0px));
+        background: linear-gradient(to top, var(--negro) calc(72px + env(safe-area-inset-bottom, 0px)), rgba(5, 5, 5, 0));
+    }
+    .wa-flotante { width: 56px; height: 56px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+    .wa-flotante .ico-wa { width: 32px; height: 32px; }
+}
+
+/* ===== Pie ===== */
+.pie { background: #000000; border-top: 1px solid rgba(255, 255, 255, .06); padding: 48px 0 56px; }
+main.interior + .pie { margin-top: 72px; }
+.pie-caja { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.pie-columnas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 44px; }
+.pie-columnas h2 { font-size: 14px; font-weight: 650; color: var(--oro-luz); margin-bottom: 8px; }
+.pie-columnas a { display: block; padding: 7px 0; font-size: 14px; color: var(--texto-2); transition: color .2s ease; }
+.pie-columnas a:hover { color: #FFFFFF; }
+@media (max-width: 1359px) { .pie { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 760px) { .pie-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } .pie-columnas a { padding: 9px 0; } }
+
+        html { scroll-padding-top: calc(var(--nav-alto) + 8px); }
         body {
             font-family: 'Inter', sans-serif;
             background-color: #050505;
@@ -32,47 +142,6 @@
                         0 22px 60px -20px rgba(244, 211, 94, 0.35),
                         0 0 40px rgba(244, 211, 94, 0.2);
         }
-
-        #mobile-nav {
-            display: none;
-            position: fixed;
-            top: 65px;
-            right: 16px;
-            width: 220px;
-            z-index: 49;
-            background: rgba(13, 13, 13, 0.96);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(212, 175, 55, 0.28);
-            border-radius: 6px;
-            padding: 8px;
-            box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.8);
-        }
-        #mobile-nav.open { display: flex; flex-direction: column; }
-        #mobile-nav a {
-            display: block;
-            padding: 13px 14px;
-            font-size: 13px;
-            font-weight: 500;
-            color: #B8B8B8;
-            text-decoration: none;
-            border-radius: 4px;
-            transition: color .25s ease, background .25s ease;
-        }
-        #mobile-nav a:hover,
-        #mobile-nav a:focus-visible {
-            color: #FFFFFF;
-            background: rgba(212, 175, 55, 0.10);
-        }
-        #nav-toggle .nav-icon-close { display: none; }
-        #nav-toggle.open .nav-icon-open { display: none; }
-        #nav-toggle.open .nav-icon-close { display: block; }
-        /* Red de seguridad: si se cruza el breakpoint con el menu
-           abierto, el panel no puede quedarse visible en escritorio. */
-        @media (min-width: 1024px) {
-            #mobile-nav { display: none !important; }
-        }
-
 
         .lr-aviso {
             display: flex;

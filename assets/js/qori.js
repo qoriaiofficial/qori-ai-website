@@ -1,31 +1,38 @@
-/* QORI AI: script compartido de las páginas Noticias y Newsletter, y del
-   bloque "El Oro de la Semana" de la página principal.
-   - Menú móvil (solo existe en las páginas Jekyll; en index.html no hace nada
-     porque allí #nav-toggle ya tiene su propio onclick).
+/* QORI AI: script compartido de todas las páginas.
+   - Menú móvil.
+   - Medición de los clics a WhatsApp.
    - Formularios .oro-form -> Brevo en segundo plano, con honeypot. */
 (function () {
     'use strict';
 
-    // ---- Menú móvil (páginas Jekyll) ----
+    // ---- Menú móvil ----
     var btn = document.getElementById('nav-toggle');
     var panel = document.getElementById('mobile-nav');
-    if (btn && panel && !btn.hasAttribute('onclick')) {
-        btn.addEventListener('click', function () {
-            var open = !panel.classList.contains('open');
-            panel.classList.toggle('open', open);
-            btn.classList.toggle('open', open);
-            btn.setAttribute('aria-expanded', String(open));
-            btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    function menu(open) {
+        panel.classList.toggle('open', open);
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    }
+    if (btn && panel) {
+        btn.addEventListener('click', function () { menu(!panel.classList.contains('open')); });
+        // Se cierra al elegir un enlace, al tocar fuera y con Escape.
+        document.addEventListener('click', function (e) {
+            if (!panel.classList.contains('open') || btn.contains(e.target)) return;
+            if (e.target.closest('#mobile-nav a') || !panel.contains(e.target)) menu(false);
         });
-        panel.addEventListener('click', function (e) {
-            if (e.target.closest('a')) {
-                panel.classList.remove('open');
-                btn.classList.remove('open');
-                btn.setAttribute('aria-expanded', 'false');
-                btn.setAttribute('aria-label', 'Abrir menú');
-            }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && panel.classList.contains('open')) { menu(false); btn.focus(); }
         });
     }
+
+    // ---- Clic en cualquier botón de WhatsApp: Meta, Google Analytics y TikTok ----
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('a[href^="https://wa.me/"]')) return;
+        if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
+        if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click');
+        if (window.ttq) window.ttq.track('Contact');
+    });
 
     // ---- Newsletter "El Oro de la Semana" ----
     var OK_MSG = '¡Listo! Revisa tu correo y confirma tu suscripción.';
@@ -39,9 +46,6 @@
             msg.textContent = ok ? OK_MSG : ERR_MSG;
             msg.classList.toggle('ok', ok);
             msg.classList.toggle('err', !ok);
-            // Clases de Tailwind para la página principal, que no carga qori.css.
-            msg.classList.toggle('text-auto-green', ok);
-            msg.classList.toggle('text-red-500', !ok);
             if (ok) form.reset();
         }
 

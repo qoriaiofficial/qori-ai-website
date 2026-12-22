@@ -1,0 +1,223 @@
+    <!-- MODAL: CHECKOUT (portado desde checkout-site) -->
+    <div id="modal-checkout" class="modal-backdrop" onclick="if(event.target === this) closeModal('modal-checkout')">
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Finaliza tu membresía">
+            <button class="modal-close" onclick="closeModal('modal-checkout')" aria-label="Cerrar">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <div class="co-body">
+
+                <!-- ===== ESTADO: FORMULARIO ===== -->
+                <div id="co-checkout-state">
+                    <div class="checkout-head">
+                        <span class="eyebrow"><span class="dot"></span>Checkout seguro</span>
+                        <h1>Finaliza tu <span class="gold-text">membresía</span></h1>
+                        <p>Estás a un paso de comenzar tu viaje con QORI AI.</p>
+                    </div>
+
+                    <!-- Billing toggle -->
+                    <div class="billing-toggle" id="billingToggle">
+                        <span class="active">Mensual</span>
+                        <div class="switch" onclick="toggleBilling()" role="button" tabindex="0" aria-label="Cambiar ciclo de facturación"></div>
+                        <span>Anual <span class="save-badge">−20%</span></span>
+                    </div>
+
+                    <div class="checkout-grid">
+
+                        <!-- ORDER SUMMARY -->
+                        <aside class="order-summary">
+                            <h3>
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                                Resumen del pedido
+                            </h3>
+                            <div class="summary-plan">
+                                <div class="summary-plan-tag" id="summaryTag">—</div>
+                                <div class="summary-plan-name" id="summaryName">—</div>
+                                <p class="summary-plan-desc" id="summaryDesc">—</p>
+                            </div>
+                            <div class="summary-row">
+                                <span>Plan seleccionado</span>
+                                <span id="summaryPlanLabel">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Ciclo de facturación</span>
+                                <span id="summaryCycle">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="summarySubtotal">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>IGV (18%)</span>
+                                <span id="summaryTax">—</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span class="amount" id="summaryTotal">—</span>
+                            </div>
+                            <div class="summary-perks">
+                                <div class="summary-perk">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                                    Garantía de 7 días
+                                </div>
+                                <div class="summary-perk">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 9.8a4 4 0 1 0 0 4.4L12 12l6.2-2.2ZM5.8 14.2a4 4 0 1 1 0-4.4L12 12l-6.2 2.2Z"/></svg>
+                                    Acceso inmediato
+                                </div>
+                                <div class="summary-perk">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg>
+                                    Cancelas cuando quieras
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- PAYMENT FORM -->
+                        <div class="payment-form">
+                            <h3>Tus datos</h3>
+                            <p class="co-form-intro">Los datos de tu tarjeta los ingresarás en el siguiente paso, en el formulario seguro de Culqi.</p>
+
+                            <!-- Culqi: la tarjeta se ingresa en Culqi Checkout (tokeniza en el navegador).
+                                 Este formulario solo recoge los datos del cliente que exige Culqi. -->
+                            <form id="payment-form" onsubmit="processPayment(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label" for="co-first-name">Nombres</label>
+                                        <input type="text" class="form-input" id="co-first-name" autocomplete="given-name" placeholder="Carlos" minlength="2" maxlength="50" pattern="[A-Za-zÀ-ÿñÑ ]{2,50}" title="Solo letras y espacios" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="co-last-name">Apellidos</label>
+                                        <input type="text" class="form-input" id="co-last-name" autocomplete="family-name" placeholder="Mendoza" minlength="2" maxlength="50" pattern="[A-Za-zÀ-ÿñÑ ]{2,50}" title="Solo letras y espacios" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label" for="co-email">Correo electrónico</label>
+                                        <input type="email" class="form-input" id="co-email" autocomplete="email" placeholder="tucorreo@ejemplo.com" minlength="5" maxlength="50" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="co-phone">Celular</label>
+                                        <input type="tel" class="form-input" id="co-phone" autocomplete="tel" placeholder="987 654 321" minlength="5" maxlength="18" pattern="\+?[0-9 \-]{5,18}" title="Solo números" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="co-address">Dirección</label>
+                                    <input type="text" class="form-input" id="co-address" autocomplete="street-address" placeholder="Av. Brasil 123, Jesús María" minlength="5" maxlength="100" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label" for="co-city">Ciudad</label>
+                                        <input type="text" class="form-input" id="co-city" autocomplete="address-level2" placeholder="Lima" minlength="2" maxlength="30" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="country-select">País</label>
+                                        <div class="select-wrap">
+                                            <select class="form-input" required id="country-select" autocomplete="country">
+                                                <option value="PE" selected>Perú</option>
+                                                <option value="AR">Argentina</option>
+                                                <option value="BO">Bolivia</option>
+                                                <option value="BR">Brasil</option>
+                                                <option value="CL">Chile</option>
+                                                <option value="CO">Colombia</option>
+                                                <option value="EC">Ecuador</option>
+                                                <option value="ES">España</option>
+                                                <option value="US">Estados Unidos</option>
+                                                <option value="MX">México</option>
+                                                <option value="PA">Panamá</option>
+                                                <option value="PY">Paraguay</option>
+                                                <option value="UY">Uruguay</option>
+                                                <option value="VE">Venezuela</option>
+                                            </select>
+                                            <span class="select-arrow">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <label class="co-check">
+                                    <input type="checkbox" id="co-tyc" required>
+                                    <span>Acepto los <a href="javascript:void(0)" onclick="openModal('modal-terminos')">Términos y Condiciones</a> y la <a href="javascript:void(0)" onclick="openModal('modal-reembolsos')">Política de Reembolsos</a>, y autorizo el cobro automático de mi membresía en cada ciclo hasta que la cancele.</span>
+                                </label>
+                                <div class="co-error" id="co-error" role="alert"></div>
+                                <button type="submit" class="btn btn-gold btn-block" id="pay-btn" style="margin-top:.5rem;">
+                                    <span id="pay-btn-text">Continuar al pago seguro</span>
+                                </button>
+                                <div class="payment-footer">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                    Pago procesado por Culqi · Los datos de tu tarjeta nunca pasan por nuestros servidores
+                                </div>
+                                <div class="trust-badges">
+                                    <div class="trust-badge">Visa</div>
+                                    <div class="trust-badge">Mastercard</div>
+                                    <div class="trust-badge">Amex</div>
+                                    <div class="trust-badge">Diners Club</div>
+                                    <div class="trust-badge">3-D Secure</div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== ESTADO: ÉXITO ===== -->
+                <div id="co-success-state" style="display:none;">
+                    <div class="success-content">
+                        <div class="success-icon">
+                            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        </div>
+                        <h1>¡Bienvenido a <span class="gold-text">QORI AI</span>!</h1>
+                        <p>Tu membresía <strong id="co-success-plan">—</strong> está activa.</p>
+                        <div class="success-steps">
+                            <div class="success-step">
+                                <div class="success-step-num">1</div>
+                                <div><h4>Revisa tu correo</h4><p>Te enviamos la confirmación de tu suscripción a <strong id="co-success-email">—</strong>. Si no la ves, revisa tu carpeta de spam.</p></div>
+                            </div>
+                            <div class="success-step">
+                                <div class="success-step-num">2</div>
+                                <div>
+                                    <h4>Únete a la comunidad QORI</h4>
+                                    <p>Tu acceso es inmediato: entra al grupo de WhatsApp de miembros, donde compartimos los recursos, talleres y novedades de tu membresía.</p>
+                                    <!-- El enlace NO está en el HTML público: lo entrega el Worker solo con la suscripción activa. -->
+                                    <a class="btn btn-gold co-community-btn" id="co-community-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Unirme al grupo de WhatsApp</a>
+                                    <p class="co-community-fallback" id="co-community-fallback" hidden>Te enviamos el enlace de acceso a tu correo.</p>
+                                </div>
+                            </div>
+                            <div class="success-step">
+                                <div class="success-step-num">3</div>
+                                <div><h4>Preséntate</h4><p>Cuéntanos quién eres y qué quieres lograr con la IA. Si tienes cualquier duda, escríbenos a soporte@universoqoriia.com.</p></div>
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+                            <button class="btn btn-gold" onclick="closeModal('modal-checkout')">Ir al inicio</button>
+                            <button class="btn btn-outline" onclick="resetCheckout()">Volver a planes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== ESTADO: CONFIRMANDO / PENDIENTE =====
+                     Suscripción creada pero sin primer cobro confirmado (status Culqi 1/5),
+                     o resultado incierto (202). No se ofrece "reintentar" para evitar doble cobro. -->
+                <div id="co-pending-state" style="display:none;">
+                    <div class="success-content">
+                        <div class="co-spinner" id="co-pending-spinner" aria-hidden="true"></div>
+                        <h1 id="co-pending-title">Confirmando tu pago…</h1>
+                        <p id="co-pending-msg">Estamos confirmando tu primer cobro con el banco. No cierres esta ventana.</p>
+                        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap" id="co-pending-actions" hidden>
+                            <button class="btn btn-gold" onclick="closeModal('modal-checkout')">Entendido</button>
+                            <a class="btn btn-outline" href="mailto:soporte@universoqoriia.com">Escribir a soporte</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== PIE LEGAL ===== -->
+                <div class="co-legal">
+                    <p>QORI AI es el ecosistema de IA del Perú. Aprende, automatiza, evoluciona.</p>
+                    <div class="co-legal-links">
+                        <a onclick="closeModal('modal-checkout'); openModal('modal-terminos')">Términos</a>
+                        <a onclick="closeModal('modal-checkout'); openModal('modal-privacidad')">Privacidad</a>
+                        <a onclick="closeModal('modal-checkout'); openModal('modal-reembolsos')">Reembolsos</a>
+                    </div>
+                    <div class="co-legal-bottom">© 2026 QORI AI. Todos los derechos reservados.</div>
+                </div>
+
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,36 @@
+    <script>
+    // Direcciones antiguas de la portada (/#why, /#membresia...): esas secciones viven ahora en /aprende/.
+    (function () {
+        var movidas = ' why qoribot peru herramientas panorama-ia method recursos cursos membresia comunidad plus pro priority ';
+        function mover() {
+            var h = location.hash.slice(1);
+            if (h && movidas.indexOf(' ' + h + ' ') > -1) location.replace('/aprende/' + location.search + '#' + h);
+        }
+        mover();
+        window.addEventListener('hashchange', mover);
+    })();
+    </script>
+    <link rel="preload" as="image" href="/assets/img/mapa-movil.webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/img/mapa-escritorio.webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "QORI AI",
+        "url": "https://universoqoriia.com",
+        "logo": "https://universoqoriia.com/logo.png",
+        "email": "hola@universoqoriia.com",
+        "areaServed": "PE",
+        "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "telephone": "+51 900 951 112", "availableLanguage": "es" },
+        "sameAs": [
+            "https://www.instagram.com/universo_qori_ia/",
+            "https://www.youtube.com/channel/UCmLTrqBjfyN7VgADJFnLiog",
+            "https://www.tiktok.com/@universo_qori_ia"
+        ],
+        "makesOffer": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lanzamiento QORI", "description": "Configuramos tu Instagram y TikTok, editamos tus videos y armamos tu calendario de publicación." }, "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": 1000, "priceCurrency": "PEN", "unitText": "mes" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web QORI", "description": "La página web de tu negocio, con botón directo a WhatsApp." }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 2200, "priceCurrency": "PEN" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gestión de marketing", "description": "Tu estrategia de marketing mensual, de la mano de nuestro equipo." }, "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": 2500, "priceCurrency": "PEN", "unitText": "mes" } }
+        ]
+    }
+    </script>

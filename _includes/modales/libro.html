@@ -1,0 +1,142 @@
+    <!-- MODAL: LIBRO DE RECLAMACIONES VIRTUAL (Art. 150 Ley 29571) -->
+    <div id="modal-libro-reclamaciones" class="modal-backdrop" onclick="if(event.target === this) closeModal('modal-libro-reclamaciones')">
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Libro de Reclamaciones">
+            <button class="modal-close" onclick="closeModal('modal-libro-reclamaciones')" aria-label="Cerrar">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <div class="lr-body">
+
+                <!-- ===== FORMULARIO ===== -->
+                <div id="lr-form-estado">
+                    <span class="eyebrow gold">LIBRO DE RECLAMACIONES</span>
+                    <h2>Hoja de <em>Reclamación</em></h2>
+                    <p class="modal-intro">
+                        Conforme al Artículo 150 del Código de Protección y Defensa del Consumidor.
+                        Recibirás una respuesta en un plazo máximo de 15 días hábiles.
+                    </p>
+
+                    <div class="lr-prov">
+                        <strong>Proveedor:</strong> QORI AI &nbsp;·&nbsp;
+                        <strong>RUC:</strong> 10436928861 &nbsp;·&nbsp;
+                        <strong>Domicilio:</strong> <span style="white-space:pre-wrap;">CALLE EDUARDO MENDOZA MZ.B LT.5 URB. LAS LILAS -  SANTIAGO DE SURCO</span>
+                    </div>
+
+                    <form id="lr-form" onsubmit="lrEnviar(event)">
+
+                        <div class="lr-seccion">Tipo de solicitud</div>
+                        <div class="lr-radios">
+                            <label class="lr-radio">
+                                <input type="radio" name="tipo" value="reclamo" required>
+                                <span>Reclamo
+                                    <span class="lr-radio-nota">Disconformidad con el producto o servicio.</span>
+                                </span>
+                            </label>
+                            <label class="lr-radio">
+                                <input type="radio" name="tipo" value="queja">
+                                <span>Queja
+                                    <span class="lr-radio-nota">Disconformidad con la atención recibida.</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="lr-seccion">Datos del consumidor</div>
+                        <div class="lr-campo">
+                            <label class="lr-label" for="lr-nombre">Nombre completo</label>
+                            <input class="lr-input" id="lr-nombre" name="nombre" type="text" maxlength="200" required>
+                        </div>
+                        <div class="lr-fila">
+                            <div class="lr-campo">
+                                <label class="lr-label" for="lr-documento">Documento de identidad (DNI, CE o pasaporte)</label>
+                                <input class="lr-input" id="lr-documento" name="documento" type="text" maxlength="20" required>
+                            </div>
+                            <div class="lr-campo">
+                                <label class="lr-label" for="lr-email">Correo electrónico</label>
+                                <input class="lr-input" id="lr-email" name="email" type="email" maxlength="254" required>
+                            </div>
+                        </div>
+                        <div class="lr-fila">
+                            <div class="lr-campo">
+                                <label class="lr-label" for="lr-telefono">Teléfono <span class="lr-opcional">· opcional</span></label>
+                                <input class="lr-input" id="lr-telefono" name="telefono" type="tel" maxlength="30">
+                            </div>
+                            <div class="lr-campo">
+                                <label class="lr-label" for="lr-apoderado">Padre, madre o apoderado <span class="lr-opcional">· solo si eres menor de edad</span></label>
+                                <input class="lr-input" id="lr-apoderado" name="apoderado" type="text" maxlength="200">
+                            </div>
+                        </div>
+
+                        <div class="lr-seccion">Identificación del bien contratado</div>
+                        <div class="lr-radios">
+                            <label class="lr-radio">
+                                <input type="radio" name="bien" value="producto" required>
+                                <span>Producto</span>
+                            </label>
+                            <label class="lr-radio">
+                                <input type="radio" name="bien" value="servicio">
+                                <span>Servicio</span>
+                            </label>
+                        </div>
+                        <div class="lr-campo" style="margin-top:14px;">
+                            <label class="lr-label" for="lr-descripcion">Descripción del producto o servicio</label>
+                            <input class="lr-input" id="lr-descripcion" name="descripcionBien" type="text" maxlength="500" required>
+                        </div>
+                        <div class="lr-campo">
+                            <label class="lr-label" for="lr-monto">Monto reclamado <span class="lr-opcional">· opcional</span></label>
+                            <input class="lr-input" id="lr-monto" name="monto" type="text" maxlength="30" placeholder="S/">
+                        </div>
+
+                        <div class="lr-seccion">Detalle</div>
+                        <div class="lr-campo">
+                            <label class="lr-label" for="lr-detalle">Describe lo ocurrido</label>
+                            <textarea class="lr-input" id="lr-detalle" name="detalle" maxlength="5000" required></textarea>
+                        </div>
+                        <div class="lr-campo">
+                            <label class="lr-label" for="lr-pedido">¿Qué solicitas?</label>
+                            <textarea class="lr-input" id="lr-pedido" name="pedido" maxlength="2000" required style="min-height:80px;"></textarea>
+                        </div>
+
+                        <label class="lr-check">
+                            <input type="checkbox" id="lr-conformidad" name="conformidad" required>
+                            <span>Confirmo que estoy conforme con los términos de esta hoja de reclamación.</span>
+                        </label>
+
+                        <div class="lr-error" id="lr-error" role="alert"></div>
+
+                        <button type="submit" class="lr-btn lr-btn-oro" id="lr-enviar">Registrar reclamación</button>
+
+                        <p class="lr-nota">
+                            Tus datos se usan únicamente para atender esta reclamación, conforme a la
+                            Ley 29733 de Protección de Datos Personales. La reclamación queda registrada
+                            con numeración correlativa y fecha, y podrás imprimirla o descargarla.
+                        </p>
+                    </form>
+                </div>
+
+                <!-- ===== CONSTANCIA ===== -->
+                <div id="lr-ok-estado" class="lr-ok" style="display:none;">
+                    <div style="text-align:center;">
+                        <div class="lr-ok-icono">
+                            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        </div>
+                        <h2>Reclamación <em>registrada</em></h2>
+                        <div class="lr-codigo" id="lr-codigo">—</div>
+                        <p class="modal-intro" id="lr-fecha">—</p>
+                        <p class="modal-intro">
+                            Guarda este código. Responderemos en un plazo máximo de 15 días hábiles
+                            al correo que registraste.
+                        </p>
+                    </div>
+
+                    <dl class="lr-constancia" id="lr-constancia"></dl>
+
+                    <div class="lr-acciones">
+                        <button type="button" class="lr-btn lr-btn-oro" style="width:auto;margin:0;" onclick="window.print()">Imprimir</button>
+                        <button type="button" class="lr-btn lr-btn-linea" onclick="lrDescargar()">Descargar copia</button>
+                        <button type="button" class="lr-btn lr-btn-linea" onclick="closeModal('modal-libro-reclamaciones')">Cerrar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
