@@ -8,7 +8,7 @@ import {
 } from './vendor/three-qori.min.js?v=3';
 import { GLTFLoader, MeshoptDecoder } from './vendor/gltf-qori.min.js?v=1';
 
-const V = 1;                      // versión de los modelos
+const V = 2;                      // versión de los modelos
 const PASO = .72;                 // cuánto avanza en un ciclo completo de caminar (1 = media figura)
 const suave = (dt, r) => 1 - Math.exp(-dt * r), entre = (x, a, b) => Math.min(Math.max(x, a), b);
 
@@ -53,6 +53,8 @@ export async function crearQoriBot({ lienzo, ligero }) {
     o.frustumCulled = false; const m = o.material, n = m.name, brilla = /^(Halo|Brillo)/.test(n); o.castShadow = o.receiveShadow = !ligero && !brilla;
     if (brilla || n === 'Cristal' || n === 'Luz') m.toneMapped = false;                                                     // los que dan luz conservan su color puro
     if (brilla) { m.depthWrite = false; m.blending = AdditiveBlending; o.renderOrder = 5; }
+    // La cara manda: se dibuja siempre encima del visor, sin prueba de profundidad, con color constante. Nada puede taparla, apagarla ni hacerla parpadear.
+    if (n === 'Cara' || n === 'Halo') { m.depthTest = m.depthWrite = false; m.toneMapped = false; m.fog = false; m.transparent = true; o.renderOrder = n === 'Cara' ? 8 : 7; o.castShadow = o.receiveShadow = false; }
     if (n === 'Cristal') { m.color.setRGB(1, .36, .02); m.emissive.setRGB(1, .50, .02); m.emissiveIntensity = 2.6; m.envMapIntensity = .55; }      // cristal dorado
     if (n === 'BrilloCristal') m.color.setRGB(1, .42, .03);
     for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (m[k]) m[k].anisotropy = 4;
@@ -62,9 +64,9 @@ export async function crearQoriBot({ lienzo, ligero }) {
   /* ---------- Movimientos ---------- */
   const mezcla = new AnimationMixer(bot), A = {}, peso = {}, dura = {};
   gltf.animations.forEach(c => { const a = A[c.name] = mezcla.clipAction(c); a.play(); a.paused = true; peso[c.name] = c.name === 'quieto' ? 1 : 0; dura[c.name] = c.duration; });
-  const T = { quieto: 0, camina: 0, habla: 0, saluda: 0, senala: 0 }, E = new Euler(), Q = new Quaternion(), v1 = new Vector3(), v2 = new Vector3(), v3 = new Vector3();
+  const T = { quieto: 0, camina: 0, habla: 0, saluda: 0, senala: 0 }, E = new Euler(), Q = new Quaternion(), Q2 = new Quaternion(), tope = (a, l) => l * Math.tanh(a / l), v1 = new Vector3(), v2 = new Vector3(), v3 = new Vector3();
   const ojos = ['ojoL', 'ojoR', 'boca'].map(n => H[n]), base = ojos.map(o => o.position.clone());
-  let gesto = '', andar = 0, giro = 0, mx = 0, my = 0, parpadeo = 2.2, apunta = 0, W = 1, Al = 1, px = 100;
+  let gesto = '', andar = 0, giro = 0, mx = 0, my = 0, apunta = 0, W = 1, Al = 1, px = 100;
   function gira(h, a, b, c, o) { H[h].quaternion.premultiply(Q.setFromEuler(E.set(a, b, c, o || 'XYZ'))); }
 
   /* s = { avance: px recorridos desde el cuadro anterior (con signo), mira: [x, y] de -1 a 1, boton: {x, y} en px del lienzo, o null } */
@@ -72,7 +74,7 @@ export async function crearQoriBot({ lienzo, ligero }) {
     const vel = dt ? s.avance / dt : 0, camina = Math.abs(vel) > 9;
     andar += ((camina ? 1 : 0) - andar) * suave(dt, camina ? 11 : 7); if (andar < .004) andar = 0;
     // Mira hacia donde va: a la derecha al bajar, a la izquierda al subir. Quieto, de frente.
-    giro += ((camina ? Math.sign(vel) * 1.24 : 0) - giro) * suave(dt, camina ? 9 : 6);
+    giro += ((camina ? Math.sign(vel) * .98 : 0) - giro) * suave(dt, camina ? 9 : 6);
     if (camina && gesto) gesto = '';
     T.quieto = (T.quieto + dt) % dura.quieto; T.camina = (T.camina + Math.min(Math.abs(s.avance) / px / PASO, dt * 2.6)) % dura.camina;
     if (gesto) {
@@ -90,8 +92,11 @@ export async function crearQoriBot({ lienzo, ligero }) {
     // Cabeza y ojos siguen el puntero o el dedo
     const f = 1 - andar * .75; mx += (s.mira[0] * f - mx) * suave(dt, 7); my += (s.mira[1] * f - my) * suave(dt, 7);
     const c = 1 - peso.senala * .55; gira('neck', -my * .12 * c, mx * .22 * c, 0, 'YXZ'); gira('head', -my * .24 * c, mx * .42 * c, -mx * .03, 'YXZ'); gira('chest', 0, mx * .10 * c, 0);
-    parpadeo -= dt; if (parpadeo < -.17) parpadeo = 2 + Math.random() * 3.6; const p = parpadeo < 0 ? 1 - Math.abs(parpadeo / -.17 * 2 - 1) : 0;
-    ojos.forEach((o, i) => { const b = base[i]; o.position.set(b.x + mx * (i < 2 ? .022 : .014), b.y + my * (i < 2 ? .016 : .008), b.z - mx * mx * .006); if (i < 2) o.scale.y = 1 - .9 * p; });
+    // Los ojos acompañan un poco la mirada. No parpadea: la cara está completa siempre.
+    ojos.forEach((o, i) => { const b = base[i]; o.position.set(b.x + mx * .004, b.y + my * .006, b.z); });
+    // Límite de la cabeza: haga lo que haga el cuerpo (caminar de lado, señalar, mirar), la cara queda hacia quien mira, con los dos ojos y la sonrisa a la vista.
+    bot.updateMatrixWorld(true); E.setFromQuaternion(H.head.getWorldQuaternion(Q), 'YXZ'); E.set(tope(E.x, .20), tope(E.y, .37), tope(E.z, .16), 'YXZ');
+    H.head.quaternion.copy(H.head.parent.getWorldQuaternion(Q2).invert().multiply(Q.setFromEuler(E)));
 
     // Al señalar, el brazo apunta de verdad al botón
     if (peso.senala > .02 && s.boton) {

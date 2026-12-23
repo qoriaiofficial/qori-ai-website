@@ -40,11 +40,11 @@ V=np.c_[Vx[:,0],crist(Vx[:,0],Vx[:,1]),Vx[:,1]];m=Ma(V,F,'visor');nn=np.cross(V[
 def cinta(P,w,nom,h,cer=7):
     """trazo luminoso de ancho w con puntas redondas sobre el cristal"""
     P=np.asarray(P,float);T=nz(np.gradient(P,axis=0));N=np.c_[-T[:,1],T[:,0]];o=np.r_[P+N*w/2,[P[-1]+w/2*(T[-1]*np.sin(a)+N[-1]*np.cos(a)) for a in np.linspace(0,np.pi,cer+2)[1:-1]],(P-N*w/2)[::-1],[P[0]-w/2*(T[0]*np.sin(a)+N[0]*np.cos(a)) for a in np.linspace(0,np.pi,cer+2)[1:-1]]]
-    S=lambda a,b,h:np.c_[a,crist(a,b)-h,b];m=placa(o,S,.2,2.2,.7,5.5,'cian');pon(nom,m,h,ang=60,esc=.6)
+    S=lambda a,b,h:np.c_[a,crist(a,b)-h,b];m=placa(o,S,1.6,3.6,.7,5.5,'cian');pon(nom,m,h,ang=60,esc=.6)
     # halo suave: contornos paralelos al trazo que se apagan hacia afuera
     V=[];A=[]
     for r_,al in ((.4,.60),(w/2,.60),(w/2+1.6,.40),(w/2+4.2,.19),(w/2+7.4,.07),(w/2+12,0.)):
-        q=np.r_[P+N*r_,[P[-1]+r_*(T[-1]*np.sin(a)+N[-1]*np.cos(a)) for a in np.linspace(0,np.pi,cer+2)[1:-1]],(P-N*r_)[::-1],[P[0]-r_*(T[0]*np.sin(a)+N[0]*np.cos(a)) for a in np.linspace(0,np.pi,cer+2)[1:-1]]];V.append(np.c_[q[:,0],crist(q[:,0],q[:,1])-1.2,q[:,1]]);A.append(np.full(len(q),al))
+        q=np.r_[P+N*r_,[P[-1]+r_*(T[-1]*np.sin(a)+N[-1]*np.cos(a)) for a in np.linspace(0,np.pi,cer+2)[1:-1]],(P-N*r_)[::-1],[P[0]-r_*(T[0]*np.sin(a)+N[0]*np.cos(a)) for a in np.linspace(0,np.pi,cer+2)[1:-1]]];V.append(np.c_[q[:,0],crist(q[:,0],q[:,1])-2.6,q[:,1]]);A.append(np.full(len(q),al))
     k=len(q);jj=np.arange(k);kk=(jj+1)%k;F=np.vstack([np.r_[np.c_[i*k+jj,i*k+kk,(i+1)*k+kk],np.c_[i*k+jj,(i+1)*k+kk,(i+1)*k+jj]] for i in range(5)]);V=np.vstack(V);nn_=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]).sum(0);F=F if nn_[1]<0 else F[:,::-1];EX['halo_'+nom]=dict(V=V,F=F,a=np.concatenate(A),h=h)
 for s,k in ((1,'L'),(-1,'R')): t=np.linspace(np.pi,0,15);cinta(np.r_[[(s*55-20,622),(s*55-20,627)],np.c_[s*55-20*np.cos(t)*-1,630+18.5*np.sin(t)],[(s*55+20,627),(s*55+20,622)]],8.6,'ojo_'+k,'ojo.'+k)
 u=np.linspace(-1,1,15);cinta(np.c_[u*20.5,596.2+7.6*np.abs(u)**2.1],6.8,'boca','boca')

@@ -10,7 +10,6 @@
     var paradas = Array.prototype.slice.call(document.querySelectorAll('.parada')), globos = paradas.map(function (p) { return p.querySelector('.globo'); });
     var cierre = document.querySelector('.cierre-guia'), cierreFoto = cierre && cierre.querySelector('.guia-cuerpo'), boton = document.querySelector('#cierre .btn-oro');
     var sitio = [], ancho = 1, W = 1, H = 1, suelo = 34, vertical = false, bot = null, abierto = -1, visible = false;
-    var calmado = document.documentElement.classList.contains('sin-movimiento');
     var apoyo = paradas.map(function (p) { return p.querySelector('h1, .ficha'); }), textos = paradas.map(function (p) { return p.querySelector('.caja, .ficha'); });
 
     function medir() {
@@ -27,22 +26,19 @@
     window.QORI_GUIA = { medir: medir, cuadro: function (e, dt, fijo) {
         if (!sitio.length) medir();
         fijo = fijo || !bot;
-        var i = e.i, t = e.t, s = sitio[i], x = 0, llego = true, se = 1, op = 1, k, q;
-        var sale = vertical ? [0, i ? .13 : .17] : [.03, .40], entra = vertical ? [.81, .97] : [.90, .995];      // en teléfono va y viene con la ficha
+        var i = e.i, t = e.t, s = sitio[i], x = 0, llego = true, se = 1, k, q;
+        var sale = vertical ? [0, .10] : [.02, .40], entra = vertical ? [.90, .985] : [.83, .985];      // en teléfono camina sobre el borde de la ficha: sale antes de que se cierre y entra cuando ya se abrió
         if (t > 0 && fijo) { if (t > .5) s = sitio[++i]; }
         else if (t > sale[0]) {
-            if (t < sale[1]) {                                                                          // se va caminando
-                k = (t - sale[0]) / (sale[1] - sale[0]); llego = false;
-                x = curva(k) * ((vertical ? W + 20 : W - ancho - 120) - s.x); op = vertical ? 1 : 1 - curva((k - .62) / .30);      // se despide antes de llegar al botón de WhatsApp
-            } else if (t > entra[0]) {                                                                   // entra en la parada siguiente
-                s = sitio[++i]; q = (t - entra[0]) / (entra[1] - entra[0]);        // sale de detrás de la ficha, que ya está abierta
-                x = -(1 - curva(q)) * (vertical ? s.x + ancho : ancho * 1.25); op = vertical ? 1 : curva((q - .26) / .22); llego = q > .97;
-            } else se = 0;
+            // Sale y entra caminando por el borde derecho de la pantalla. Nunca se desvanece: su cara está completa en cada cuadro.
+            // El botón de WhatsApp siempre queda por encima de él.
+            if (t < sale[1]) { k = (t - sale[0]) / (sale[1] - sale[0]); llego = false; x = curva(k) * (W + ancho * .35 - s.x); }
+            else if (t > entra[0]) { s = sitio[++i]; q = (t - entra[0]) / (entra[1] - entra[0]); x = (1 - curva(q)) * (W + ancho * .35 - s.x); llego = q > .97; }
+            else se = 0;
         }
         // El suelo: en pantallas anchas, el borde de abajo; en teléfono, el borde de arriba de la ficha (o del título en la portada).
         var y = vertical ? H - apoyo[i].getBoundingClientRect().top + (i ? 0 : 12) : suelo;
-        if (vertical || fijo) { op = calmado ? 1 : Math.min(1, e.texto[i] * 1.4); if (fijo && e.texto[i] < .5) se = 0; }
-        guia.style.opacity = op.toFixed(3);
+        if (fijo && e.texto[i] < .5) se = 0;                                                        // la imagen fija aparece o no aparece: tampoco se desvanece
         guia.style.visibility = se ? 'visible' : 'hidden'; visible = !!se;
         guia.style.transform = 'translate(' + (s.x + x).toFixed(1) + 'px,' + (-y).toFixed(1) + 'px)';
         var a = llego && se ? i : -1; if (a !== abierto) { abierto = a; charla = .35; turno = 0; }
@@ -57,7 +53,7 @@
     function vivo(op) {
         if (encendido || !window.IntersectionObserver) return; encendido = true; forzar = op.forzar; ligero = op.ligero;
         lienzo = document.createElement('canvas'); lienzo.className = 'guia-3d'; lienzo.setAttribute('aria-hidden', 'true');
-        import('/assets/js/qoribot-3d.js?v=1').then(function (m) { return m.crearQoriBot({ lienzo: lienzo, ligero: ligero }); }).then(function (b) {
+        import('/assets/js/qoribot-3d.js?v=2').then(function (m) { return m.crearQoriBot({ lienzo: lienzo, ligero: ligero }); }).then(function (b) {
             bot = b; dpr = Math.min(window.devicePixelRatio || 1, 2); window.QORI_GUIA.bot = b;
             lienzo.addEventListener('webglcontextlost', function (e) { e.preventDefault(); apagar(); });
             if (cierre) new IntersectionObserver(function (l) { cierreCerca = l[l.length - 1].isIntersecting; latir(); }, { rootMargin: '10% 0px' }).observe(cierre);

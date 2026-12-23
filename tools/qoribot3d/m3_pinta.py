@@ -201,7 +201,10 @@ def _ao(rn_):
 cs=np.linspace(0,len(su),17).astype(int)
 with mp.get_context('fork').Pool(4) as po: ao_=np.concatenate(po.map(_ao,list(zip(cs[:-1],cs[1:]))))
 A=np.full((T//2,T//2),np.nan);A[im[::2,::2]>=0]=ao_;m=np.isnan(A);id_=nd.distance_transform_edt(m,return_distances=False,return_indices=True);A=A[tuple(id_)];w=cv2.GaussianBlur((~m).astype('f4'),(0,0),1.1);A=np.where(m,A,cv2.GaussianBlur(np.where(m,0,A).astype('f4'),(0,0),1.1)/np.maximum(w,1e-3));A=cv2.resize(A.astype('f4'),(T,T),interpolation=cv2.INTER_LINEAR);ao=np.clip(A[ok],0,1)**1.05;print('oclusión',round(time.time()-t0,1),'s')
-lum=emi.max(1)>.05;k_=np.where(met>.5,.42+.58*ss(.12,.85,ao),.50+.50*ss(.08,.90,ao));k_=np.where(lum,1,k_);tn=np.where((met>.5)[:,None],np.stack([k_**.8,k_,k_**1.35],1),np.stack([k_**.78,k_,k_**1.16],1));col*=tn;rug=np.clip(rug+(met>.5)*(1-ss(.1,.6,ao))*.22,.04,1)
+lum=emi.max(1)>.05
+# el cristal refleja en los bordes, pero no detrás de los ojos ni de la sonrisa
+_v=sel('visor');_e=(np.abs(P[_v][:,0]/92)**3+np.abs((P[_v][:,2]-628)/44)**3)**(1/3);ao[_v]=.10+.90*ss(.92,1.12,_e)
+k_=np.where(met>.5,.42+.58*ss(.12,.85,ao),.50+.50*ss(.08,.90,ao));k_=np.where(lum,1,k_);tn=np.where((met>.5)[:,None],np.stack([k_**.8,k_,k_**1.35],1),np.stack([k_**.78,k_,k_**1.16],1));col*=tn;rug=np.clip(rug+(met>.5)*(1-ss(.1,.6,ao))*.22,.04,1)
 # ================================ normales desde el relieve
 Hm=np.zeros((T,T),'f4');Hm[ok]=alt;Hm=np.where(ok,Hm,0);sc=np.sqrt(a2/np.maximum(a3,1e-9));se=np.zeros((T,T),'f4');se[ok]=np.clip(sc[f],.2,6);lab=np.where(ok,1,0)
 def der(ax):

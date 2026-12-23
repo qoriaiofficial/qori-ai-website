@@ -38,13 +38,13 @@ def pesos(nm,h,V,q):
         elif h.startswith('cadera.'): W[:,ID['thigh'+h[6:]]]=.5;W[:,ID['pelvis']]=.5
         else: W[:,ID[AL.get(h,h)]]=1
     i=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,i,1);return i,w/w.sum(1,keepdims=True)
-LUZ=('ojo_L','ojo_R','boca','lente','luz');G_={0:[],1:[],2:[]};n0={0:0,1:0,2:0}
+CARA=('ojo_L','ojo_R','boca');LUZ=('lente','luz');G_={0:[],1:[],2:[],5:[]};n0={0:0,1:0,2:0,5:0}      # la cara va aparte: color puro, sin textura, luces ni recortes
 # caras que nunca se ven: tapadas por piezas del mismo hueso (se mueven juntas, así que siguen tapadas en cualquier pose)
 import trimesh;from trimesh.ray.ray_pyembree import RayMeshIntersector
 GR={};DI=np.random.default_rng(3).normal(size=(72,3));DI/=np.linalg.norm(DI,axis=1,keepdims=True);OCU={}
 for i,(nm,R,t,h) in enumerate(IN):
     hh=PES.get(nm,h) if h.startswith('torso') else AL.get(h,h)
-    if h=='capa' or h.startswith(('torso','cadera','rodilla')) and nm not in PES: continue
+    if nm in CARA or h=='capa' or h.startswith(('torso','cadera','rodilla')) and nm not in PES: continue
     GR.setdefault('pelvis' if hh in('pelvis',) else hh,[]).append(i)
 for hh,L in GR.items():
     VV=[];FF=[];b=0;ini=[]
@@ -59,7 +59,7 @@ for hh,L in GR.items():
     for i,a,b in zip(L,np.cumsum([0]+ini[:-1]),np.cumsum(ini)): OCU[i]=ve[a:b]
 print('caras siempre tapadas que se quitan',sum((~v).sum() for v in OCU.values()))
 for i_,(nm,R,t,h) in enumerate(IN):
-    p=PR[nm];V=p['V']@R.T+t;F=p['F'] if np.linalg.det(R)>0 else p['F'][:,::-1];N,ok=norm_pieza(p,V,F,R);k_=OCU.get(i_,np.ones(len(F),bool));N=N[np.repeat(k_[ok],3)];F=F[ok&k_];g=1 if nm=='gema' else 2 if nm in LUZ else 0;C=F.ravel();cl=np.c_[C,np.round(N*300)].astype(int);_,iu,iv=np.unique(cl,axis=0,return_index=True,return_inverse=True);j,w=pesos(nm,h,V,p['q']);G_[g].append((w_(V[C[iu]]),N[iu],p['uv'][C[iu]],j[C[iu]],w[C[iu]],iv.ravel().reshape(-1,3)+n0[g]));n0[g]+=len(iu)
+    p=PR[nm];V=p['V']@R.T+t;F=p['F'] if np.linalg.det(R)>0 else p['F'][:,::-1];N,ok=norm_pieza(p,V,F,R);k_=OCU.get(i_,np.ones(len(F),bool));N=N[np.repeat(k_[ok],3)];F=F[ok&k_];g=1 if nm=='gema' else 2 if nm in LUZ else 5 if nm in CARA else 0;C=F.ravel();cl=np.c_[C,np.round(N*300)].astype(int);_,iu,iv=np.unique(cl,axis=0,return_index=True,return_inverse=True);j,w=pesos(nm,h,V,p['q']);G_[g].append((w_(V[C[iu]]),N[iu],p['uv'][C[iu]],j[C[iu]],w[C[iu]],iv.ravel().reshape(-1,3)+n0[g]));n0[g]+=len(iu)
 G_={k:[np.vstack(x) for x in zip(*L)] for k,L in G_.items()};V,N,U,J,W,F=G_[0];print('caras',sum(len(g[5]) for g in G_.values()),'vértices',len(V),'huesos',len(HU))
 # halos de ojos y boca, y brillo del cristal
 def junta(pre):
@@ -191,6 +191,7 @@ def buf(a,tipo,comp,tgt=None,mm=False):
     ac.append(d);return len(ac)-1
 pri=[]
 for g in (0,1,2): V_,N_,U_,J_,W_,F_=G_[g];pri.append(dict(attributes=dict(POSITION=buf(G(V_).astype('f4'),'VEC3',5126,34962,True),NORMAL=buf(G(N_).astype('f4'),'VEC3',5126,34962),TEXCOORD_0=buf(U_.astype('f4'),'VEC2',5126,34962),JOINTS_0=buf(J_.astype('u1'),'VEC4',5121,34962),WEIGHTS_0=buf(W_.astype('f4'),'VEC4',5126,34962)),indices=buf(F_.astype('u4').ravel(),'SCALAR',5125,34963),material=g))
+V_,N_,U_,J_,W_,F_=G_[5];pri.append(dict(attributes=dict(POSITION=buf(G(V_).astype('f4'),'VEC3',5126,34962,True),JOINTS_0=buf(J_.astype('u1'),'VEC4',5121,34962),WEIGHTS_0=buf(W_.astype('f4'),'VEC4',5126,34962)),indices=buf(F_.astype('u4').ravel(),'SCALAR',5125,34963),material=5))
 for mt,pre in ((3,'halo_'),(4,'brillo_')):
     V_,a,HF,HJ=junta(pre);j_=np.zeros((len(V_),4),'u1');j_[:,0]=HJ;w4=np.zeros((len(V_),4),'f4');w4[:,0]=1;pri.append(dict(attributes=dict(POSITION=buf(G(V_).astype('f4'),'VEC3',5126,34962,True),COLOR_0=buf(np.c_[np.ones((len(a),3)),a].astype('f4'),'VEC4',5126,34962),JOINTS_0=buf(j_,'VEC4',5121,34962),WEIGHTS_0=buf(w4,'VEC4',5126,34962)),indices=buf(HF.astype('u4').ravel(),'SCALAR',5125,34963),material=mt))
 nodes=[]
@@ -218,7 +219,8 @@ j=dict(asset=dict(version='2.0',generator='QORI AI · tools/qoribot3d',copyright
   dict(name='Cristal',pbrMetallicRoughness=dict(baseColorFactor=lin('ffb32a')+[1],baseColorTexture=dict(index=0),metallicFactor=0,roughnessFactor=.06),emissiveTexture=dict(index=3),emissiveFactor=lin('ffa41c')),
   dict(name='Luz',pbrMetallicRoughness=dict(baseColorTexture=dict(index=0),metallicFactor=0,roughnessFactor=.18),normalTexture=dict(index=2,scale=1.),emissiveTexture=dict(index=3),emissiveFactor=[1,1,1]),
   dict(name='Halo',pbrMetallicRoughness=dict(baseColorFactor=[.0,.62,.90,1],metallicFactor=0,roughnessFactor=1),alphaMode='BLEND',extensions=dict(KHR_materials_unlit={})),
-  dict(name='BrilloCristal',pbrMetallicRoughness=dict(baseColorFactor=[1,.45,.04,1],metallicFactor=0,roughnessFactor=1),alphaMode='BLEND',extensions=dict(KHR_materials_unlit={}))],
+  dict(name='BrilloCristal',pbrMetallicRoughness=dict(baseColorFactor=[1,.45,.04,1],metallicFactor=0,roughnessFactor=1),alphaMode='BLEND',extensions=dict(KHR_materials_unlit={})),
+  dict(name='Cara',pbrMetallicRoughness=dict(baseColorFactor=lin('1ce9ff')+[1],metallicFactor=0,roughnessFactor=1),extensions=dict(KHR_materials_unlit={}))],
  extensionsUsed=['KHR_materials_unlit'],textures=[dict(source=i,sampler=0) for i in range(4)],samplers=[dict(magFilter=9729,minFilter=9987,wrapS=33071,wrapT=33071)],images=ims,animations=anim,accessors=ac,bufferViews=bv,buffers=[dict(byteLength=0)])
 while len(bin_)%4: bin_.append(0)
 j['buffers'][0]['byteLength']=len(bin_);js=json.dumps(j,separators=(',',':'),ensure_ascii=False).encode();js+=b' '*((4-len(js)%4)%4)

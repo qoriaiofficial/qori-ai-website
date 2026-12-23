@@ -40,7 +40,7 @@
         if (y > fin[i] && i < 3) {
             var t = e.t = (y - fin[i]) / (ini[i + 1] - fin[i]);
             e.p = i + Math.min(Math.max((t - (i ? .04 : .08)) / .56, 0), 1);
-            e.texto[i] = 1 - sube(t, i ? 0 : .04, i ? .11 : .17); e.texto[i + 1] = sube(t, .80, .91);
+            e.texto[i] = 1 - (vertical ? sube(t, .09, .20) : sube(t, i ? 0 : .04, i ? .11 : .17)); e.texto[i + 1] = sube(t, .80, .91);
             e.postal[i + 1] = sube(t, .42, .54) * (1 - sube(t, .69, .82));
         }
         return e;

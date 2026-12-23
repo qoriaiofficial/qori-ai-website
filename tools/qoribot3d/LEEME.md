@@ -24,3 +24,13 @@ npm i @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions 
 | `m4_rig.py` | Esqueleto (65 huesos), animaciones `quieto`, `saluda`, `camina`, `habla`, `senala` y GLB |
 | `revisa.py` | Mide pies en el suelo, bucles sin salto y dedos por mano |
 | `ktx2.mjs`, `comprime.mjs` | Texturas KTX2 y malla comprimida: versión de escritorio y versión ligera |
+
+## La cara no se apaga nunca
+
+Regla de Prime: los dos ojos y la sonrisa se ven completos y con brillo pleno en cada cuadro, en escritorio y en teléfono.
+
+- Ojos y boca son una pieza aparte (`Cara`): color puro, sin textura ni luces. No entran en el recorte de caras ocultas (`m4_rig.py`).
+- `assets/js/qoribot-3d.js` los dibuja al final, encima del visor, sin prueba de profundidad. No hay parpadeo.
+- La cabeza tiene un tope de giro (`tope`): camine, señale o mire a un lado, los dos ojos quedan a la vista.
+- `assets/js/guia.js` no lo desvanece al entrar ni al salir: cruza caminando el borde de la pantalla.
+- El menú de arriba es opaco, para que la cara no se vea apagada detrás de él.
