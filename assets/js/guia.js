@@ -38,7 +38,7 @@
             } else se = 0;
         }
         // El suelo: en pantallas anchas, el borde de abajo; en teléfono, el borde de arriba de la ficha (o del título en la portada).
-        var y = vertical ? H - apoyo[i].getBoundingClientRect().top - (i ? 3 : -12) : suelo;
+        var y = vertical ? H - apoyo[i].getBoundingClientRect().top + (i ? 0 : 12) : suelo;
         if (vertical && fijo && e.texto[i] < .5) se = 0;
         guia.style.opacity = (vertical ? Math.min(1, e.texto[i] * 1.4) : op).toFixed(3);
         guia.style.visibility = se ? 'visible' : 'hidden';
