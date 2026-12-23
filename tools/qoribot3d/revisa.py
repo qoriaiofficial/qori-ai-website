@@ -1,4 +1,4 @@
-"""Revisa el GLB final y las animaciones: pies en el suelo sin patinar ni hundirse, bucles sin salto, 4 dedos por mano, plumas y pesos."""
+"""Mide el GLB: pies en el suelo sin patinar ni hundirse, bucles sin salto, 4 dedos por mano, pesos."""
 import numpy as np,pickle,json,struct
 d=pickle.load(open('p6.pkl','rb'));HU,POS,B,AN=d['HU'],d['POS'],d['B'],d['AN'];ID={h:i for i,h in enumerate(HU)}
 b=open('qoribot_raw.glb','rb').read();n=struct.unpack('<I',b[12:16])[0];j=json.loads(b[20:20+n]);bi=b[28+n:]
@@ -18,6 +18,7 @@ def piel(R,t,m):
     for a in range(4): i=J[m,a];o+=W[m,a][:,None]*(np.einsum('nij,nj->ni',R[i],V[m]-POS[i])+t[i])
     return o
 f={k:(J[np.arange(len(J)),W.argmax(1)]==ID['foot.'+k]) for k in 'LR'};print('suma de pesos',W.sum(1).min().round(4),W.sum(1).max().round(4))
+FPS=dict(quieto=10,habla=14,saluda=24,camina=24,senala=20)
 for a,(t,Q,T) in AN.items():
     mn=[];an={'L':[],'R':[]}
     for i in range(len(t)):
@@ -27,6 +28,6 @@ for a,(t,Q,T) in AN.items():
     mn=np.array(mn);sal=max(np.abs(np.abs((Q[0]*Q[-1]).sum(-1))-1).max(),np.abs(T[0]-T[-1]).max());v=np.degrees(2*np.arccos(np.clip(np.abs((Q[1:]*Q[:-1]).sum(-1)),0,1)));x=f'{a:8s} suelo: mín {mn.min():+.4f} máx {mn.max():+.4f} | salto del bucle {sal:.5f} | giro máx por cuadro {v.max():.1f}° ({HU[v.max(0).argmax()]})'
     if a!='camina': x+=' | pies quietos '+str(max(np.ptp(np.array(an[k])[:,:3],axis=0).max() for k in 'LR').round(5))
     else:
-        for k in 'LR': q=np.array(an[k]);ap=q[:,3]<.004;dy=np.diff(q[:,1])*24;ok=ap[1:]&ap[:-1];x+=f' | {k} apoyado {ap.mean():.0%} velocidad {dy[ok].mean():.3f}±{dy[ok].std():.3f}'
+        for k in 'LR': q=np.array(an[k]);ap=q[:,3]<.004;dy=np.diff(q[:,1])*FPS[a];ok=ap[1:]&ap[:-1];x+=f' | {k} apoyado {ap.mean():.0%} velocidad {dy[ok].mean():.3f}±{dy[ok].std():.3f}'
     print(x)
 print('dedos por mano',{k:sorted({h[:-3] for h in HU if h.endswith('1.'+k) and h[:-3] in('thumb','index','middle','ring','pinky','little')}) for k in 'LR'});print('animaciones',[x['name'] for x in j['animations']])

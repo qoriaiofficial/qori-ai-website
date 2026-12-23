@@ -1,27 +1,25 @@
-# QoriBot en 3D
+# QoriBot en 3D (versión 2)
 
-Convierte la malla base (Hunyuan3D-2) y los 4 renders de Prime en `qoribot.glb`: modelo pintado, con esqueleto y 5 animaciones. **Todavía no está en el sitio**: espera la aprobación de Prime. Los `.glb` y los renders no se guardan en este repositorio (es público).
+Modelo original: cada pieza se construye por programa con las medidas tomadas de los 4 renders de Prime. **Todavía no está en el sitio**: espera la aprobación de Prime. Los `.glb` no se guardan aquí todavía.
 
 ```bash
-pip install bpy trimesh embreex manifold3d xatlas numba scipy opencv-python-headless pillow
+pip install numpy scipy numba trimesh embreex manifold3d xatlas triangle shapely opencv-python-headless
 ```
 
 ```bash
-npm i @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer sharp
+npm i @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer sharp ktx2-encoder
 ```
 
 ```bash
-./construir.sh malla_base.glb carpeta_renders carpeta_trabajo
+./construir.sh carpeta_de_trabajo
 ```
 
-La carpeta de renders lleva `1.webp` (tres cuartos), `2.png` (lado), `3.webp` (espalda) y `4.webp` (frente).
-
-| Paso | Qué hace |
+| Archivo | Qué hace |
 |---|---|
-| `p1_cortar.py` | Suaviza la malla y la corta en piezas de robot |
-| `p2_piezas.py` | Piezas nuevas según los renders: capa, borlas, mochila, manos (3 dedos y 1 pulgar), plumas, asa, brújula, brazos y muslos |
-| `p3_junta.py`, `p4_uv.py` | Aligera, junta, crea ojos y boca y reparte la textura |
-| `p5_pinta.py` | Pinta con detalles tomados de los renders |
-| `p6_rig.py` | Esqueleto (65 huesos) y animaciones: `quieto`, `saluda`, `camina`, `habla`, `senala` |
+| `m1_piezas.py` | 99 piezas propias: placas con canto biselado, torso con peto, abdomen y costillas apiladas, casco, manos de 3 dedos y 1 pulgar, capa, mochila, brújula, botas. Unidad: 1 píxel de los renders |
+| `m2_uv.py` | Reparte la textura de 2048; las piezas repetidas o en espejo comparten su trozo |
+| `m3_pinta.py` | Color, relieve (mapa de normales), brillo, metal, luz propia y oclusión |
+| `m4_rig.py` | Esqueleto (65 huesos), animaciones `quieto`, `saluda`, `camina`, `habla`, `senala` y GLB |
 | `revisa.py` | Mide pies en el suelo, bucles sin salto y dedos por mano |
-| `comprime.mjs` | Versión normal y versión ligera para teléfono |
+| `ktx2.mjs`, `comprime.mjs` | Texturas KTX2 y malla comprimida: versión de escritorio y versión ligera |
+| `luz-qoribot.js` | Luz para three.js: entorno de estudio, tono de cine, sombra suave, contraluz y cristal en dorado o cian |
