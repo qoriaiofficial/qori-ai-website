@@ -39,9 +39,9 @@
         e.i = i; e.p = i; e.texto[i] = 1;
         if (y > fin[i] && i < 3) {
             var t = e.t = (y - fin[i]) / (ini[i + 1] - fin[i]);
-            e.p = i + Math.min(Math.max((t - (i ? .05 : .10)) / (i ? .61 : .56), 0), 1);
-            e.texto[i] = 1 - sube(t, i ? 0 : .04, i ? .11 : .17); e.texto[i + 1] = sube(t, .90, 1);
-            e.postal[i + 1] = sube(t, .54, .66) * (1 - sube(t, .80, .93));
+            e.p = i + Math.min(Math.max((t - (i ? .04 : .08)) / .56, 0), 1);
+            e.texto[i] = 1 - sube(t, i ? 0 : .04, i ? .11 : .17); e.texto[i + 1] = sube(t, .80, .91);
+            e.postal[i + 1] = sube(t, .42, .54) * (1 - sube(t, .69, .82));
         }
         return e;
     }
@@ -72,7 +72,7 @@
         postales.forEach(function (x, i) { if (x) cubre = Math.max(cubre, poner(x, quieto ? (e.postal[i] > .5 ? 1 : 0) : e.postal[i])); });
         var cerca = e.t > .02 ? e.i + 1 : 0; if (cerca) cargarPostal(cerca);
         if (fijo) {
-            var v = e.t > .6 ? e.i + 1 : e.i; if (e.t > .05) foto(e.i + 1);
+            var v = e.t > .5 ? e.i + 1 : e.i; if (e.t > .05) foto(e.i + 1);
             if (v !== vista) { foto(v); fotos.forEach(function (f, i) { if (f) f.classList.toggle('fuera', i !== v); }); vista = v; }
             return false;
         }
@@ -105,7 +105,7 @@
         var dt = antes ? Math.min(Math.max((ahora - antes) / 1000, 0), 1) : .016, y = window.scrollY; antes = ahora;
         if (y > limite + 50 && ys > limite) { antes = 0; return; }                               // ya no se ve
         if (document.body.style.overflow === 'hidden') { antes = 0; return; }                     // hay una ventana abierta encima
-        ys = quieto || Math.abs(y - ys) < .4 ? y : ys + (y - ys) * (1 - Math.exp(-dt * 8.5));
+        ys = quieto || Math.abs(y - ys) < .4 ? y : ys + (y - ys) * (1 - Math.exp(-dt * 7));
         ultimo = estado(ys);
         var sigue = pintar(ultimo, Math.min(dt, .1)) || ys !== y;
         if (window.QORI_GUIA) window.QORI_GUIA.cuadro(ultimo, dt, quieto || ahorro);

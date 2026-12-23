@@ -4,6 +4,10 @@ costa: "En la Costa nace la inspiración: tu negocio, listo en redes."
 sierra: "En la Sierra está la sabiduría: tu página web profesional."
 selva: "En la Selva todo cobra vida: tu marketing, mes a mes."
 cierre: "¿Empezamos? Escríbenos por WhatsApp."
-# Hacia dónde mira el render de lado, y tamaño de cada vista (se completan al recibir los renders).
+# Hacia dónde camina en el render de lado, y tamaño de cada vista en pantalla (la @2x mide el doble).
+# "espalda" también está recortada en /assets/img/qoribot/, lista para usar; hoy el recorrido no la necesita.
 mira: derecha
-vistas: []
+vistas:
+  - { nombre: frente, ancho: 210, alto: 300 }
+  - { nombre: tres-cuartos, ancho: 210, alto: 300 }
+  - { nombre: lado, ancho: 210, alto: 300 }

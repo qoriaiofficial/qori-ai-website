@@ -1,5 +1,7 @@
 /* QORI AI: QoriBot, el guía (página de inicio). Los pies siempre en el suelo: gira y se balancea desde abajo. */
-.guia { position: absolute; left: 0; bottom: 0; width: clamp(150px, 14.5vw, 210px); pointer-events: none; will-change: transform; }
+.recorrido { --suelo: 34px; }
+@media (max-width: 1359px) { .recorrido { --suelo: 100px; } }      /* ahí abajo hay una franja negra: los pies van por encima */
+.guia { visibility: hidden; position: absolute; left: 0; bottom: 0; width: clamp(150px, 14.5vw, 210px); pointer-events: none; will-change: transform; }
 .guia::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: -7px; height: 20px; border-radius: 50%; background: radial-gradient(closest-side, rgba(8, 6, 3, .62), rgba(8, 6, 3, 0)); }
 .guia-cuerpo { position: relative; transform-origin: 50% 100%; }
 .guia-vista { display: block; width: 100%; height: auto; opacity: 0; }
@@ -8,7 +10,7 @@
 .guia.quieto .guia-cuerpo { animation: respira 3.6s ease-in-out infinite; }
 @keyframes respira { 50% { scale: 1 1.008; } }
 
-.globo { position: absolute; z-index: 2; left: calc(max(24px, (100vw - 1180px) / 2 + 24px) + 534px); bottom: calc(34px + clamp(150px, 14.5vw, 210px) * var(--alto-guia, 1.45) + 20px); max-width: 300px; padding: 14px 18px; border-radius: 18px;
+.globo { position: absolute; z-index: 2; left: calc(max(24px, (100vw - 1180px) / 2 + 24px) + 534px); bottom: calc(var(--suelo) + clamp(150px, 14.5vw, 210px) * var(--alto-guia, 1.45) + 20px); max-width: 300px; padding: 14px 18px; border-radius: 18px;
     background: #FFF8EA; color: #221A0C; font-size: 17px; font-weight: 550; line-height: 1.4; box-shadow: 0 12px 30px -10px rgba(10, 8, 4, .5); opacity: 0; transform: translateY(8px) scale(.97); transform-origin: 40px 100%; transition: opacity .22s ease, transform .22s ease; pointer-events: none; }
 .globo::after { content: ''; position: absolute; left: 44px; top: 100%; width: 20px; height: 14px; background: inherit; clip-path: polygon(0 0, 100% 0, 30% 100%); margin-top: -1px; }
 .globo.abierto { opacity: 1; transform: none; }
@@ -22,7 +24,7 @@
     .portada { flex-direction: column; justify-content: flex-end; align-items: stretch; }
     .fija .globo, .portada .globo { position: relative; order: -1; left: auto; bottom: auto; max-width: none; margin: 0 calc(clamp(78px, 21vw, 150px) + 46px) 26px 14px; padding: 11px 14px; font-size: 16px; line-height: 1.38; border-radius: 16px; transform-origin: 100% 60%; align-self: flex-end; }
     .portada .globo { align-self: flex-start; }
-    .portada .globo { margin: 0 14px -46px calc(clamp(78px, 21vw, 150px) + 34px); z-index: 3; transform-origin: 0 60%; }
+    .portada .globo { margin: 0 14px 8px calc(clamp(78px, 21vw, 150px) + 34px); z-index: 3; transform-origin: 0 60%; }
     .portada .globo::after { left: auto !important; right: 100%; clip-path: polygon(100% 0, 0 60%, 100% 100%) !important; }
     .globo::after { left: 100%; top: 50%; width: 14px; height: 18px; margin: -4px 0 0 -1px; clip-path: polygon(0 0, 100% 60%, 0 100%); }
 }

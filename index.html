@@ -4,15 +4,16 @@ title: Redes, videos y página web hechos con IA, desde el Perú
 description: "Redes, videos y página web hechos con inteligencia artificial, desde el Perú. Lanzamiento desde S/ 1,000 al mes, web desde S/ 2,200. Escríbenos por WhatsApp."
 clase_main: inicio
 sin_tailwind: true
-css: [modales, inicio]
-js: [libro, modales, inicio]
+css: [modales, inicio, guia]
+js: [libro, modales, guia, inicio]
+guia: true
 modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 ---
 <!-- ============ RECORRIDO: portada + 3 servicios sobre el mapa del Perú ============
      Todo el texto, los precios y los botones son HTML normal. El mapa es una capa: primero carga la
      imagen fija; el 3D (assets/js/mapa-3d.js) entra cuando la página ya responde. En teléfonos lentos,
      ahorro de datos o "reducir movimiento" se usan imágenes fijas con los mismos colores.
-     Los .tramo son la distancia de viaje entre paradas (solo existen con JavaScript). -->
+     Cuánto se baja entre paradas: --lectura y --viaje en inicio.css (Planes empieza a unas 4 pantallas). -->
 <div id="recorrido" class="recorrido">
     <div class="escena" id="escena" aria-hidden="true">
         <picture class="capa" data-foto="0">
@@ -26,7 +27,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         <div class="postal" data-postal="3" data-srcset="/assets/img/recorrido/region-selva-800.webp 800w, /assets/img/recorrido/region-selva-1100.webp 1100w, /assets/img/aprende/region-selva.webp 1536w"></div>
         <div class="pines"><span data-pin="costa">Costa</span><span data-pin="sierra">Sierra</span><span data-pin="selva">Selva</span></div>
         <!-- GUÍA QORIBOT: solo los 4 renders de Prime, recortados y aprobados por él.
-             Se activa en la cabecera de esta página: "guia: true", y "guia" en css y en js (antes de inicio). -->
+             Se apaga en la cabecera de esta página: "guia: false". Frases y vistas: _data/guia.yml -->
         {% if page.guia %}{% include guia-qoribot.html %}{% endif %}
     </div>
 
@@ -39,7 +40,6 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         {% if page.guia %}<p class="globo">{{ site.data.guia.portada }}</p>{% endif %}
     </section>
 
-    <div class="tramo" aria-hidden="true"></div>
     <section id="costa" class="parada servicio" data-parada="1" aria-labelledby="s1"><span id="servicios" class="ancla"></span>
         <div class="fija">
             <div class="ficha">
@@ -51,7 +51,6 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
             {% if page.guia %}<p class="globo">{{ site.data.guia.costa }}</p>{% endif %}
         </div>
     </section>
-    <div class="tramo" aria-hidden="true"></div>
     <section id="sierra" class="parada servicio" data-parada="2" aria-labelledby="s2">
         <div class="fija">
             <div class="ficha">
@@ -63,7 +62,6 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
             {% if page.guia %}<p class="globo">{{ site.data.guia.sierra }}</p>{% endif %}
         </div>
     </section>
-    <div class="tramo" aria-hidden="true"></div>
     <section id="selva" class="parada servicio" data-parada="3" aria-labelledby="s3">
         <div class="fija">
             <div class="ficha">

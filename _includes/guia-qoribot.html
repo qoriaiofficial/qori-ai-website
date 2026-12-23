@@ -6,7 +6,7 @@
 {%- endcomment -%}
 <div class="guia" id="qoribot-guia" data-mira="{{ site.data.guia.mira | default: 'derecha' }}">
     <div class="guia-cuerpo">
-        {% for v in site.data.guia.vistas %}<img class="guia-vista" data-vista="{{ v.nombre }}" src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="" width="{{ v.ancho }}" height="{{ v.alto }}" decoding="async">
+        {% for v in site.data.guia.vistas %}<img class="guia-vista{% if forloop.first %} activa{% endif %}" data-vista="{{ v.nombre }}" {% if forloop.first %}src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset{% else %}data-srcset{% endif %}="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="" width="{{ v.ancho }}" height="{{ v.alto }}" decoding="async">
         {% endfor %}
     </div>
 </div>

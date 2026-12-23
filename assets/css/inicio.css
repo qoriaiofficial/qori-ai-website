@@ -40,8 +40,12 @@
 /* Paradas */
 .servicio, .servicio .ancla { scroll-margin-top: calc(-1 * (var(--nav-alto) + 8px)); }      /* al llegar por un enlace, el servicio ya está abierto */
 .fija { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding-top: var(--nav-alto); }
-html.viaje .servicio { height: 145vh; height: 145svh; }
-html.viaje .tramo { height: 55vh; }
+/* El viaje, en alturas de pantalla: --lectura es lo que se baja con el servicio abierto; --viaje, lo que se baja
+   entre una parada y la siguiente. Las secciones se montan una sobre otra, así el recorrido es corto. */
+.servicio { pointer-events: none; }
+html.viaje { --lectura: 32; --viaje: 70; }
+html.viaje .servicio { height: calc((100 + var(--lectura)) * 1vh); height: calc((100 + var(--lectura)) * 1svh); margin-top: calc((var(--viaje) - 100) * 1vh); margin-top: calc((var(--viaje) - 100) * 1svh); }
+html.viaje #costa { --viaje: 80; }
 .ficha {
     --fondo: #0F2F42; --acento: #FFD49A; --a: #2F93A8; --b: #F0C98F; --c: #E58B4B;
     position: relative; width: 500px; max-width: calc(100vw - 48px); margin-left: max(24px, calc((100vw - 1180px) / 2 + 24px)); padding: 48px 38px 38px;
@@ -129,7 +133,7 @@ html.viaje .tramo { height: 55vh; }
 /* ===== Pantallas verticales: el mapa arriba, el servicio abajo ===== */
 @media (max-aspect-ratio: 9/10) {
     .portada { align-items: flex-end; padding: 0 0 100px; }
-    .portada .caja { padding-top: 70px; background: linear-gradient(to bottom, rgba(5,5,5,0), rgba(5,5,5,.86) 80px); }
+    .portada .caja { padding-top: 18px; padding-bottom: 100px; margin-bottom: -100px; background: linear-gradient(to bottom, rgba(5,5,5,0), rgba(5,5,5,.86) 26px); }
     .fija { align-items: flex-end; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
     .ficha { margin: 0 auto; }
     .postal { width: calc(100vw - 32px); top: 46%; padding: 9px; }
@@ -174,3 +178,4 @@ html.viaje .tramo { height: 55vh; }
     .ficha h2 span { font-size: 29px; margin-bottom: 6px; }
     .ficha .precio { margin: 8px 0 12px; }
 }
+@media (max-width: 1180px) and (min-aspect-ratio: 9/10) and (min-height: 541px) { .portada .caja > h1 { max-width: 440px; font-size: 47px; } }
