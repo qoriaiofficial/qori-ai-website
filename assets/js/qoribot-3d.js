@@ -97,7 +97,7 @@ export async function crearQoriBot({ lienzo, ligero }) {
     if (peso.senala > .02 && s.boton) {
       bot.updateMatrixWorld(true); H.upperarmL.getWorldPosition(v1).project(camara); H.index3L.getWorldPosition(v2).project(camara);
       const X = v => (v.x + 1) * W / 2, Y = v => (1 - v.y) * Al / 2, ahora = Math.atan2(Y(v2) - Y(v1), X(v2) - X(v1)), meta = Math.atan2(s.boton.y - Y(v1), s.boton.x - X(v1));
-      gira('upperarmL', 0, 0, -entre(meta - ahora, -.55, .42) * peso.senala);
+      gira('upperarmL', 0, 0, -entre(meta - ahora, -.55, .10) * peso.senala);      // hacia abajo solo un poco: con el brazo colgando no se nota que señala
     }
     r.render(escena, camara);
   }
