@@ -38,6 +38,7 @@ brevo_form: https://d9968807.sibforms.com/serve/MUIFAHTD7AOP46mdHNhl5pkmffieZVgM
 
 exclude:
   - README.md
+  - CREDITOS.md
   - .github/
   - astra/
   - checkout-site/
