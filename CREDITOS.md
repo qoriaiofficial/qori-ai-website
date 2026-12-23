@@ -7,4 +7,4 @@
 ## Mapa 3D, tipografías y código
 - Datos del mapa: `assets/3d/FUENTES.md` (dominio público).
 - Tipografías: `assets/fonts/LICENCIAS.md` (SIL Open Font License 1.1).
-- three.js 0.188: licencia MIT.
+- three.js 0.188 (licencia MIT), con el lector de texturas Basis Universal (Apache 2.0) y meshoptimizer (MIT).

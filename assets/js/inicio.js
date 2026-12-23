@@ -98,6 +98,7 @@
     function apagar() {
         var m = mapa; mapa = null; vista = -1; escena.classList.remove('viva'); pintar(ultimo, 0);
         setTimeout(function () { m.destruir(); lienzo.style.display = 'none'; }, 1200);
+        if (window.QORI_GUIA) window.QORI_GUIA.apagar();
     }
 
     function cuadro(ahora) {
@@ -147,13 +148,15 @@
     }
     if (apto()) cuandoLibre(function () {
         if (!hayGrafica()) return;
-        import('/assets/js/mapa-3d.js?v=2').then(function (m) {
+        import('/assets/js/mapa-3d.js?v=3').then(function (m) {
             return m.crearMapa({ canvas: lienzo, permitirSoftware: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
         }).then(function (m) {
             dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? 1.75 : 2);
             m.tamano(dpr); mapa = m; pintar(ultimo = estado(ys), .016);
             lienzo.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (mapa) apagar(); });
             requestAnimationFrame(function () { escena.classList.add('viva'); seguir(); });
-        }).catch(function () { /* se quedan las imágenes fijas */ });
+        }).catch(function () { /* se quedan las imágenes fijas */ }).then(function () {              // QoriBot llega después del mapa
+            if (mapa && window.QORI_GUIA) window.QORI_GUIA.vivo({ forzar: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
+        });
     });
 })();

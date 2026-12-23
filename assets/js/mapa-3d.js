@@ -9,7 +9,7 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial, Vector3, Color,
   Texture, LinearFilter, LinearMipmapLinearFilter
-} from './vendor/three-qori.min.js?v=2';
+} from './vendor/three-qori.min.js?v=3';
 
 const ALTURA = 0.000135;         // unidades por metro (1 unidad = 1 grado): relieve exagerado unas 15 veces
 const LON0 = -75, LAT0 = -9.2, K = Math.cos(LAT0 * Math.PI / 180);

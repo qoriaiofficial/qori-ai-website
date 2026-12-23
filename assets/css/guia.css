@@ -4,11 +4,10 @@
 .guia { visibility: hidden; position: absolute; left: 0; bottom: 0; width: clamp(150px, 14.5vw, 210px); pointer-events: none; will-change: transform; }
 .guia::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: -7px; height: 20px; border-radius: 50%; background: radial-gradient(closest-side, rgba(8, 6, 3, .62), rgba(8, 6, 3, 0)); }
 .guia-cuerpo { position: relative; transform-origin: 50% 100%; }
-.guia-vista { display: block; width: 100%; height: auto; opacity: 0; }
-.guia-vista + .guia-vista { position: absolute; left: 0; bottom: 0; }
-.guia-vista.activa { opacity: 1; }
-.guia.quieto .guia-cuerpo { animation: respira 3.6s ease-in-out infinite; }
-@keyframes respira { 50% { scale: 1 1.008; } }
+.guia-vista { display: block; width: 100%; height: auto; }
+/* En 3D: el lienzo es más grande que la figura para que quepan los brazos; los pies quedan en la misma línea. */
+.escena .guia-3d, .guia-3d { position: absolute; inset: auto; display: block; max-width: none; opacity: 1; transition: none; pointer-events: none; }
+.con-3d .guia-vista, .con-3d::before, .cierre-guia:has(.con-3d)::before { visibility: hidden; }
 
 .globo { position: absolute; z-index: 2; left: calc(max(24px, (100vw - 1180px) / 2 + 24px) + 534px); bottom: calc(var(--suelo) + clamp(150px, 14.5vw, 210px) * var(--alto-guia, 1.45) + 20px); max-width: 300px; padding: 14px 18px; border-radius: 18px;
     background: #FFF8EA; color: #221A0C; font-size: 17px; font-weight: 550; line-height: 1.4; box-shadow: 0 12px 30px -10px rgba(10, 8, 4, .5); opacity: 0; transform: translateY(8px) scale(.97); transform-origin: 40px 100%; transition: opacity .22s ease, transform .22s ease; pointer-events: none; }
@@ -16,7 +15,6 @@
 .globo.abierto { opacity: 1; transform: none; }
 .portada .globo { left: calc(max(24px, (100vw - 1180px) / 2 + 24px) + 464px); max-width: 236px; }
 .sin-movimiento .globo { transition: none; }
-.sin-movimiento .guia.quieto .guia-cuerpo { animation: none; }
 
 @media (max-aspect-ratio: 9/10) {
     .guia { width: clamp(78px, 21vw, 150px); }
@@ -32,16 +30,17 @@
 
 /* Cierre: de pie sobre la línea del pie de página; en pantallas angostas, encima del título */
 .cierre-guia { position: absolute; left: max(24px, calc((100vw - 1180px) / 2 + 24px)); bottom: 0; width: clamp(150px, 14.5vw, 200px); text-align: left; }
-.cierre-guia img { position: relative; display: block; width: 100%; height: auto; }
+.cierre-guia .guia-cuerpo { position: relative; width: 100%; }
 .cierre-guia::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: -4px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .8), rgba(0, 0, 0, 0)); }
 .cierre-guia .globo { left: 0; bottom: calc(100% + 18px); width: max-content; max-width: 220px; }
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) { .cierre { view-timeline-name: --cierre; } .cierre-guia { animation: entra ease-out both; animation-timeline: --cierre; animation-range: entry 35% entry 100%; } @keyframes entra { from { transform: translateX(-60vw); } to { transform: none; } } }
 }
+.sin-movimiento .cierre-guia { animation: none; }
 @media (max-width: 1180px), (max-aspect-ratio: 9/10) {
     .cierre-guia { position: relative; left: auto; display: flex; align-items: center; justify-content: center; gap: 22px; width: auto; margin: 0 auto 30px; }
     .cierre-guia::before { display: none; }
-    .cierre-guia img { width: clamp(84px, 22vw, 130px); }
+    .cierre-guia .guia-cuerpo { width: clamp(84px, 22vw, 130px); flex: none; }
     .cierre-guia .globo { position: relative; left: auto; bottom: auto; margin: 0; transform-origin: 0 50%; }
     .cierre-guia .globo::after { left: auto; right: 100%; top: 50%; width: 14px; height: 18px; margin: -9px -1px 0 0; clip-path: polygon(100% 0, 0 60%, 100% 100%); }
 }

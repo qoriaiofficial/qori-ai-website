@@ -26,8 +26,8 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         <div class="postal" data-postal="2" data-srcset="/assets/img/recorrido/region-sierra-800.webp 800w, /assets/img/recorrido/region-sierra-1100.webp 1100w, /assets/img/aprende/region-sierra.webp 1536w"></div>
         <div class="postal" data-postal="3" data-srcset="/assets/img/recorrido/region-selva-800.webp 800w, /assets/img/recorrido/region-selva-1100.webp 1100w, /assets/img/aprende/region-selva.webp 1536w"></div>
         <div class="pines"><span data-pin="costa">Costa</span><span data-pin="sierra">Sierra</span><span data-pin="selva">Selva</span></div>
-        <!-- GUÍA QORIBOT: solo los 4 renders de Prime, recortados y aprobados por él.
-             Se apaga en la cabecera de esta página: "guia: false". Frases y vistas: _data/guia.yml -->
+        <!-- GUÍA QORIBOT: modelo 3D propio (assets/3d/qoribot.glb); mientras carga, o en modo fijo, su render de frente.
+             Se apaga en la cabecera de esta página: "guia: false". Frases: _data/guia.yml -->
         {% if page.guia %}{% include guia-qoribot.html %}{% endif %}
     </div>
 
@@ -139,7 +139,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 <!-- ============ CIERRE ============ -->
 <section id="cierre" class="cierre" aria-labelledby="t-cierre">
     <div class="caja-ancha">
-        {% if page.guia %}<div class="cierre-guia">{% assign v = site.data.guia.vistas | first %}<img src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="QoriBot, el guía de QORI AI" width="{{ v.ancho }}" height="{{ v.alto }}" loading="lazy" decoding="async"><p class="globo abierto">{{ site.data.guia.cierre }}</p></div>{% endif %}
+        {% if page.guia %}<div class="cierre-guia">{% assign v = site.data.guia.vistas | first %}<div class="guia-cuerpo"><img class="guia-vista" src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="QoriBot, el guía de QORI AI" width="{{ v.ancho }}" height="{{ v.alto }}" loading="lazy" decoding="async"></div><p class="globo abierto">{{ site.data.guia.cierre }}</p></div>{% endif %}
         <h2 id="t-cierre">¿Listo para empezar 2027 vendiendo más?</h2>
         <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro btn-grande">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
     </div>
