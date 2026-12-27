@@ -13,7 +13,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
      Todo el texto, los precios y los botones son HTML normal. El mapa es una capa: primero carga la
      imagen fija; el 3D (assets/js/mapa-3d.js) entra cuando la página ya responde. En teléfonos lentos,
      ahorro de datos o "reducir movimiento" se usan imágenes fijas con los mismos colores.
-     Cuánto se baja entre paradas: --lectura y --viaje en inicio.css (Planes empieza a unas 4 pantallas). -->
+     Cuánto se baja entre paradas: --lectura y --viaje en inicio.css (Servicios empieza a unas 4 pantallas). -->
 <div id="recorrido" class="recorrido">
     <div class="escena" id="escena" aria-hidden="true">
         <picture class="capa" data-foto="0">
@@ -40,7 +40,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         {% if page.guia %}<p class="globo">{{ site.data.guia.portada }}</p>{% endif %}
     </section>
 
-    <section id="costa" class="parada servicio" data-parada="1" aria-labelledby="s1"><span id="servicios" class="ancla"></span>
+    <section id="costa" class="parada servicio" data-parada="1" aria-labelledby="s1">
         <div class="fija">
             <div class="ficha">
                 <p class="lugar">Costa</p>
@@ -75,36 +75,34 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
     </section>
 </div>
 
-<!-- ============ PLANES ============ Cada tarjeta lleva grabado el relieve real de su región. -->
-<section id="planes" class="bloque" aria-labelledby="t-planes">
+<!-- ============ SERVICIOS ============ Cada tarjeta lleva grabado el relieve real de su región.
+     Cada botón abre WhatsApp con su mensaje; qori.js mide el clic (Meta, Google Analytics y TikTok).
+     Las anclas mantienen vivos /#servicios y el enlace antiguo /#planes. -->
+{% assign wa = site.whatsapp | split: "?" | first | append: "?text=Hola%2C%20vengo%20de%20la%20web%20de%20QORI%20AI%20y%20quiero%20cotizar%20" -%}
+<section id="servicios" class="bloque" aria-labelledby="t-servicios"><span id="planes" class="ancla"></span>
     <div class="caja-ancha">
-        <h2 id="t-planes" class="titulo">Planes</h2>
+        <h2 id="t-servicios" class="titulo">Servicios</h2>
         <div class="lingotes">
             <article class="lingote" style="--curvas: url('/assets/img/curvas-costa.svg')">
                 <h3>Lanzamiento QORI</h3>
-                <p class="lingote-que">Configuramos tu Instagram y TikTok, editamos tus videos y armamos tu calendario de publicación.</p>
-                <p class="precio">Desde <strong>S/ 1,000</strong> al mes</p>
-                <p class="lingote-nota"><b>Precio final por WhatsApp</b></p>
-                <p class="lingote-nota">Pagos: Yape, Plin, transferencia o tarjeta (Culqi)</p>
-                <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-negro">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
+                <p class="precio">desde <strong>S/ 1,000</strong> al mes</p>
+                <p class="lingote-que">12 videos y 4 carruseles al mes, calendario de publicación y reporte mensual. Tu primera entrega llega 7&nbsp;días después de tu pago.</p>
+                <a href="{{ wa }}Lanzamiento%20QORI" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Lanzamiento QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
             </article>
             <article class="lingote" style="--curvas: url('/assets/img/curvas-sierra.svg')">
                 <h3>Web QORI</h3>
-                <p class="lingote-que">La página web de tu negocio, con botón directo a WhatsApp.</p>
-                <p class="precio">Desde <strong>S/ 2,200</strong></p>
-                <p class="lingote-nota"><b>Precio final por WhatsApp</b></p>
-                <p class="lingote-nota">Pagos: Yape, Plin, transferencia o tarjeta (Culqi)</p>
-                <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-negro">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
+                <p class="precio">desde <strong class="junto">S/ 2,200</strong>, pago&nbsp;único</p>
+                <p class="lingote-que">Web de hasta 5 páginas para tu negocio.</p>
+                <a href="{{ wa }}Web%20QORI" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Web QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
             </article>
             <article class="lingote" style="--curvas: url('/assets/img/curvas-selva.svg')">
                 <h3>Gestión de marketing</h3>
-                <p class="lingote-que">Tu estrategia de marketing mensual, de la mano de nuestro equipo.</p>
-                <p class="precio">Desde <strong>S/ 2,500</strong> al mes</p>
-                <p class="lingote-nota"><b>Precio final por WhatsApp</b></p>
-                <p class="lingote-nota">Pagos: Yape, Plin, transferencia o tarjeta (Culqi)</p>
-                <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-negro">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
+                <p class="precio">desde <strong>S/ 2,500</strong> al mes</p>
+                <p class="lingote-que">Te contamos qué incluye para tu negocio por WhatsApp.</p>
+                <a href="{{ wa }}Gesti%C3%B3n%20de%20marketing" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Gestión de marketing">{% include ico-wa.html %}Cotizar por WhatsApp</a>
             </article>
         </div>
+        <p class="lingotes-nota">El precio final depende de tu negocio: te cotizamos por WhatsApp.</p>
     </div>
 </section>
 

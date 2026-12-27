@@ -38,7 +38,7 @@
 .btn-grande { padding: 19px 32px; font-size: 17px; }
 
 /* Paradas */
-.servicio, .servicio .ancla { scroll-margin-top: calc(-1 * (var(--nav-alto) + 8px)); }      /* al llegar por un enlace, el servicio ya está abierto */
+.servicio { scroll-margin-top: calc(-1 * (var(--nav-alto) + 8px)); }      /* al llegar por un enlace, el servicio ya está abierto */
 .fija { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding-top: var(--nav-alto); }
 /* El viaje, en alturas de pantalla: --lectura es lo que se baja con el servicio abierto; --viaje, lo que se baja
    entre una parada y la siguiente. Las secciones se montan una sobre otra, así el recorrido es corto. */
@@ -70,15 +70,18 @@ html.viaje #costa { --viaje: 80; }
 /* Nombres de las tres regiones: solo con el mapa 3D en marcha */
 .pines { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
 .escena.viva .pines { opacity: 1; }
-.pines span { position: absolute; left: 0; top: 0; padding: 5px 12px; margin: -42px 0 0 0; border-radius: 999px; background: rgba(12, 10, 6, .72); color: #FFF3D6; font-size: 14px; font-weight: 600; white-space: nowrap; translate: -50% 0; will-change: transform, opacity; }
-.pines span::after { content: ''; position: absolute; left: 50%; top: 100%; width: 9px; height: 9px; margin: 6px 0 0 -4.5px; border-radius: 50%; background: #FFF3D6; box-shadow: 0 0 0 3px rgba(12, 10, 6, .55); }
+.pines span { position: absolute; left: 0; top: 0; padding: 5px 12px; border-radius: 999px; background: rgba(12, 10, 6, .72); color: #FFF3D6; font-size: 14px; font-weight: 600; white-space: nowrap; translate: -50% -100%; will-change: transform, opacity; }
+/* Nombre de la ciudad elegida (assets/js/ciudades.js) */
+.ciudad { position: absolute; left: 0; top: 0; z-index: 3; padding: 7px 13px; border-radius: 10px; background: #FBF3E2; color: #1A1204; font-size: 15px; font-weight: 600; line-height: 1.4; white-space: nowrap; pointer-events: none; box-shadow: 0 6px 20px rgba(10, 8, 4, .45); }
+.ciudad[hidden] { display: none; }
+.ciudad span { display: block; }
 
 /* ===== Secciones ===== */
 .bloque { position: relative; background: var(--negro); padding: clamp(80px, 9vw, 136px) 0; }
 .bloque + .bloque { padding-top: 0; }
 .titulo { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.018em; color: #FFFFFF; text-wrap: balance; }
 
-/* Planes: lingotes de oro con el relieve de su región grabado */
+/* Servicios: lingotes de oro con el relieve de su región grabado */
 .lingotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 4vw, 56px); }
 .lingote {
     position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start;
@@ -88,13 +91,12 @@ html.viaje #costa { --viaje: 80; }
 }
 .lingote::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--curvas) center / cover no-repeat; opacity: .22; }
 .lingote h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(27px, 2.3vw, 32px); line-height: 1.12; letter-spacing: -.012em; }
-.lingote-que { margin: 14px 0 26px; font-size: 16px; line-height: 1.5; }
-.lingote .precio { color: #1A1204; font-weight: 500; margin-top: auto; }
-.lingote .precio strong { color: #120C02; font-size: 2.5em; }
-.lingote-nota { font-size: 14.5px; line-height: 1.45; }
-.lingote .precio + .lingote-nota { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(26, 18, 4, .35); width: 100%; }
-.lingote-nota + .lingote-nota { margin-top: 4px; }
-.btn-negro { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 26px; padding: 16px 20px; border-radius: 999px; background: #0B0904; color: var(--oro-luz); font-size: 15.5px; font-weight: 650; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
+.lingote-que { margin-bottom: 28px; font-size: 16.5px; line-height: 1.5; }
+.lingote .precio { color: #1A1204; font-weight: 500; margin: 18px 0; padding-bottom: 18px; width: 100%; border-bottom: 1px solid rgba(26, 18, 4, .35); }
+.lingote .precio strong { color: #120C02; font-size: 2.3em; }
+.lingote .precio .junto { margin-right: 0; }
+.lingotes-nota { margin-top: 28px; font-size: 17px; line-height: 1.5; color: #DDD8CC; }
+.btn-negro { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: auto; padding: 16px 20px; border-radius: 999px; background: #0B0904; color: var(--oro-luz); font-size: 15.5px; font-weight: 650; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
 .btn-negro:hover { background: #FFFFFF; color: #0B0904; }
 .btn-negro:focus-visible { outline: 3px solid #0B0904; outline-offset: 3px; }
 
@@ -127,7 +129,7 @@ html.viaje #costa { --viaje: 80; }
 
 /* ===== Tableta ===== */
 @media (max-width: 1000px) {
-    .lingotes { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .lingotes, .lingotes-nota { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
     .porque, .oro { grid-template-columns: 1fr; }
 }
 /* ===== Pantallas verticales: el mapa arriba, el servicio abajo ===== */
@@ -149,6 +151,8 @@ html.viaje #costa { --viaje: 80; }
     .ficha .precio { margin: 14px 0 18px; }
     .portada-texto { margin: 16px 0 24px; }
     .lingote { padding: 30px 24px 26px; }
+    .lingote .precio { font-size: 16px; }
+    .lingote .precio strong { font-size: 2.1em; }
     #oro-de-la-semana .caja-ancha::before { left: 20px; right: 20px; }
     .oro .oro-btn { flex: 1 1 100%; }
 }

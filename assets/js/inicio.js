@@ -52,7 +52,7 @@
     function foto(i) {
         if (!fotos[i]) {
             var f = new Image(); f.className = 'capa'; f.alt = ''; f.decoding = 'async';
-            f.src = '/assets/img/recorrido/mapa-' + nombres[i] + (vertical ? '-movil' : '-escritorio') + '.webp?v=1';
+            f.src = '/assets/img/recorrido/mapa-' + nombres[i] + (vertical ? '-movil' : '-escritorio') + '.webp?v=2';
             escena.insertBefore(f, lienzo); fotos[i] = f; f.offsetWidth;
         }
         return fotos[i];
@@ -64,7 +64,7 @@
     }
 
     /* ---------- Pintar ---------- */
-    var mapa = null, dpr = 1, ys = window.scrollY, id = 0, antes = 0, vista = -1, ultimo = null;
+    var mapa = null, crearRotulo = null, rotulo = null, dpr = 1, ys = window.scrollY, id = 0, antes = 0, vista = -1, ultimo = null;
     function poner(el, v) { v = v < .004 ? 0 : v > .996 ? 1 : +v.toFixed(3); if (el && el._v !== v) { el._v = v; el.style.setProperty('--ver', v); el.classList.toggle('cerrado', v < .5); if (el.dataset.postal) el.style.visibility = v ? 'visible' : 'hidden'; } return v; }
     function pintar(e, dt) {
         var fijo = !mapa, cubre = 0;
@@ -77,10 +77,11 @@
             return false;
         }
         mapa.ir(e.p, true);
-        var sigue = mapa.cuadro(dt);
+        var sigue = mapa.cuadro(dt), z = rotulo && rotulo.cuadro();
         mapa.etiquetas().forEach(function (q) {
             var s = pines[q.k]; if (!s) return;
-            s.style.opacity = (q.a * (1 - cubre)).toFixed(2); s.style.transform = 'translate(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px)';
+            var choca = z && Math.abs(q.x - (z.left + z.right) / 2) < (z.right - z.left) / 2 + 46 && q.y > z.top - 4 && q.y - 34 < z.bottom;      // el nombre de la ciudad manda sobre el de la región
+            s.style.opacity = choca ? 0 : (q.a * (1 - cubre)).toFixed(2); s.style.transform = 'translate(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px)';
         });
         return sigue;
     }
@@ -96,7 +97,7 @@
         if (dpr > 1) { dpr = Math.max(1, dpr * .7); mapa.tamano(dpr); } else if (++avisos > 1) apagar();
     }
     function apagar() {
-        var m = mapa; mapa = null; vista = -1; escena.classList.remove('viva'); pintar(ultimo, 0);
+        var m = mapa; mapa = null; vista = -1; if (rotulo) { rotulo.quitar(); rotulo = null; } escena.classList.remove('viva'); pintar(ultimo, 0);
         setTimeout(function () { m.destruir(); lienzo.style.display = 'none'; }, 1200);
         if (window.QORI_GUIA) window.QORI_GUIA.apagar();
     }
@@ -148,11 +149,12 @@
     }
     if (apto()) cuandoLibre(function () {
         if (!hayGrafica()) return;
-        import('/assets/js/mapa-3d.js?v=3').then(function (m) {
+        import('/assets/js/mapa-3d.js?v=4').then(function (m) {
+            crearRotulo = m.crearRotulo;
             return m.crearMapa({ canvas: lienzo, permitirSoftware: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
         }).then(function (m) {
             dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? 1.75 : 2);
-            m.tamano(dpr); mapa = m; pintar(ultimo = estado(ys), .016);
+            m.tamano(dpr); mapa = m; m.pedir = seguir; escena.mapa = m; rotulo = crearRotulo({ mapa: m, escena: escena }); pintar(ultimo = estado(ys), .016);
             lienzo.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (mapa) apagar(); });
             requestAnimationFrame(function () { escena.classList.add('viva'); seguir(); });
         }).catch(function () { /* se quedan las imágenes fijas */ }).then(function () {              // QoriBot llega después del mapa

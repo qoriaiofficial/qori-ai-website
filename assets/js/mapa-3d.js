@@ -2,7 +2,7 @@
    Terreno real: relieve (SRTM / GMTED2010 / ETOPO1) y cobertura (Natural Earth), dominio público.
    Las imágenes de /assets/3d/ se generan con tools/mapa-3d/generar_terreno.py; el sol y las sombras
    ya vienen pintados en la textura. three.js va dentro del repo.
-   Lo carga /assets/js/inicio.js cuando la página ya es interactiva. Aquí no hay textos ni botones.
+   Lo carga /assets/js/inicio.js cuando la página ya es interactiva. Los pines de ciudades están en ciudades.js.
 
    Paradas del recorrido (p = 0..3):  0 país completo, en oro · 1 Costa · 2 Sierra · 3 Selva.
    Para mover la cámara: TOMAS. Para cambiar cielo y ambiente de cada parada: AMBIENTE. */
@@ -10,32 +10,36 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial, Vector3, Color,
   Texture, LinearFilter, LinearMipmapLinearFilter
 } from './vendor/three-qori.min.js?v=3';
+import { CIUDADES } from './ciudades.js?v=1';
+export { crearRotulo } from './ciudades.js?v=1';
 
 const ALTURA = 0.000135;         // unidades por metro (1 unidad = 1 grado): relieve exagerado unas 15 veces
 const LON0 = -75, LAT0 = -9.2, K = Math.cos(LAT0 * Math.PI / 180);
 const CAJA = [-84, -66, -21, 3]; // lon y lat que cubren las imágenes del terreno
 
 const punto = (lon, lat, m) => new Vector3((lon - LON0) * K, m * ALTURA, LAT0 - lat);
-export const PARADAS = {
-  costa: punto(-77.04, -12.05, 200),
+export const PARADAS = {        // dónde va el nombre de cada región en la portada: sin tapar ningún pin
+  costa: punto(-78.95, -11.45, 0),
   sierra: punto(-71.97, -13.52, 3700),
-  selva: punto(-73.25, -3.75, 150)
+  selva: punto(-74.7, -5.5, 150)
 };
+const LIMA = punto(-77.04, -12.05, 200);      // de aquí nace el color natural
 
 /* Cámara: mira a "t" desde una distancia "d"; "e" = altura sobre el horizonte y "g" = giro, en grados
-   (g 0 = desde el sur, negativo = desde el Pacífico). */
+   (g 0 = desde el sur, negativo = desde el Pacífico). Cada parada se encuadra para que se vean los pines de su región.
+   Si se cambia una toma, hay que volver a sacar su imagen fija (assets/img/recorrido/mapa-*.webp). */
 const TOMAS = {
   escritorio: [
     { t: [0.1, 0, 0.25], d: 35.5, e: 57, g: -9 },
-    { t: [-1.3, 0.05, 3.3], d: 7, e: 21, g: 18 },
-    { t: [3.0, 0.45, 4.0], d: 6.5, e: 22, g: 38 },
-    { t: [1.7, 0, -5.0], d: 6.4, e: 25, g: -10 }
+    { t: [-1.93, 0.05, 2.97], d: 7.7, e: 21.7, g: 17.5 },
+    { t: [2.5, 0.45, 4.48], d: 8, e: 23, g: 36 },
+    { t: [-0.45, 0, -1.1], d: 7.4, e: 24.8, g: -6 }
   ],
   movil: [
     { t: [0, 0, 0.25], d: 64, e: 60, g: -7 },
-    { t: [-1.75, 0.05, 2.75], d: 11.5, e: 17.5, g: 14 },
-    { t: [2.75, 0.5, 3.8], d: 10, e: 18, g: 36 },
-    { t: [1.6, 0, -5.1], d: 9.5, e: 22, g: -10 }
+    { t: [-1.62, 0.05, 4.6], d: 17, e: 15, g: 9 },
+    { t: [3.93, 0.5, 5.6], d: 12.8, e: 15, g: 37 },
+    { t: [-0.92, 0, -2.82], d: 11.6, e: 19.5, g: -18 }
   ]
 };
 /* Dónde queda el centro de la toma dentro de la pantalla (0.5, 0.5 = centro). */
@@ -103,6 +107,39 @@ const CIELO_F = /* glsl */`
   varying vec2 vS; uniform vec3 uAlto, uHorizonte; uniform float uLinea;
   void main(){ gl_FragColor = vec4(mix(uHorizonte, uAlto, smoothstep(uLinea, 1.05, vS.y)), 1.); }`;
 
+/* ---------- Pines de ciudades: un solo dibujo para todos, siempre del mismo tamaño en pantalla ---------- */
+const PIN_V = /* glsl */`
+  attribute vec2 aEsq; attribute vec3 aDato; varying vec2 vP; varying float vA, vSel; uniform vec3 uVer; uniform vec2 uPant; uniform float uPin, uSel, uLejos, uBruma;
+  void main(){
+    float ver = aDato.x < .5 ? uVer.x : aDato.x < 1.5 ? uVer.y : uVer.z, t = clamp(ver * 1.5 - aDato.y * .5, 0., 1.); vSel = step(abs(aDato.z - uSel), .5);
+    vec4 c = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+    float lejos = 1. - smoothstep(1.35, 2.1, c.w / uLejos) * uBruma; vA = t * lejos;
+    float h = uPin * (1. + .28 * vSel) * mix(.4, 1., t * (2. - t));
+    vP = vec2(aEsq.x * .62, aEsq.y * .72 + .5); gl_Position = c + vec4(vP * h * 2. / uPant * c.w, 0., 0.);
+  }`;
+const PIN_F = /* glsl */`
+  varying vec2 vP; varying float vA, vSel;
+  float gota(vec2 p){ const float r1 = .035, r2 = .30, h = .665; p.x = abs(p.x); float b = (r1 - r2) / h, a = sqrt(1. - b * b), k = dot(p, vec2(-b, a));      // punta abajo, cabeza redonda arriba
+    return k < 0. ? length(p) - r1 : k > a * h ? length(p - vec2(0., h)) - r2 : dot(p, vec2(a, b)) - r1; }
+  void main(){
+    float d = gota(vP), w = fwidth(d), borde = max(.055, w * 1.15);
+    vec3 oro = mix(vec3(.80,.56,.13), vec3(1.,.90,.58), smoothstep(.25, 1., vP.y - vP.x * .5)); oro = mix(oro, vec3(1.,.97,.86), vSel * .75);
+    float ojo = 1. - smoothstep(-w * .7, w * .7, length(vP - vec2(0., .665)) - .115);
+    vec3 c = mix(oro, vec3(.13,.08,.02), max(smoothstep(-w * .7, w * .7, d), ojo * .92));
+    float a = 1. - smoothstep(borde - w * .7, borde + w * .7, d), sombra = .42 * (1. - smoothstep(.0, .24, length(vP * vec2(1., 2.1))));
+    gl_FragColor = vec4(mix(vec3(.05,.03,.01), c, a), max(a, sombra) * vA);
+  }`;
+const REGIONES = Object.keys(CIUDADES);
+const LUGARES = REGIONES.flatMap((k, r) => CIUDADES[k].map(([n, lat, lon, m], j) => ({ n, r, lat, pos: punto(lon, lat, m), orden: j / CIUDADES[k].length }))).sort((a, b) => b.lat - a.lat);      // de norte a sur: los de adelante tapan a los de atrás
+function geometriaPines() {
+  const N = LUGARES.length, p = new Float32Array(N * 12), e = new Float32Array(N * 8), d = new Float32Array(N * 12), ix = new Uint16Array(N * 6);
+  LUGARES.forEach((c, i) => {
+    for (let q = 0; q < 4; q++) { c.pos.toArray(p, (i * 4 + q) * 3); e.set([q & 1 ? 1 : -1, q & 2 ? 1 : -1], (i * 4 + q) * 2); d.set([c.r, c.orden, i], (i * 4 + q) * 3); }
+    ix.set([0, 1, 2, 1, 3, 2].map(v => v + i * 4), i * 6);
+  });
+  const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(p, 3)); g.setAttribute('aEsq', new BufferAttribute(e, 2)); g.setAttribute('aDato', new BufferAttribute(d, 3)); g.setIndex(new BufferAttribute(ix, 1)); return g;
+}
+
 function geometria(nx, ny) {
   const p = new Float32Array(nx * ny * 3), ix = new Uint32Array((nx - 1) * (ny - 1) * 6);
   const u = (i, n) => i === 0 ? -1.6 : i === n - 1 ? 2.6 : (i - 1) / (n - 3);       // el primer y último anillo van muy lejos: son el horizonte
@@ -117,7 +154,7 @@ async function imagen(url) {
 }
 
 /* ---------- Escena ---------- */
-export async function crearMapa({ canvas, base = '/assets/3d/', permitirSoftware = false, ligero = false }) {
+export async function crearMapa({ canvas, base = '/assets/3d/', permitirSoftware = false, ligero = false, conPines = true }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !permitirSoftware });
   renderer.setClearColor(0x050505, 1);
   let imgs;
@@ -128,17 +165,20 @@ export async function crearMapa({ canvas, base = '/assets/3d/', permitirSoftware
   const scene = new Scene(), camera = new PerspectiveCamera(30, 1, 0.5, 220);
   const u = {
     uTerreno: { value: tex[0] }, uMascara: { value: tex[1] }, uAlturas: { value: tex[2] }, uFrontera: { value: tex[3] }, uTinte: { value: new Color(1, 1, 1) },
-    uAlto: { value: new Color() }, uHorizonte: { value: new Color() }, uOrigen: { value: PARADAS.costa },
-    uNatural: { value: 0 }, uBruma: { value: 0 }, uNiebla: { value: 0 }, uLejos: { value: 40 }, uT: { value: 0 }, uCerca: { value: 0 }, uLinea: { value: 0.5 }
+    uAlto: { value: new Color() }, uHorizonte: { value: new Color() }, uOrigen: { value: LIMA },
+    uNatural: { value: 0 }, uBruma: { value: 0 }, uNiebla: { value: 0 }, uLejos: { value: 40 }, uT: { value: 0 }, uCerca: { value: 0 }, uLinea: { value: 0.5 },
+    uVer: { value: new Vector3(1, 1, 1) }, uPant: { value: { x: 1, y: 1, isVector2: true } }, uPin: { value: 12 }, uSel: { value: -9 }
   };
   const cg = new BufferGeometry(); cg.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
   const cielo = new Mesh(cg, new ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vS; void main(){ vS = position.xy * .5 + .5; gl_Position = vec4(position.xy, 1., 1.); }', fragmentShader: CIELO_F }));
   cielo.frustumCulled = false; cielo.renderOrder = -1; scene.add(cielo);
   const terreno = new Mesh(ligero ? geometria(194, 258) : geometria(386, 514), new ShaderMaterial({ uniforms: u, vertexShader: TERRENO_V, fragmentShader: TERRENO_F }));
   terreno.frustumCulled = false; scene.add(terreno);
+  const pines = new Mesh(geometriaPines(), new ShaderMaterial({ uniforms: u, vertexShader: PIN_V, fragmentShader: PIN_F, transparent: true, depthTest: false, depthWrite: false }));
+  pines.frustumCulled = false; pines.renderOrder = 2; pines.visible = conPines; scene.add(pines);      // sin pines: solo para sacar las imágenes fijas
 
   /* ---------- Cámara ---------- */
-  let W = 1, H = 1, tomas = TOMAS.escritorio, enc = ENCUADRE.escritorio, factor = 1, meta = 0, p = 0, reloj = 0, deriva = 1;
+  let W = 1, H = 1, tomas = TOMAS.escritorio, enc = ENCUADRE.escritorio, factor = 1, meta = 0, p = 0, reloj = 0, deriva = 1, altoPin = [12, 25];
   const ojo = new Vector3(), mira = new Vector3(), v3 = new Vector3();
   const mez = (a, b, t) => a + (b - a) * t;
   const suave = t => t * t * t * (t * (t * 6 - 15) + 10);
@@ -149,6 +189,7 @@ export async function crearMapa({ canvas, base = '/assets/3d/', permitirSoftware
     tomas = vertical ? TOMAS.movil : TOMAS.escritorio; enc = vertical ? ENCUADRE.movil : ENCUADRE.escritorio;
     // En pantallas más angostas que la de referencia, la cámara se aleja para que el mapa no se corte.
     factor = vertical ? Math.max(1, 0.46 / (W / H)) : Math.max(1, 1.6 / (W / H));
+    u.uPant.value.x = W; u.uPant.value.y = H; altoPin = vertical ? [10, 21] : [12.5, 25];
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); camera.aspect = W / H;
   }
 
@@ -171,23 +212,38 @@ export async function crearMapa({ canvas, base = '/assets/3d/', permitirSoftware
     u.uNatural.value = Math.min(p * 1.35, 1); u.uBruma.value = mez(A.bruma, B.bruma, f); u.uNiebla.value = mez(A.niebla, B.niebla, f);
     u.uLejos.value = d; u.uT.value = reloj; u.uCerca.value = Math.min(p, 1);
     v3.copy(mira).sub(ojo); v3.y = 0; v3.normalize().multiplyScalar(150).add(ojo); v3.y = 0; v3.project(camera); u.uLinea.value = Math.min(Math.max(v3.y * .5 + .5, 0), 1);
+    // En la portada, todos los pines; en cada parada, solo los de su región
+    const paso = (x, a, b) => { x = Math.min(Math.max((x - a) / (b - a), 0), 1); return x * x * (3 - 2 * x); }, todos = 1 - paso(p, .12, .5);
+    u.uVer.value.set(p < 1 ? 1 : 1 - paso(p, 1.08, 1.4), Math.max(todos, 1 - paso(Math.abs(p - 2), .08, .4)), Math.max(todos, 1 - paso(Math.abs(p - 3), .08, .4)));
+    u.uPin.value = mez(altoPin[0], altoPin[1], paso(p, .1, .9));
     renderer.render(scene, camera);
     return p !== meta || deriva > .01;
   }
 
-  /* Posición en pantalla (px) de cada parada, para las etiquetas HTML. */
+  /* Posición en pantalla (px) del nombre de cada región. Solo en la portada: en las paradas ya lo dice la ficha. */
   function etiquetas() {
-    return Object.keys(PARADAS).map((k, n) => {
+    return Object.keys(PARADAS).map(k => {
       v3.copy(PARADAS[k]).project(camera);
-      return { k, x: (v3.x + 1) / 2 * W, y: (1 - v3.y) / 2 * H, a: Math.max(0, 1 - p * 3, 1 - Math.abs(p - (n + 1)) * 4) };
+      return { k, x: (v3.x + 1) / 2 * W, y: (1 - v3.y) / 2 * H - u.uPin.value - 5, a: Math.max(0, 1 - p * 3) };
     });
+  }
+
+  /* Cada pin en pantalla (px): x, y de la punta, h = alto, a = cuánto se ve. Misma cuenta que PIN_V. */
+  function ciudades() {
+    const V = [u.uVer.value.x, u.uVer.value.y, u.uVer.value.z], h = u.uPin.value;
+    return LUGARES.map((c, i) => {
+      v3.copy(c.pos).applyMatrix4(camera.matrixWorldInverse); const lejos = -v3.z / u.uLejos.value; v3.applyMatrix4(camera.projectionMatrix);
+      const t = Math.min(Math.max(V[c.r] * 1.5 - c.orden * .5, 0), 1), f = Math.min(Math.max((lejos - 1.35) / .75, 0), 1);
+      return { i, n: c.n, r: c.r, h, x: (v3.x + 1) / 2 * W, y: (1 - v3.y) / 2 * H, a: lejos < 0 ? 0 : t * (1 - f * f * (3 - 2 * f) * u.uBruma.value) };
+    }).filter(c => c.a > 0 && c.x > 0 && c.x < W && c.y > 0 && c.y - c.h < H);
   }
 
   tamano(1);
   if (renderer.extensions.has('KHR_parallel_shader_compile')) await renderer.compileAsync(scene, camera);
 
   return {
-    tamano, cuadro, etiquetas,
+    tamano, cuadro, etiquetas, ciudades, pedir() {},
+    marcar(i) { u.uSel.value = i < 0 ? -9 : i; },
     ir(n, ya) { meta = Math.min(Math.max(n, 0), 3); if (ya) p = meta; },
     progreso: () => p,
     probar(i, t, amb) { if (t) for (const q of [TOMAS.escritorio, TOMAS.movil]) Object.assign(q[i], t); if (amb) for (const k in amb) AMBIENTE[i][k] = k === 'alto' || k === 'horizonte' || k === 'tinte' ? new Color().setStyle(amb[k], '') : amb[k]; },
