@@ -39,7 +39,7 @@
 .btn-grande { padding: 19px 32px; font-size: 17px; }
 
 /* Paradas */
-.region { scroll-margin-top: calc(-1 * (var(--nav-alto) + 8px)); }      /* al llegar por un enlace, la ficha ya está abierta */
+.region, .region .ancla { scroll-margin-top: calc(-1 * (var(--nav-alto) + 8px)); }      /* al llegar por un enlace, la ficha ya está abierta */
 .fija { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding-top: var(--nav-alto); }
 /* El viaje, en alturas de pantalla: --lectura es lo que se baja con la ficha abierta; --viaje, lo que se baja
    entre una parada y la siguiente. Las secciones se montan una sobre otra, así el recorrido es corto. */
