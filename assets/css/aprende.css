@@ -224,13 +224,12 @@ body::after {
    Layout tomado de "INTI Worlds" (.region-cards / .region-card),
    paleta QORI AI. Solo navegación: los módulos Costa/Sierra/Selva
    de abajo permanecen intactos.
-   La capa ::before reencuadra y desenfoca el banner de cada región
-   para usarlo como fondo atmosférico (los banners llevan su propia
-   tipografía incrustada, que así deja de competir con el título).
+   La capa ::before lleva el paisaje de la región: es la que se acerca
+   al pasar el puntero, sin mover la tarjeta ni el texto.
    ======================================================== */
 .qori-picker .region-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .qori-picker .region-card {
-    height: 142px;
+    height: 190px;
     background-size: cover;
     background-position: center 50%;
     background-color: #0D0D0D;
@@ -250,21 +249,26 @@ body::after {
 .qori-picker .region-card::before {
     content: '';
     position: absolute;
-    inset: -10px;
-    background-image: inherit;
-    background-size: 360%;
-    background-position: 44% 53%;
-    filter: blur(2.5px) saturate(1.12);
+    inset: 0;
+    background: inherit;
     z-index: 0;
     transition: transform .5s cubic-bezier(.22,.61,.36,1);
 }
 .qori-picker .region-card:hover { transform: translateY(-4px); border-color: #D4AF37; box-shadow: 0 0 0 1px #D4AF371a; }
 .qori-picker .region-card:hover::before { transform: scale(1.06); }
 .qori-picker .region-card:focus-visible { outline: 2px solid #F4D35E; outline-offset: 3px; }
-.qori-picker .card-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(5,5,5,.95) 0%, rgba(5,5,5,.66) 55%, rgba(5,5,5,.50) 100%); transition: background .3s; }
-.qori-picker .region-card:hover .card-shade { background: linear-gradient(0deg, rgba(5,5,5,.93) 0%, rgba(5,5,5,.55) 55%, rgba(5,5,5,.38) 100%); }
+.qori-picker .region-costa { background-position: 42% 62%; }
+.qori-picker .region-sierra { background-position: 24% 8%; }
+.qori-picker .region-selva { background-position: 60% 42%; }
+/* En teléfono la tarjeta es angosta: andenes y nevados (sin cortar al cóndor) y la catarata completa */
+@media (max-width: 760px) {
+    .qori-picker .region-sierra { background-position: 70% 50%; }
+    .qori-picker .region-selva { background-position: 58% 0; }
+}
+.qori-picker .card-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(5,5,5,.88) 0%, rgba(5,5,5,.42) 48%, rgba(5,5,5,.12) 74%, rgba(5,5,5,.45) 100%); transition: background .3s; }
+.qori-picker .region-card:hover .card-shade { background: linear-gradient(0deg, rgba(5,5,5,.84) 0%, rgba(5,5,5,.32) 48%, rgba(5,5,5,.04) 74%, rgba(5,5,5,.38) 100%); }
 .qori-picker .card-top, .qori-picker .card-bottom { z-index: 2; display: flex; justify-content: space-between; align-items: center; }
-.qori-picker .card-top > span { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #F4D35Ea6; }
+.qori-picker .card-top > span { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #F4D35E; }
 .qori-picker .card-bottom { align-items: flex-end; }
 .qori-picker .card-bottom h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; margin: 0 0 5px; line-height: 1.1; color: #FFFFFF; letter-spacing: 0; }
 .qori-picker .card-bottom > div > span { font-size: 6.5px; letter-spacing: 1.65px; color: #B8B8B8; white-space: nowrap; text-transform: uppercase; }
@@ -292,10 +296,14 @@ body::after {
 .eco-banner img {
     width: 100%;
     height: auto; 
-    max-height: 80vh; 
-    object-fit: contain; 
     display: block;
     filter: drop-shadow(0 25px 50px rgba(51, 207, 255, 0.15)); 
+}
+/* La foto de la selva mide 711 px: se ve entera y a su tamaño, sobre su propio fondo desenfocado, en vez de estirarla */
+@media (min-width: 768px) {
+    .eco-selva { aspect-ratio: 1672 / 941; }
+    .eco-selva::before { content: ''; position: absolute; inset: -40px; background: url('/assets/img/aprende/region-selva.webp') center / cover; filter: blur(26px) brightness(.5); }
+    .eco-selva img { position: relative; width: auto; height: 100%; }
 }
 
 /* ========================================================

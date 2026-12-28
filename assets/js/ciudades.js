@@ -49,7 +49,7 @@ export const CIUDADES = {
 };
 
 export function crearRotulo({ mapa, escena }) {
-  const caja = document.createElement('div'); caja.className = 'ciudad'; caja.hidden = true; escena.appendChild(caja);
+  const caja = document.createElement('div'); caja.className = 'ciudad'; caja.hidden = true; caja.setAttribute('aria-hidden', 'true'); escena.appendChild(caja);
   const nav = document.querySelector('.nav');
   let elegida = -1, juntas = [], texto = '', tacto = false, px = 0, py = 0, bajo = null, ancho = 0, alto = 0;
 

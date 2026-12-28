@@ -15,17 +15,17 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
      ahorro de datos o "reducir movimiento" se usan imágenes fijas con los mismos colores.
      Cuánto se baja entre paradas: --lectura y --viaje en inicio.css (Servicios empieza a unas 4 pantallas). -->
 <div id="recorrido" class="recorrido">
-    <div class="escena" id="escena" aria-hidden="true">
+    <div class="escena" id="escena">
         <picture class="capa" data-foto="0">
             <source srcset="/assets/img/mapa-movil.webp?v=2" media="(max-aspect-ratio: 9/10)" width="780" height="1688">
             <img src="/assets/img/mapa-escritorio.webp?v=2" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
         </picture>
-        <canvas id="mapa"></canvas>
-        <!-- Ilustraciones de cada región: aparecen completas al llegar y se funden con el terreno. -->
-        <div class="postal" data-postal="1" data-srcset="/assets/img/recorrido/region-costa-800.webp 800w, /assets/img/recorrido/region-costa-1100.webp 1100w, /assets/img/aprende/region-costa.webp 1536w"></div>
-        <div class="postal" data-postal="2" data-srcset="/assets/img/recorrido/region-sierra-800.webp 800w, /assets/img/recorrido/region-sierra-1100.webp 1100w, /assets/img/aprende/region-sierra.webp 1536w"></div>
-        <div class="postal" data-postal="3" data-srcset="/assets/img/recorrido/region-selva-800.webp 800w, /assets/img/recorrido/region-selva-1100.webp 1100w, /assets/img/aprende/region-selva.webp 1536w"></div>
-        <div class="pines"><span data-pin="costa">Costa</span><span data-pin="sierra">Sierra</span><span data-pin="selva">Selva</span></div>
+        <canvas id="mapa" aria-hidden="true"></canvas>
+        <!-- Paisaje de cada región: aparece completo, sin recortar, al llegar y se funde con el terreno. -->
+        <div class="postal" data-postal="1" data-medidas="1672x941" data-alt="Caballitos de totora al amanecer en la costa norte del Perú" data-srcset="/assets/img/recorrido/region-costa-800.webp 800w, /assets/img/recorrido/region-costa-1100.webp 1100w, /assets/img/aprende/region-costa.webp 1672w"></div>
+        <div class="postal" data-postal="2" data-medidas="1672x941" data-alt="Cóndor sobre andenes en los Andes" data-srcset="/assets/img/recorrido/region-sierra-800.webp 800w, /assets/img/recorrido/region-sierra-1100.webp 1100w, /assets/img/aprende/region-sierra.webp 1672w"></div>
+        <div class="postal" data-postal="3" data-medidas="711x632" data-alt="Catarata y río en la selva peruana" data-srcset="/assets/img/aprende/region-selva.webp 711w"></div>
+        <div class="pines" aria-hidden="true"><span data-pin="costa">Costa</span><span data-pin="sierra">Sierra</span><span data-pin="selva">Selva</span></div>
         <!-- GUÍA QORIBOT: modelo 3D propio (assets/3d/qoribot.glb); mientras carga, o en modo fijo, su render de frente.
              Se apaga en la cabecera de esta página: "guia: false". Frases: _data/guia.yml -->
         {% if page.guia %}{% include guia-qoribot.html %}{% endif %}

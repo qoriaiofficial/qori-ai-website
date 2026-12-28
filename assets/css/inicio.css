@@ -13,11 +13,12 @@
 .escena.viva canvas { opacity: 1; }
 .sin-movimiento .escena .capa { transition: none; }
 
-/* Postal de la región: la ilustración completa (sin recortar), como una foto impresa sobre el mapa */
-.postal { --ver: 0; visibility: hidden; position: absolute; left: 50%; top: calc(50% + var(--nav-alto) / 2); width: min(64vw, (100vh - var(--nav-alto)) * 1.2, 1000px); padding: 14px; border-radius: 6px; background: #FBF3E2; opacity: var(--ver); pointer-events: none;
+/* Postal de la región: el paisaje completo (sin recortar), como una foto impresa sobre el mapa */
+.postal { --ver: 0; visibility: hidden; position: absolute; left: 50%; top: calc(50% + var(--nav-alto) / 2); width: min(64vw, (100vh - var(--nav-alto)) * 1.35, 1000px); padding: 14px; border-radius: 6px; background: #FBF3E2; opacity: var(--ver); pointer-events: none;
     box-shadow: 0 34px 70px -20px rgba(10, 8, 4, .62), 0 4px 14px rgba(10, 8, 4, .28);
     transform: translate(-50%, calc(-50% + (1 - var(--ver)) * 46px)) rotate(var(--giro, -1.6deg)) scale(calc(.94 + .06 * var(--ver))); }
 .postal[data-postal="2"] { --giro: 1.4deg; }
+.postal[data-postal="3"] { width: min(46vw, (100vh - var(--nav-alto)) * .9, 739px); }      /* la foto de la selva es casi cuadrada y mide 711 px: no se agranda */
 .postal img { display: block; width: 100%; height: auto; border-radius: 2px; }
 
 .recorrido > .parada:first-of-type { margin-top: -100vh; margin-top: -100lvh; }
@@ -142,7 +143,7 @@ html.viaje #costa { --viaje: 80; }
     .portada .caja { padding-top: 18px; padding-bottom: 100px; margin-bottom: -100px; background: linear-gradient(to bottom, rgba(5,5,5,0), rgba(5,5,5,.86) 26px); }
     .fija { align-items: flex-end; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
     .ficha { margin: 0 auto; }
-    .postal { width: calc(100vw - 32px); top: 46%; padding: 9px; }
+    .postal, .postal[data-postal="3"] { width: calc(100vw - 32px); top: 46%; padding: 9px; }
 }
 @media (max-width: 760px) {
     .caja, .caja-ancha { padding-left: 20px; padding-right: 20px; }

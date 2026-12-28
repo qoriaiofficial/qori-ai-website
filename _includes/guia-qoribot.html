@@ -2,6 +2,6 @@
   Guía QoriBot. La imagen es su render de frente, recortado y aprobado por Prime: se ve mientras llega el 3D y se
   queda en "reducir movimiento", ahorro de datos y equipos lentos. El 3D lo pone assets/js/guia.js encima.
 {%- endcomment -%}
-{% assign v = site.data.guia.vistas | first %}<div class="guia" id="qoribot-guia">
+{% assign v = site.data.guia.vistas | first %}<div class="guia" id="qoribot-guia" aria-hidden="true">
     <div class="guia-cuerpo"><img class="guia-vista" src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="" width="{{ v.ancho }}" height="{{ v.alto }}" decoding="async"></div>
 </div>

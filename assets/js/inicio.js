@@ -59,7 +59,7 @@
     }
     function cargarPostal(i) {
         var d = postales[i]; if (!d || d.firstChild) return;
-        var im = new Image(1536, 1024); im.alt = ''; im.decoding = 'async';
+        var m = d.dataset.medidas.split('x'), im = new Image(+m[0], +m[1]); im.alt = d.dataset.alt; im.decoding = 'async';
         im.sizes = vertical ? '94vw' : 'min(64vw, 1000px)'; im.srcset = d.dataset.srcset; d.appendChild(im);
     }
 
