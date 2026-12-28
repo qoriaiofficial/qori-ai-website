@@ -262,7 +262,7 @@ body::after {
 .qori-picker .region-selva { background-position: 60% 42%; }
 /* En teléfono la tarjeta es angosta: andenes y nevados (sin cortar al cóndor) y la catarata completa */
 @media (max-width: 760px) {
-    .qori-picker .region-sierra { background-position: 70% 50%; }
+    .qori-picker .region-sierra { background-position: 100% 50%; }
     .qori-picker .region-selva { background-position: 58% 0; }
 }
 .qori-picker .card-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(5,5,5,.88) 0%, rgba(5,5,5,.42) 48%, rgba(5,5,5,.12) 74%, rgba(5,5,5,.45) 100%); transition: background .3s; }
@@ -707,7 +707,6 @@ body::after {
     .inti-scope .region-caption { display: none; }
     .qori-picker .region-cards { gap: 9px; }
     .qori-picker .region-card { height: 139px; padding: 11px; }
-    .qori-picker .region-card::before { background-size: 500%; background-position: 44% 53%; }
     .qori-picker .card-bottom h3 { font-size: 24px; }
     .qori-picker .card-bottom > div > span { font-size: 5px; letter-spacing: .8px; }
     .qori-picker .card-bottom > svg { width: 12px; height: 12px; }
