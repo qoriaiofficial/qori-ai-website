@@ -98,6 +98,18 @@ html.viaje #costa { --viaje: 80; }
 /* La línea dorada que se dibuja en el borde de cada sección */
 .medio::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, #D4AF37 20%, #F4D35E 50%, #D4AF37 80%, transparent); opacity: .7; pointer-events: none; }
 
+/* Los títulos de las tarjetas caben en su tarjeta en todos los anchos (tabletas y portátiles chicos incluidos) */
+@media (max-width: 359px) { #why .md\:grid-cols-4 h3 { font-size: 16px; } }
+@media (min-width: 768px) and (max-width: 1023px) {
+    #why .md\:grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #por-que li { font-size: 20px; }
+}
+@media (min-width: 1024px) {
+    #why .md\:grid-cols-4 h3 { font-size: min(33px, 2.55vw); }
+    #herramientas .glass-panel { padding: clamp(18px, 2.05vw, 28px); }
+    #herramientas .glass-panel h3 { font-size: clamp(14.5px, 1.4vw, 17px); }
+}
+
 /* Recursos gratuitos y cursos. Teléfono: texto grande y botones a todo el ancho. */
 .recursos { padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
 .recursos .titulo { font-size: clamp(34px, 3.6vw, 50px); }
