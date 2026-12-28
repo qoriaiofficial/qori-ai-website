@@ -30,10 +30,13 @@
     <link rel="preload" href="/assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/qori.css?v={{ v }}">
+{%- if page.tailwind_antes %}
+    <link rel="stylesheet" href="/assets/css/tailwind.css?v={{ v }}">
+{%- endif %}
 {%- for c in page.css %}
     <link rel="stylesheet" href="/assets/css/{{ c }}.css?v={{ v }}">
 {%- endfor %}
-{%- unless page.sin_tailwind %}
+{%- unless page.tailwind_antes %}
     {%- comment -%} Utilidades de Tailwind ya compiladas (antes: cdn.tailwindcss.com). Si agregas clases nuevas, ver tools/tailwind/LEEME.md {%- endcomment %}
     <link rel="stylesheet" href="/assets/css/tailwind.css?v={{ v }}">
 {%- endunless %}

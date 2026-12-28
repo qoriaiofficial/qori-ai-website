@@ -78,70 +78,54 @@ html.viaje #costa { --viaje: 80; }
 /* ===== Secciones ===== */
 .bloque { position: relative; background: var(--negro); padding: clamp(80px, 9vw, 136px) 0; }
 .bloque + .bloque { padding-top: 0; }
-.carbon { background: #0E0C08; }
-.bloque.carbon, .carbon + .bloque { padding-top: clamp(80px, 9vw, 136px); }
-.entrada { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: #F1E9D2; }
-.btn-linea { display: inline-flex; align-items: center; justify-content: center; margin-top: 40px; padding: 15px 28px; border: 1px solid rgba(244, 211, 94, .6); border-radius: 999px; color: var(--oro-luz); font-size: 16px; font-weight: 600; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
-.btn-linea:hover { background: var(--oro-luz); color: #0B0904; }
-.btn-linea:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 4px; }
-
 /* Franja del newsletter, justo después del viaje */
 .banda { position: relative; background: #14100A; border-top: 1px solid rgba(212, 175, 55, .6); border-bottom: 1px solid rgba(212, 175, 55, .6); padding: 26px 0; }
 .banda .caja-ancha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 20px 40px; align-items: center; }
 .banda p:not(.oro-msg) { font-size: 17px; line-height: 1.5; color: #DDD8CC; }
 .banda b { font-family: var(--serif); font-weight: 500; font-size: 1.15em; color: var(--oro-luz); }
 
-/* Quiénes somos: QoriBot se presenta */
-.guia-oficial .caja-ancha { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: center; }
-.guia-oficial img { width: auto; height: clamp(320px, 38vw, 480px); margin: 0 auto; }
-.guia-oficial .entrada { margin-top: 14px; color: var(--oro-luz); }
-.guia-oficial h3 { font-family: var(--serif); font-weight: 400; font-size: 24px; margin: 32px 0 8px; color: #FFFFFF; }
-.guia-oficial h3 + p { font-size: 17px; line-height: 1.65; color: #DDD8CC; max-width: 62ch; }
-.guia-oficial ul { columns: 2; column-gap: 32px; }
-.guia-oficial li { break-inside: avoid; padding: 9px 0; border-top: 1px solid var(--linea); font-size: 17px; color: #F1E9D2; }
+/* ===== El medio: mismas tarjetas de la portada anterior, alineadas con el resto de la página ===== */
+.medio { position: relative; }
+.medio .glass-panel { -webkit-backdrop-filter: none; backdrop-filter: none; }      /* el fondo de la tarjeta es opaco: ese desenfoque no se ve y en teléfonos cuesta */
+/* Lo que está debajo del viaje se prepara de a una sección, cuando el navegador queda libre (inicio.js pone .lista) */
+#recorrido ~ section:not(.lista) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.medio.bg-bg-secondary { background: linear-gradient(180deg, #050505 0, #0D0D0D 150px, #0D0D0D calc(100% - 150px), #050505 100%); }
+.medio .max-w-7xl { max-width: 1132px; }
+.medio-luz { position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(51, 207, 255, .07), transparent) 62% 50% / 900px 900px no-repeat; pointer-events: none; }
+.presenta { width: clamp(200px, 27vw, 350px); }
+@media (min-width: 768px) { .medio { padding: 128px 32px; } }
+@media (max-width: 767px) { .medio { padding: 80px 20px; } }
+/* La línea dorada que se dibuja en el borde de cada sección */
+.medio::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, #D4AF37 20%, #F4D35E 50%, #D4AF37 80%, transparent); opacity: .7; pointer-events: none; }
 
-/* El reto */
-.reto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 64px; align-items: start; }
-.reto p { font-size: 18px; line-height: 1.65; color: #DDD8CC; }
-.reto .lema { margin: 22px 0; font-family: var(--serif); font-size: clamp(25px, 2.5vw, 34px); line-height: 1.25; color: var(--oro-luz); text-wrap: balance; }
-
-/* Qué hacemos: laboratorio */
-#herramientas .lugar { color: var(--oro-luz); }
-.lab { margin-top: clamp(32px, 4vw, 52px); }
-.lab > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 6px 48px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--linea); }
-.lab > div:last-child { border-bottom: 1px solid var(--linea); }
-.lab dt { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 31px); line-height: 1.15; color: #FFFFFF; }
-.lab dd { margin: 0; font-size: 17px; line-height: 1.55; color: #DDD8CC; }
-
-/* El método: seis pasos en orden */
-.metodo-cabeza { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 64px; align-items: start; }
-.metodo-cabeza p + p { margin-top: 14px; font-size: 17px; line-height: 1.65; color: #DDD8CC; }
-.pasos { counter-reset: paso; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: clamp(32px, 4vw, 56px); }
-.pasos li { counter-increment: paso; position: relative; padding: 24px 0 30px 62px; border-top: 1px solid var(--linea); }
-.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 16px; font-family: var(--serif); font-variant-numeric: lining-nums; font-size: 46px; line-height: 1; color: var(--oro); }
-.pasos h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; color: #FFFFFF; }
-.pasos p { margin-top: 8px; font-size: 16.5px; line-height: 1.55; color: #DDD8CC; }
-
-/* Recursos gratuitos y cursos */
-.recursos { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 56px 56px; align-items: start; }
+/* Recursos gratuitos y cursos. Teléfono: texto grande y botones a todo el ancho. */
+.recursos { padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
 .recursos .titulo { font-size: clamp(34px, 3.6vw, 50px); }
-.descargas { margin-top: 28px; }
-.descargas li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding: 26px 0; border-top: 1px solid var(--linea); }
-.descargas li:last-child { border-bottom: 1px solid var(--linea); }
 .recursos h3 { font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.2; color: #FFFFFF; }
 .recursos p { margin-top: 8px; font-size: 16.5px; line-height: 1.55; color: #DDD8CC; }
-.recursos .btn-oro { padding: 14px 22px; font-size: 15.5px; white-space: nowrap; }
-.curso { margin-top: 28px; padding: 32px 28px; border: 1px solid rgba(212, 175, 55, .45); border-radius: 10px; background: #17130B; }
+.recursos .btn-oro { width: 100%; padding: 14px 22px; font-size: 15.5px; white-space: nowrap; }
+.descargas { margin-top: 28px; }
+.descargas li { display: grid; gap: 16px; padding: 26px 0; border-top: 1px solid var(--linea); }
+.descargas li:last-child { border-bottom: 1px solid var(--linea); }
+.curso { margin-top: 28px; padding: 32px 28px; border-radius: 16px; }
 .curso .btn-oro { margin-top: 24px; }
+@media (max-width: 767px) { .descargas.glass-panel { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (min-width: 768px) {                                /* las dos tarjetas de la portada anterior */
+    .recursos { max-width: 1132px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; align-items: stretch; }
+    .recursos .titulo { font-size: 36px; line-height: 40px; letter-spacing: 0; }
+    .recursos h3 { font-family: inherit; font-weight: 700; font-size: 18px; line-height: 28px; }
+    .recursos p { margin: 0; font-size: 14px; line-height: 20px; color: var(--texto-2); }
+    .recursos .btn-oro { width: auto; padding: 8px 16px; font-size: 14px; font-weight: 400; line-height: 20px; }
+    .descargas, .curso { margin-top: 24px; padding: 32px; border-radius: 24px; }
+    .descargas li { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 24px 0 16px; border-top: 0; border-bottom: 1px solid rgba(255, 255, 255, .05); }
+    .descargas li:first-child { padding-top: 0; } .descargas li:last-child { padding-bottom: 0; border-bottom: 0; }
+    #cursos { display: flex; flex-direction: column; }
+    .curso { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; border-color: rgba(51, 207, 255, .1); }
+    .recursos .curso h3 { font-size: 24px; line-height: 32px; margin-bottom: 8px; }
+    .recursos .curso p { font-size: 16px; line-height: 24px; }
+    .recursos .curso .btn-oro { margin-top: 24px; padding: 12px 24px; font-weight: 600; }
+}
 
-/* Comunidad */
-.red { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px 72px; align-items: center; }
-.red .entrada { margin-top: 18px; }
-.red li { border-top: 1px solid var(--linea); }
-.red li:last-child { border-bottom: 1px solid var(--linea); }
-.red li a { display: block; padding: 18px 2px; font-family: var(--serif); font-size: 26px; line-height: 1.2; color: #F1E9D2; transition: color .2s ease; }
-.red li a:hover { color: var(--oro-luz); }
-.red li a:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: -2px; }
 .titulo { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.018em; color: #FFFFFF; text-wrap: balance; }
 
 /* Servicios: lingotes de oro con el relieve de su región grabado */
@@ -167,20 +151,14 @@ html.viaje #costa { --viaje: 80; }
 .btn-negro:hover { background: #FFFFFF; color: #0B0904; }
 .btn-negro:focus-visible { outline: 3px solid #0B0904; outline-offset: 3px; }
 
-/* Por qué */
-.porque { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 48px; align-items: start; }
-.porque li { font-family: var(--serif); font-size: clamp(25px, 2.7vw, 38px); line-height: 1.22; color: #F1E9D2; padding: 26px 0; border-top: 1px solid var(--linea); text-wrap: balance; }
-.porque li:first-child { border-top: 0; padding-top: 8px; }
-.porque li:last-child { padding-bottom: 0; }
-
 /* El Oro de la Semana */
 .oro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 48px; align-items: center; }
 .oro > div:first-child p { margin-top: 14px; font-size: 18px; color: #DDD8CC; }
 .bloque .oro { position: relative; }
-.oro .oro-form, .banda .oro-form { display: flex; flex-wrap: wrap; gap: 12px; }
+.oro .oro-form, .banda .oro-form { display: flex; flex-flow: row wrap; gap: 12px; }
 .oro .sr-only, .banda .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.oro .oro-input, .banda .oro-input { flex: 1 1 240px; min-width: 0; padding: 16px 22px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; font-size: 16px; }
-.oro .oro-btn, .banda .oro-btn { padding: 16px 28px; border-radius: 999px; font-size: 16px; font-weight: 650; transition: background-color .2s ease; }
+.oro .oro-input, .banda .oro-input { flex: 1 1 240px; min-width: 0; padding: 16px 22px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; font-size: 16px; line-height: 1.5; }
+.oro .oro-btn, .banda .oro-btn { line-height: 1.5; padding: 16px 28px; border-radius: 999px; font-size: 16px; font-weight: 650; transition: background-color .2s ease; }
 .oro .oro-input:focus-visible, .banda .oro-input:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 2px; }
 .oro .oro-btn:focus-visible, .banda .oro-btn:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 4px; }
 .oro .oro-msg, .banda .oro-msg { flex-basis: 100%; font-size: 15px; }
@@ -197,10 +175,7 @@ html.viaje #costa { --viaje: 80; }
 /* ===== Tableta ===== */
 @media (max-width: 1000px) {
     .lingotes, .lingotes-nota, .membresias { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
-    .porque, .oro, .reto, .metodo-cabeza, .recursos, .red, .banda .caja-ancha { grid-template-columns: minmax(0, 1fr); }
-    .guia-oficial .caja-ancha { gap: 32px 40px; }
-    .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .curso { max-width: 560px; }
+    .oro, .banda .caja-ancha { grid-template-columns: minmax(0, 1fr); }
 }
 /* ===== Pantallas verticales: el mapa arriba, la ficha abajo ===== */
 @media (max-aspect-ratio: 9/10) {
@@ -224,20 +199,12 @@ html.viaje #costa { --viaje: 80; }
     .lingote .precio strong { font-size: 2.1em; }
     .oro .oro-btn, .banda .oro-btn { flex: 1 1 100%; }
     .banda { padding: 28px 0; }
-    .guia-oficial .caja-ancha { grid-template-columns: minmax(0, 1fr); }
-    .guia-oficial img { height: 300px; }
-    .lab > div { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
-    .pasos { grid-template-columns: minmax(0, 1fr); }
-    .pasos li { padding: 20px 0 22px 54px; }
-    .descargas li { grid-template-columns: minmax(0, 1fr); }
-    .descargas .btn-oro, .curso .btn-oro { width: 100%; }
-    .btn-linea { width: 100%; }
     .cierre-logo { height: 64px; margin-bottom: 26px; }
 }
 /* Movimiento discreto al entrar en pantalla: solo CSS, y solo donde se puede. */
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-        .titulo, .lingote, .porque li, .oro > div, .descargas li, .pasos li, .lab > div, .cierre h2 { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+        .titulo, .lingote, .oro > div, .medio h2:not(.titulo), .medio .grid > .glass-panel, .cierre h2 { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
         @keyframes subir { from { transform: translateY(36px); } to { transform: none; } }
     }
 }

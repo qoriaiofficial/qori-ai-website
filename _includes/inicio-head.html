@@ -2,7 +2,7 @@
     <script>
     // Direcciones antiguas de la portada (/#membresia, /#plus...): esas secciones viven ahora en /aprende/.
     (function () {
-        var movidas = ' panorama-ia membresia plus pro priority ';
+        var movidas = ' membresia plus pro priority ';
         function mover() {
             var h = location.hash.slice(1);
             if (h && movidas.indexOf(' ' + h + ' ') > -1) location.replace('/aprende/' + location.search + '#' + h);

@@ -3,9 +3,9 @@ layout: base
 title: Redes, videos y página web hechos con IA, desde el Perú
 description: "Redes, videos y página web hechos con inteligencia artificial, desde el Perú. Lanzamiento desde S/ 1,000 al mes, web desde S/ 2,200. Escríbenos por WhatsApp."
 clase_main: inicio
-sin_tailwind: true
-css: [modales, inicio, guia]
-js: [libro, modales, guia, inicio]
+tailwind_antes: true
+css: [componentes, modales, inicio, guia]
+js: [libro, modales, componentes, guia, inicio]
 guia: true
 modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 ---
@@ -85,92 +85,240 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
     </div>
 </section>
 
-<!-- ============ QUIÉNES SOMOS ============ QoriBot: su render de tres cuartos, aprobado por Prime. -->
-<section id="qoribot" class="bloque guia-oficial" aria-labelledby="t-qoribot">
-    <div class="caja-ancha">
-        <img src="/assets/img/qoribot/tres-cuartos.webp" srcset="/assets/img/qoribot/tres-cuartos.webp 1x, /assets/img/qoribot/tres-cuartos@2x.webp 2x" alt="QoriBot, el guía de QORI AI" width="210" height="300" loading="lazy" decoding="async">
-        <div>
-            <h2 id="t-qoribot" class="titulo">Hola, soy QoriBot.</h2>
-            <p class="entrada">Tu guía en el mundo de la Inteligencia Artificial.</p>
-            <h3>Mi Misión</h3>
-            <p>Hacer que la Inteligencia Artificial sea fácil, útil y accesible para todos los peruanos. No importa si eres estudiante, profesional, emprendedor o simplemente tienes curiosidad. Aquí aprenderás paso a paso a utilizar la IA para trabajar mejor, crear más y prepararte para el futuro.</p>
-            <h3>¿Qué aprenderás conmigo?</h3>
-            <ul>
-                <li>Inteligencia Artificial</li><li>Automatización</li><li>Creación de contenido</li><li>Productividad</li><li>Negocios</li><li>Habilidades del futuro</li>
-            </ul>
-        </div>
-    </div>
-</section>
+<!-- ============ EL MEDIO ============ Mismas tarjetas, bordes, iconos y botones de la portada anterior (la que sigue en /aprende/). -->
+<!-- QUIÉNES SOMOS -->
+<section id="qoribot" class="medio relative min-h-screen flex items-center py-20 md:py-32 px-4 md:px-8 overflow-hidden">
+        <div class="medio-luz" aria-hidden="true"></div>
+        
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 md:gap-12 items-center relative z-10 w-full">
+            <div class="lg:col-span-5">
+                <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-4 block">Tu Guía Oficial</span>
+                <h2 class="text-4xl md:text-7xl font-['Playfair_Display'] font-normal tracking-tight mb-2 md:mb-4 text-white">Hola, soy <br>QoriBot.</h2>
+                <p class="text-lg md:text-xl text-gold-highlight font-medium mb-4 md:mb-6">Tu guía en el mundo de la Inteligencia Artificial.</p>
+                
+                <div class="space-y-4 md:space-y-6 mb-6 md:mb-8">
+                    <div>
+                        <h3 class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2">Mi Misión</h3>
+                        <p class="text-text-secondary text-sm md:text-base font-light leading-relaxed">
+                            Hacer que la Inteligencia Artificial sea fácil, útil y accesible para todos los peruanos. No importa si eres estudiante, profesional, emprendedor o simplemente tienes curiosidad. Aquí aprenderás paso a paso a utilizar la IA para trabajar mejor, crear más y prepararte para el futuro.
+                        </p>
+                    </div>
 
-<!-- ============ EL RETO + POR QUÉ QORI AI ============ -->
-<section id="why" class="bloque" aria-labelledby="t-reto">
-    <div class="caja-ancha reto">
-        <h2 id="t-reto" class="titulo">El Perú está cambiando. ¿Estás listo?</h2>
-        <div>
-            <p>La Inteligencia Artificial ya está transformando la forma en que aprendemos, trabajamos y emprendemos.</p>
-            <p class="lema">QORI AI nace para que ningún peruano se quede atrás.</p>
-            <p>Nuestro objetivo es acercar la IA a estudiantes, profesionales, emprendedores y creadores mediante herramientas prácticas, contenido claro y una comunidad preparada para el futuro.</p>
-        </div>
-    </div>
-</section>
+                    <div class="glass-panel qm-card p-4 md:p-6 rounded-2xl">
+                        <h3 class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-3">¿Qué aprenderás conmigo?</h3>
+                        <ul class="grid grid-cols-2 gap-y-2 gap-x-4 text-text-secondary text-xs md:text-sm font-light">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Inteligencia Artificial</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Automatización</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Creación de contenido</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Productividad</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Negocios</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Habilidades del futuro</li>
+                        </ul>
+                    </div>
 
-<!-- ============ POR QUÉ ============ -->
-<section id="por-que" class="bloque" aria-labelledby="t-porque">
-    <div class="caja-ancha porque">
-        <h2 id="t-porque" class="titulo">Por qué QORI AI</h2>
-        <ul>
-            <li>Hecho en el Perú</li>
-            <li>Creado por personas, potenciado con IA</li>
-            <li>Sabes exactamente qué recibes y cuándo</li>
-        </ul>
-    </div>
-</section>
+                    <div class="glass-panel qm-card p-4 md:p-6 rounded-2xl">
+                        <h3 class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-3">El Método QORI AI</h3>
+                        <div class="flex flex-wrap gap-x-4 gap-y-2 text-text-secondary text-xs md:text-sm font-light">
+                            <span>Aprender.</span>
+                            <span>Practica.</span>
+                            <span>Aplica.</span>
+                            <span>Comparte.</span>
+                            <span>Crecer.</span>
+                        </div>
+                    </div>
 
-<!-- ============ QUÉ HACEMOS: LABORATORIO DE IA ============ El directorio completo sigue en /aprende/#panorama-ia -->
-<section id="herramientas" class="bloque carbon" aria-labelledby="t-lab">
-    <div class="caja-ancha">
-        <p class="lugar">Laboratorio de IA</p>
-        <h2 id="t-lab" class="titulo">Domina las herramientas del mañana</h2>
-        <dl class="lab">
-            <div><dt>LLMs</dt><dd>ChatGPT, Claude, Gemini, DeepSeek, Qwen. Domina la comunicación con la IA.</dd></div>
-            <div><dt>Video IA</dt><dd>Sora, Runway, Kling, Veo, Wan. Producción cinematográfica en minutos.</dd></div>
-            <div><dt>Automatización</dt><dd>Make, Zapier, n8n, APIs. Conecta sistemas y delega lo repetitivo.</dd></div>
-            <div><dt>Contenido</dt><dd>Canva, CapCut, Jasper. Copywriting, estrategia, marketing digital.</dd></div>
-            <div><dt>Imágenes</dt><dd>Midjourney, Nano Banana, GPT Image. Genera visuales en segundos.</dd></div>
-        </dl>
-        <a href="/aprende/#panorama-ia" class="btn-linea">Ver Herramientas</a>
-    </div>
-</section>
+                </div>
 
-<!-- ============ EL MÉTODO ============ -->
-<section id="method" class="bloque" aria-labelledby="t-metodo">
-    <div class="caja-ancha">
-        <div class="metodo-cabeza">
-            <h2 id="t-metodo" class="titulo">El Método QORI AI</h2>
-            <div>
-                <p class="entrada">La Inteligencia Artificial no se domina memorizando prompts. Se domina desarrollando una forma de pensar.</p>
-                <p>El Método QORI AI es un sistema práctico de seis pasos diseñado para ayudarte a aprender, aplicar y aprovechar la IA en tu vida personal y profesional.</p>
+                <div class="flex flex-wrap gap-3 md:gap-4 items-center">
+                    <div class="glass-panel qm-card px-4 md:px-6 py-2 md:py-3 rounded-full text-xs md:text-sm flex items-center gap-2 text-auto-green">
+                        <span class="w-2 h-2 bg-auto-green rounded-full"></span> Sistema Activo
+                    </div>
+                    <a href="#qoribot" data-saluda class="btn-secondary qm-btn text-xs md:text-sm font-semibold px-4 md:px-6 py-2 md:py-3 rounded-full">
+                        Conoce a QoriBot
+                    </a>
+                </div>
+            </div>
+            <div class="lg:col-span-7 relative flex justify-center">
+                <!-- Render de tres cuartos, aprobado por Prime. Con 3D, aquí está QoriBot en vivo (assets/js/guia.js). -->
+                <div class="presenta"><div class="guia-cuerpo"><img class="guia-vista" src="/assets/img/qoribot/tres-cuartos.webp" srcset="/assets/img/qoribot/tres-cuartos.webp 1x, /assets/img/qoribot/tres-cuartos@2x.webp 2x" alt="QoriBot, el guía de QORI AI" width="210" height="300" loading="lazy" decoding="async"></div></div>
             </div>
         </div>
-        <ol class="pasos">
-            <li><h3>Aprende</h3><p>Comprende los fundamentos de la IA y desarrolla una base sólida.</p></li>
-            <li><h3>Practica</h3><p>Convierte el conocimiento en habilidad mediante ejercicios reales.</p></li>
-            <li><h3>Automatiza</h3><p>Utiliza la IA para ahorrar tiempo y simplificar tareas repetitivas.</p></li>
-            <li><h3>Crea</h3><p>Transforma tus ideas en contenido, proyectos y soluciones.</p></li>
-            <li><h3>Escala</h3><p>Multiplica tu productividad y amplía el impacto de tu trabajo.</p></li>
-            <li><h3>Enseña</h3><p>Comparte tu conocimiento y ayuda a otros a crecer contigo.</p></li>
-        </ol>
-        <a href="#recursos" class="btn-linea">Comenzar Método</a>
-    </div>
-</section>
+    </section>
+
+<!-- ============ EL RETO + POR QUÉ QORI AI ============ -->
+<section id="why" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center mb-12">
+                <h2 class="text-3xl md:text-6xl font-['Playfair_Display'] font-normal tracking-tight leading-tight text-white">
+                    El Perú está cambiando. <br><span class="text-ai-blue">¿Estás listo?</span>
+                </h2>
+                <div>
+                    <p class="text-sm md:text-lg text-text-secondary font-light mb-6 md:mb-8">
+                        La Inteligencia Artificial ya está transformando la forma en que aprendemos, trabajamos y emprendemos. <br><br>
+                        QORI AI nace para que ningún peruano se quede atrás. <br><br>
+                        Nuestro objetivo es acercar la IA a estudiantes, profesionales, emprendedores y creadores mediante herramientas prácticas, contenido claro y una comunidad preparada para el futuro.
+                    </p>
+                    <a href="#por-que" class="btn-secondary qm-btn inline-block text-xs md:text-base px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold">
+                        Descubre por qué
+                    </a>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-8 md:mt-12">
+                <div class="glass-panel qm-card p-4 md:p-8 rounded-2xl md:rounded-3xl">
+                    <h3 class="text-xl md:text-4xl font-black text-gold-primary mb-2">Automatiza</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Muchas tareas repetitivas ya pueden automatizarse con inteligencia artificial.</p>
+                </div>
+                <div class="glass-panel qm-card p-4 md:p-8 rounded-2xl md:rounded-3xl">
+                    <h3 class="text-xl md:text-4xl font-black text-gold-primary mb-2">Rinde más</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Las herramientas adecuadas te ayudan a ahorrar tiempo y producir más.</p>
+                </div>
+                <div class="glass-panel qm-card p-4 md:p-8 rounded-2xl md:rounded-3xl">
+                    <h3 class="text-xl md:text-4xl font-black text-gold-primary mb-2">Aprende</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Empieza gratis con nuestros recursos y El Oro de la Semana.</p>
+                </div>
+                <div class="glass-panel qm-card p-4 md:p-8 rounded-2xl md:rounded-3xl">
+                    <h3 class="text-xl md:text-4xl font-black text-gold-primary mb-2">Vende</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Redes y web que trabajan por tu negocio.</p>
+                </div>
+            </div>
+
+            <div id="por-que" class="mt-12 md:mt-20">
+                <h2 class="text-3xl md:text-4xl font-['Playfair_Display'] font-normal text-white mb-4 md:mb-6">Por qué QORI AI</h2>
+                <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                    <li class="glass-panel qm-card p-6 md:p-8 rounded-2xl md:rounded-3xl text-xl md:text-2xl font-black text-gold-primary">Hecho en el Perú</li>
+                    <li class="glass-panel qm-card p-6 md:p-8 rounded-2xl md:rounded-3xl text-xl md:text-2xl font-black text-gold-primary">Creado por personas, potenciado con IA</li>
+                    <li class="glass-panel qm-card p-6 md:p-8 rounded-2xl md:rounded-3xl text-xl md:text-2xl font-black text-gold-primary">Sabes exactamente qué recibes y cuándo</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+<!-- ============ QUÉ HACEMOS: LABORATORIO DE IA ============ -->
+<section id="herramientas" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-secondary">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-10 md:mb-20">
+                <span class="text-xs md:text-sm uppercase tracking-widest text-ai-blue mb-2 md:mb-4 block">Laboratorio de IA</span>
+                <h2 class="text-3xl md:text-6xl font-['Playfair_Display'] font-normal tracking-tight text-white">Domina las herramientas del mañana</h2>
+            </div>
+            
+            <!-- Grid actualizado para 5 tarjetas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+                <div class="glass-panel qm-card p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">💬</div>
+                    <h3 class="text-base md:text-xl font-bold mb-2 text-white">LLMs</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">ChatGPT, Claude, Gemini, DeepSeek, Qwen. Domina la comunicación con la IA.</p>
+                </div>
+                <div class="glass-panel qm-card p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">🎬</div>
+                    <h3 class="text-base md:text-xl font-bold mb-2 text-white">Video IA</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Sora, Runway, Kling, Veo, Wan. Producción cinematográfica en minutos.</p>
+                </div>
+                <div class="glass-panel qm-card p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">⚡</div>
+                    <h3 class="text-base md:text-xl font-bold mb-2 text-white">Automatización</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Make, Zapier, n8n, APIs. Conecta sistemas y delega lo repetitivo.</p>
+                </div>
+                <div class="glass-panel qm-card p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">🎨</div>
+                    <h3 class="text-base md:text-xl font-bold mb-2 text-white">Contenido</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Canva, CapCut, Jasper. Copywriting, estrategia, marketing digital.</p>
+                </div>
+                <!-- Nueva 5ta Tarjeta -->
+                <div class="glass-panel qm-card p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">🖼️</div>
+                    <h3 class="text-base md:text-xl font-bold mb-2 text-white">Imágenes</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Midjourney, Nano Banana, GPT Image. Genera visuales en segundos.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-10 md:mt-16">
+                <a href="#panorama-ia" class="btn-secondary qm-btn inline-block text-xs md:text-base px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold">
+                    Ver Herramientas
+                </a>
+            </div>
+        </div>
+    </section>
+
+<!-- ============ PANORAMA COMPLETO DE LA IA ============ El directorio, cerrado al entrar: _includes/panorama.html -->
+<section id="panorama-ia" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10 md:mb-16">
+                <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-4 block">Directorio Curado</span>
+                <h2 class="text-3xl md:text-6xl font-['Playfair_Display'] font-normal tracking-tight text-white mb-4">Panorama Completo de la IA</h2>
+                <p class="text-text-secondary max-w-2xl mx-auto text-sm md:text-lg">
+                    Explora el panorama completo de la IA — actualizado, sin filtro de un solo país, para que elijas la herramienta correcta para lo que necesitas.
+                </p>
+            </div>
+
+            {% include panorama.html %}
+
+            </div>
+        </div>
+    </section>
+
+<!-- ============ EL MÉTODO ============ -->
+<section id="method" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-secondary">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center mb-10 md:mb-20">
+                <div>
+                    <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-4 block">Framework Propietario</span>
+                    <h2 class="text-3xl md:text-6xl font-['Playfair_Display'] font-normal tracking-tight text-white">El Método QORI AI</h2>
+                </div>
+                <p class="text-sm md:text-lg text-text-secondary font-light">
+                    La Inteligencia Artificial no se domina memorizando prompts. Se domina desarrollando una forma de pensar. <br><br>
+                    El Método QORI AI es un sistema práctico de seis pasos diseñado para ayudarte a aprender, aplicar y aprovechar la IA en tu vida personal y profesional.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+                <div class="glass-panel qm-card p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">01</span>
+                    <h3 class="text-sm md:text-base font-bold text-white mb-2">Aprende</h3>
+                    <p class="text-text-secondary text-xs font-light">Comprende los fundamentos de la IA y desarrolla una base sólida.</p>
+                </div>
+                <div class="glass-panel qm-card p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">02</span>
+                    <h3 class="text-sm md:text-base font-bold text-white mb-2">Practica</h3>
+                    <p class="text-text-secondary text-xs font-light">Convierte el conocimiento en habilidad mediante ejercicios reales.</p>
+                </div>
+                <div class="glass-panel qm-card p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">03</span>
+                    <h3 class="text-sm md:text-base font-bold text-white mb-2">Automatiza</h3>
+                    <p class="text-text-secondary text-xs font-light">Utiliza la IA para ahorrar tiempo y simplificar tareas repetitivas.</p>
+                </div>
+                <div class="glass-panel qm-card p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">04</span>
+                    <h3 class="text-sm md:text-base font-bold text-white mb-2">Crea</h3>
+                    <p class="text-text-secondary text-xs font-light">Transforma tus ideas en contenido, proyectos y soluciones.</p>
+                </div>
+                <div class="glass-panel qm-card p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">05</span>
+                    <h3 class="text-sm md:text-base font-bold text-white mb-2">Escala</h3>
+                    <p class="text-text-secondary text-xs font-light">Multiplica tu productividad y amplía el impacto de tu trabajo.</p>
+                </div>
+                <div class="glass-panel qm-card p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">06</span>
+                    <h3 class="text-sm md:text-base font-bold text-white mb-2">Enseña</h3>
+                    <p class="text-text-secondary text-xs font-light">Comparte tu conocimiento y ayuda a otros a crecer contigo.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-10 md:mt-16">
+                <a href="#recursos" class="btn-secondary qm-btn inline-block text-xs md:text-base px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold">
+                    Comenzar Método
+                </a>
+            </div>
+        </div>
+    </section>
 
 <!-- ============ RECURSOS GRATUITOS + CURSOS ============ Mismos textos, archivos y enlaces de la portada anterior.
      qori.js mide cada descarga (file_download en Google Analytics, Download en TikTok). -->
-<section id="recursos" class="bloque carbon" aria-labelledby="t-recursos">
-    <div class="caja-ancha recursos">
+<section id="recursos" class="medio medio-recursos border-t border-white/5" aria-labelledby="t-recursos">
+    <div class="max-w-7xl mx-auto recursos">
         <div>
             <h2 id="t-recursos" class="titulo">Recursos Gratuitos</h2>
-            <ul class="descargas">
+            <ul class="descargas glass-panel qm-card">
                 <li>
                     <div><h3>Biblioteca de Prompts</h3><p>Descarga gratis nuestro eBook con 100 prompts de IA listos para copiar, pegar y ahorrar horas de trabajo. Más de 40 páginas con herramientas prácticas organizadas en 4 categorías.</p></div>
                     <a href="https://qoriaiofficial.github.io/Downloads/100%20Prompts%20v1%20FINAL.pdf" class="btn-oro">Descargar Gratis</a>
@@ -191,7 +339,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         </div>
         <div id="cursos">
             <h2 class="titulo">Cursos Premium</h2>
-            <div class="curso">
+            <div class="curso glass-panel qm-card">
                 <h3>IA para Principiantes</h3>
                 <p>De cero a tu primera automatización en 4 semanas.</p>
                 <a href="https://qoriaiofficial.github.io/Downloads/qori_metodo_curso_gratuito_1.pdf" download="QORI_Metodo_Curso_Gratuito.pdf" class="btn-oro">Ver Programa</a>
@@ -250,21 +398,29 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 </section>
 
 <!-- ============ COMUNIDAD ============ -->
-<section id="comunidad" class="bloque carbon" aria-labelledby="t-red">
-    <div class="caja-ancha red">
-        <div>
-            <h2 id="t-red" class="titulo">Únete a la Red</h2>
-            <p class="entrada">Sé parte de la primera comunidad QORI AI. Conecta, aprende y crece junto a peruanos que quieren dominar la Inteligencia Artificial.</p>
-            <a href="#oro-de-la-semana" class="btn-linea">Unirme Ahora</a>
+<section id="comunidad" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl md:text-6xl font-['Playfair_Display'] font-normal mb-6 md:mb-8 tracking-tight text-white">Únete a la Red</h2>
+            <p class="text-text-secondary text-sm md:text-lg mb-8 md:mb-12 max-w-2xl mx-auto">Sé parte de la primera comunidad QORI AI. Conecta, aprende y crece junto a peruanos que quieren dominar la Inteligencia Artificial.</p>
+            <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-8 md:mb-12">
+                <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="glass-panel qm-card px-4 md:px-8 py-3 md:py-4 rounded-full hover:bg-white/5 transition flex items-center gap-2 md:gap-3 text-white text-xs md:text-sm">
+                    <span class="text-auto-green">💬</span> WhatsApp
+                </a>
+                <a href="https://www.instagram.com/universo_qori_ia/" target="_blank" rel="noopener" class="glass-panel qm-card px-4 md:px-8 py-3 md:py-4 rounded-full hover:bg-white/5 transition flex items-center gap-2 md:gap-3 text-white text-xs md:text-sm">
+                    <span>📸</span> Instagram
+                </a>
+                <a href="https://www.youtube.com/channel/UCmLTrqBjfyN7VgADJFnLiog" target="_blank" rel="noopener" class="glass-panel qm-card px-4 md:px-8 py-3 md:py-4 rounded-full hover:bg-white/5 transition flex items-center gap-2 md:gap-3 text-white text-xs md:text-sm">
+                    <span>▶️</span> YouTube
+                </a>
+                <a href="https://www.tiktok.com/@universo_qori_ia" target="_blank" rel="noopener" class="glass-panel qm-card px-4 md:px-8 py-3 md:py-4 rounded-full hover:bg-white/5 transition flex items-center gap-2 md:gap-3 text-white text-xs md:text-sm">
+                    <span>🎵</span> TikTok
+                </a>
+            </div>
+            <a href="#newsletter" class="qm-btn inline-block text-xs md:text-lg bg-gold-highlight text-black px-6 md:px-10 py-3 md:py-4 rounded-full font-semibold hover:bg-white transition glow-gold">
+                Unirme Ahora
+            </a>
         </div>
-        <ul>
-            <li><a href="{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="https://www.instagram.com/universo_qori_ia/" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="https://www.youtube.com/channel/UCmLTrqBjfyN7VgADJFnLiog" target="_blank" rel="noopener">YouTube</a></li>
-            <li><a href="https://www.tiktok.com/@universo_qori_ia" target="_blank" rel="noopener">TikTok</a></li>
-        </ul>
-    </div>
-</section>
+    </section>
 
 <!-- ============ CIERRE ============ -->
 <section id="cierre" class="cierre" aria-labelledby="t-cierre">
@@ -275,3 +431,6 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro btn-grande">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
     </div>
 </section>
+
+<!-- QORIBOT ACOMPAÑA ============ Pequeño, a un lado, desde que termina el viaje hasta el cierre. Lo mueve assets/js/guia.js -->
+{% if page.guia %}<div class="companero" id="companero" aria-hidden="true"><div class="guia-cuerpo">{% assign v = site.data.guia.vistas | first %}<img class="guia-vista" src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="" width="{{ v.ancho }}" height="{{ v.alto }}" loading="lazy" decoding="async"></div></div>{% endif %}

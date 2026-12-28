@@ -1,0 +1,81 @@
+/* QORI AI: piezas de la portada anterior que comparten la página de inicio y /aprende/. */
+/* ===== Acordeón: Panorama Completo de la IA (_includes/panorama.html + componentes.js) ===== */
+.accordion-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.accordion-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.accordion-header:hover {
+    color: #F4D35E;
+}
+.accordion-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 20px;
+    font-weight: 600;
+}
+.accordion-icon {
+    transition: transform 0.3s ease;
+}
+.accordion-header.active .accordion-icon {
+    transform: rotate(180deg);
+}
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+}
+.accordion-inner {
+    padding: 0 0 24px 40px;
+}
+.region-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #F4D35E;
+    margin-top: 16px;
+    margin-bottom: 12px;
+    display: block;
+}
+.tool-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.tool-list li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #B8B8B8;
+    margin-bottom: 8px;
+}
+.tool-list li strong {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+.accordion-header:focus-visible { outline: 2px solid #F4D35E; outline-offset: 4px; border-radius: 6px; }
+.accordion-content { visibility: hidden; transition: max-height 0.4s ease-out, visibility 0s .4s; }      /* cerrado no se puede enfocar con el teclado */
+.accordion-header.active + .accordion-content { visibility: visible; transition: max-height 0.4s ease-out, visibility 0s; }
+@media (max-width: 760px) { .accordion-inner { padding-left: 0; } }
+
+/* ===== Al pasar el puntero: la tarjeta sube, borde dorado y luz que lo sigue; el botón brilla =====
+   Mismas reglas que qori-motion.css, sin cargar la librería de animación. */
+.glass-panel.qm-card { transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease; }
+.qm-btn { position: relative; overflow: hidden; overflow: clip; isolation: isolate; transition: transform .25s ease, box-shadow .25s ease, background-color .2s, color .2s, border-color .2s; }
+.qm-btn::before { content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%; z-index: 1; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-20deg); }
+@media (hover: hover) {
+    .glass-panel.qm-card:hover { transform: translateY(-6px); border-color: rgba(244, 211, 94, .45); box-shadow: 0 26px 60px -30px rgba(212, 175, 55, .55); background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(244, 211, 94, .10), transparent 60%), linear-gradient(180deg, #101010 0%, #0B0B0B 100%); }
+    .qm-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -12px rgba(244, 211, 94, .55); }
+    .qm-btn:hover::before { animation: qmshine .9s ease; }
+}
+@keyframes qmshine { to { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .qm-btn::before { display: none; } .glass-panel.qm-card:hover, .qm-btn:hover { transform: none; } }

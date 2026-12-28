@@ -124,6 +124,16 @@
     document.addEventListener('click', function () { setTimeout(seguir, 60); });                  // al cerrar una ventana, el mapa sigue
     if (window.ResizeObserver) new ResizeObserver(function () { medir(); seguir(); }).observe(recorrido);
 
+    /* ---------- Secciones de abajo: se preparan de a una, sin trabar la carga ---------- */
+    var porPreparar = $('#recorrido ~ section'), nav0 = (performance.getEntriesByType('navigation')[0] || {}).type;
+    function prepara(todas) {
+        do { var x = porPreparar.shift(); if (x) x.classList.add('lista'); } while (todas && porPreparar.length);
+        if (porPreparar.length) (window.requestIdleCallback || setTimeout)(function () { prepara(); }, window.requestIdleCallback ? { timeout: 600 } : 60);
+    }
+    if (location.hash || nav0 === 'reload' || nav0 === 'back_forward') prepara(true);             // llega directo a una sección: medidas exactas desde el principio
+    else window.addEventListener('load', function () { setTimeout(prepara, 200); });
+    document.addEventListener('click', function (e) { if (e.target.closest('a[href*="#"]')) prepara(true); }, true);
+
     /* ---------- Mapa 3D ---------- */
     function apto() {
         if (forzar) return true;

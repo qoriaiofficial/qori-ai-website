@@ -585,69 +585,6 @@ body::after {
 /* ========================================================
    ACCORDION STYLES (Panorama IA)
    ======================================================== */
-.accordion-item {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-.accordion-header {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 0;
-    text-align: left;
-    cursor: pointer;
-    transition: color 0.3s ease;
-}
-.accordion-header:hover {
-    color: #F4D35E;
-}
-.accordion-title {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-size: 20px;
-    font-weight: 600;
-}
-.accordion-icon {
-    transition: transform 0.3s ease;
-}
-.accordion-header.active .accordion-icon {
-    transform: rotate(180deg);
-}
-.accordion-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease-out;
-}
-.accordion-inner {
-    padding: 0 0 24px 40px;
-}
-.region-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #F4D35E;
-    margin-top: 16px;
-    margin-bottom: 12px;
-    display: block;
-}
-.tool-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-.tool-list li {
-    font-size: 14px;
-    line-height: 1.6;
-    color: #B8B8B8;
-    margin-bottom: 8px;
-}
-.tool-list li strong {
-    color: #FFFFFF;
-    font-weight: 600;
-}
-
 @media (min-width: 1500px) {
     .inti-scope .main { padding-top: 37px; padding-bottom: 38px; }
     .inti-scope .hero { min-height: 450px; }
@@ -711,7 +648,6 @@ body::after {
     .qori-picker .card-bottom > div > span { font-size: 5px; letter-spacing: .8px; }
     .qori-picker .card-bottom > svg { width: 12px; height: 12px; }
     .qori-picker .card-top > span { font-size: 8px; }
-    .accordion-inner { padding-left: 0; }
 }
 @media (max-width: 390px) {
     .inti-scope .coordinates { display: none; }

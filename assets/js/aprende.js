@@ -13,31 +13,6 @@ document.querySelectorAll('.reveal').forEach(el => {
     revealObserver.observe(el);
 });
 
-// Función Acordeón
-function toggleAccordion(element) {
-    const content = element.nextElementSibling;
-    const icon = element.querySelector('.accordion-icon');
-
-    // Cerrar todos los demás
-    document.querySelectorAll('.accordion-content').forEach(c => {
-        if (c !== content) {
-            c.style.maxHeight = null;
-            c.previousElementSibling.classList.remove('active');
-            c.previousElementSibling.querySelector('.accordion-icon').classList.remove('rotate-180');
-        }
-    });
-
-    // Alternar el actual
-    element.classList.toggle('active');
-    if (content.style.maxHeight) {
-        content.style.maxHeight = null;
-        icon.classList.remove('rotate-180');
-    } else {
-        content.style.maxHeight = content.scrollHeight + "px";
-        icon.classList.add('rotate-180');
-    }
-}
-
 /* ========================================================
    CHECKOUT — suscripciones con Culqi
    El plan NUNCA se toma del marcado ni de un valor por
