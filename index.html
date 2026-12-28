@@ -9,11 +9,13 @@ js: [libro, modales, guia, inicio]
 guia: true
 modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 ---
-<!-- ============ RECORRIDO: portada + 3 servicios sobre el mapa del Perú ============
-     Todo el texto, los precios y los botones son HTML normal. El mapa es una capa: primero carga la
+<!-- ============ RECORRIDO: portada + las 3 regiones sobre el mapa del Perú ============
+     Abre la historia: cada parada cuenta su región (mismos textos de siempre). Aquí no van precios: los servicios
+     llegan después de quiénes somos, qué hacemos y los recursos gratuitos.
+     Todo el texto y los botones son HTML normal. El mapa es una capa: primero carga la
      imagen fija; el 3D (assets/js/mapa-3d.js) entra cuando la página ya responde. En teléfonos lentos,
      ahorro de datos o "reducir movimiento" se usan imágenes fijas con los mismos colores.
-     Cuánto se baja entre paradas: --lectura y --viaje en inicio.css (Servicios empieza a unas 4 pantallas). -->
+     Cuánto se baja entre paradas: --lectura y --viaje en inicio.css (la primera sección empieza a unas 4 pantallas). -->
 <div id="recorrido" class="recorrido">
     <div class="escena" id="escena">
         <picture class="capa" data-foto="0">
@@ -40,42 +42,182 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         {% if page.guia %}<p class="globo">{{ site.data.guia.portada }}</p>{% endif %}
     </section>
 
-    <section id="costa" class="parada servicio" data-parada="1" aria-labelledby="s1">
+    <section id="costa" class="parada region" data-parada="1" aria-labelledby="s1">
         <div class="fija">
             <div class="ficha">
                 <p class="lugar">Costa</p>
-                <h2 id="s1"><span>Lanzamiento QORI:</span> configuramos tu Instagram y TikTok, editamos tus videos y armamos tu calendario de publicación.</h2>
-                <p class="precio">Desde <strong>S/ 1,000</strong> al mes</p>
-                <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
+                <h2 id="s1">Donde la creatividad, la tecnología y los negocios se encuentran.</h2>
+                <p class="ficha-texto">Las ciudades costeras impulsan gran parte de la economía del Perú.</p>
+                <a href="#herramientas" class="btn-oro">Explorar Costa</a>
             </div>
             {% if page.guia %}<p class="globo">{{ site.data.guia.costa }}</p>{% endif %}
         </div>
     </section>
-    <section id="sierra" class="parada servicio" data-parada="2" aria-labelledby="s2">
+    <section id="sierra" class="parada region" data-parada="2" aria-labelledby="s2">
         <div class="fija">
             <div class="ficha">
                 <p class="lugar">Sierra</p>
-                <h2 id="s2"><span>Web QORI:</span> la página web de tu negocio, con botón directo a WhatsApp.</h2>
-                <p class="precio">Desde <strong>S/ 2,200</strong></p>
-                <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
+                <h2 id="s2">Donde el conocimiento, la educación y la innovación abren nuevos caminos.</h2>
+                <p class="ficha-texto">Desde nuestras montañas nace el deseo de aprender, superarse y construir un mejor futuro.</p>
+                <a href="#method" class="btn-oro">Explorar Sierra</a>
             </div>
             {% if page.guia %}<p class="globo">{{ site.data.guia.sierra }}</p>{% endif %}
         </div>
     </section>
-    <section id="selva" class="parada servicio" data-parada="3" aria-labelledby="s3">
+    <section id="selva" class="parada region" data-parada="3" aria-labelledby="s3">
         <div class="fija">
             <div class="ficha">
                 <p class="lugar">Selva</p>
-                <h2 id="s3"><span>Gestión de marketing:</span> tu estrategia de marketing mensual, de la mano de nuestro equipo.</h2>
-                <p class="precio">Desde <strong>S/ 2,500</strong> al mes</p>
-                <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
+                <h2 id="s3">Donde la innovación, la tecnología y el impacto construyen el futuro.</h2>
+                <p class="ficha-texto">La selva representa el potencial por descubrir.</p>
+                <a href="#recursos" class="btn-oro">Explorar Selva</a>
             </div>
             {% if page.guia %}<p class="globo">{{ site.data.guia.selva }}</p>{% endif %}
         </div>
     </section>
 </div>
 
-<!-- ============ SERVICIOS ============ Cada tarjeta lleva grabado el relieve real de su región.
+<!-- ============ FRANJA EL ORO DE LA SEMANA ============ -->
+<section id="oro-banda" class="banda" aria-label="Newsletter El Oro de la Semana">
+    <div class="caja-ancha">
+        <p><b>El Oro de la Semana</b> · Lo más importante de la IA y la tecnología, cada viernes en tu correo. Gratis.</p>
+        {% include oro-form.html placement="inicio_banda" boton="Suscríbete" %}
+    </div>
+</section>
+
+<!-- ============ QUIÉNES SOMOS ============ QoriBot: su render de tres cuartos, aprobado por Prime. -->
+<section id="qoribot" class="bloque guia-oficial" aria-labelledby="t-qoribot">
+    <div class="caja-ancha">
+        <img src="/assets/img/qoribot/tres-cuartos.webp" srcset="/assets/img/qoribot/tres-cuartos.webp 1x, /assets/img/qoribot/tres-cuartos@2x.webp 2x" alt="QoriBot, el guía de QORI AI" width="210" height="300" loading="lazy" decoding="async">
+        <div>
+            <h2 id="t-qoribot" class="titulo">Hola, soy QoriBot.</h2>
+            <p class="entrada">Tu guía en el mundo de la Inteligencia Artificial.</p>
+            <h3>Mi Misión</h3>
+            <p>Hacer que la Inteligencia Artificial sea fácil, útil y accesible para todos los peruanos. No importa si eres estudiante, profesional, emprendedor o simplemente tienes curiosidad. Aquí aprenderás paso a paso a utilizar la IA para trabajar mejor, crear más y prepararte para el futuro.</p>
+            <h3>¿Qué aprenderás conmigo?</h3>
+            <ul>
+                <li>Inteligencia Artificial</li><li>Automatización</li><li>Creación de contenido</li><li>Productividad</li><li>Negocios</li><li>Habilidades del futuro</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ============ EL RETO + POR QUÉ QORI AI ============ -->
+<section id="why" class="bloque" aria-labelledby="t-reto">
+    <div class="caja-ancha reto">
+        <h2 id="t-reto" class="titulo">El Perú está cambiando. ¿Estás listo?</h2>
+        <div>
+            <p>La Inteligencia Artificial ya está transformando la forma en que aprendemos, trabajamos y emprendemos.</p>
+            <p class="lema">QORI AI nace para que ningún peruano se quede atrás.</p>
+            <p>Nuestro objetivo es acercar la IA a estudiantes, profesionales, emprendedores y creadores mediante herramientas prácticas, contenido claro y una comunidad preparada para el futuro.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ POR QUÉ ============ -->
+<section id="por-que" class="bloque" aria-labelledby="t-porque">
+    <div class="caja-ancha porque">
+        <h2 id="t-porque" class="titulo">Por qué QORI AI</h2>
+        <ul>
+            <li>Hecho en el Perú</li>
+            <li>Creado por personas, potenciado con IA</li>
+            <li>Sabes exactamente qué recibes y cuándo</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ============ QUÉ HACEMOS: LABORATORIO DE IA ============ El directorio completo sigue en /aprende/#panorama-ia -->
+<section id="herramientas" class="bloque carbon" aria-labelledby="t-lab">
+    <div class="caja-ancha">
+        <p class="lugar">Laboratorio de IA</p>
+        <h2 id="t-lab" class="titulo">Domina las herramientas del mañana</h2>
+        <dl class="lab">
+            <div><dt>LLMs</dt><dd>ChatGPT, Claude, Gemini, DeepSeek, Qwen. Domina la comunicación con la IA.</dd></div>
+            <div><dt>Video IA</dt><dd>Sora, Runway, Kling, Veo, Wan. Producción cinematográfica en minutos.</dd></div>
+            <div><dt>Automatización</dt><dd>Make, Zapier, n8n, APIs. Conecta sistemas y delega lo repetitivo.</dd></div>
+            <div><dt>Contenido</dt><dd>Canva, CapCut, Jasper. Copywriting, estrategia, marketing digital.</dd></div>
+            <div><dt>Imágenes</dt><dd>Midjourney, Nano Banana, GPT Image. Genera visuales en segundos.</dd></div>
+        </dl>
+        <a href="/aprende/#panorama-ia" class="btn-linea">Ver Herramientas</a>
+    </div>
+</section>
+
+<!-- ============ EL MÉTODO ============ -->
+<section id="method" class="bloque" aria-labelledby="t-metodo">
+    <div class="caja-ancha">
+        <div class="metodo-cabeza">
+            <h2 id="t-metodo" class="titulo">El Método QORI AI</h2>
+            <div>
+                <p class="entrada">La Inteligencia Artificial no se domina memorizando prompts. Se domina desarrollando una forma de pensar.</p>
+                <p>El Método QORI AI es un sistema práctico de seis pasos diseñado para ayudarte a aprender, aplicar y aprovechar la IA en tu vida personal y profesional.</p>
+            </div>
+        </div>
+        <ol class="pasos">
+            <li><h3>Aprende</h3><p>Comprende los fundamentos de la IA y desarrolla una base sólida.</p></li>
+            <li><h3>Practica</h3><p>Convierte el conocimiento en habilidad mediante ejercicios reales.</p></li>
+            <li><h3>Automatiza</h3><p>Utiliza la IA para ahorrar tiempo y simplificar tareas repetitivas.</p></li>
+            <li><h3>Crea</h3><p>Transforma tus ideas en contenido, proyectos y soluciones.</p></li>
+            <li><h3>Escala</h3><p>Multiplica tu productividad y amplía el impacto de tu trabajo.</p></li>
+            <li><h3>Enseña</h3><p>Comparte tu conocimiento y ayuda a otros a crecer contigo.</p></li>
+        </ol>
+        <a href="#recursos" class="btn-linea">Comenzar Método</a>
+    </div>
+</section>
+
+<!-- ============ RECURSOS GRATUITOS + CURSOS ============ Mismos textos, archivos y enlaces de la portada anterior.
+     qori.js mide cada descarga (file_download en Google Analytics, Download en TikTok). -->
+<section id="recursos" class="bloque carbon" aria-labelledby="t-recursos">
+    <div class="caja-ancha recursos">
+        <div>
+            <h2 id="t-recursos" class="titulo">Recursos Gratuitos</h2>
+            <ul class="descargas">
+                <li>
+                    <div><h3>Biblioteca de Prompts</h3><p>Descarga gratis nuestro eBook con 100 prompts de IA listos para copiar, pegar y ahorrar horas de trabajo. Más de 40 páginas con herramientas prácticas organizadas en 4 categorías.</p></div>
+                    <a href="https://qoriaiofficial.github.io/Downloads/100%20Prompts%20v1%20FINAL.pdf" class="btn-oro">Descargar Gratis</a>
+                </li>
+                <li>
+                    <div><h3>Playbook Amazon Afiliados</h3><p>Aprende paso a paso cómo construir un negocio de marketing de afiliados con Amazon Associates. Más de 120 páginas con estrategias, plantillas, checklists y un plan operativo para comenzar desde cero.</p></div>
+                    <a href="https://qoriaiofficial.github.io/Downloads/Playbook%20Amazon%20Afiliados%20v2%20pdf.pdf" class="btn-oro">Descargar Gratis</a>
+                </li>
+                <li>
+                    <div><h3>Wallpaper para Móvil (QORI AI)</h3><p>Lleva a QoriBot contigo a todas partes con este fondo de pantalla exclusivo.</p></div>
+                    <a href="https://qoriaiofficial.github.io/Downloads/Explorador%20dorado%20ante%20la%20ciudad%20sumergida...png" download class="btn-oro">Descargar Gratis</a>
+                </li>
+                <li>
+                    <div><h3>Wallpaper para Escritorio (QORI AI)</h3><p>Dale un toque premium a tu computadora con el fondo oficial de QORI AI.</p></div>
+                    <a href="https://qoriaiofficial.github.io/Downloads/Qoribot%20en%20la%20ciudad%20sumergida.png" download class="btn-oro">Descargar Gratis</a>
+                </li>
+            </ul>
+        </div>
+        <div id="cursos">
+            <h2 class="titulo">Cursos Premium</h2>
+            <div class="curso">
+                <h3>IA para Principiantes</h3>
+                <p>De cero a tu primera automatización en 4 semanas.</p>
+                <a href="https://qoriaiofficial.github.io/Downloads/qori_metodo_curso_gratuito_1.pdf" download="QORI_Metodo_Curso_Gratuito.pdf" class="btn-oro">Ver Programa</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ EL ORO DE LA SEMANA ============ Mismo formulario de Brevo de siempre (lo maneja qori.js).
+     El ancla vacía mantiene vivo el enlace antiguo /#newsletter. -->
+<section id="oro-de-la-semana" class="bloque" aria-labelledby="t-oro">
+    <span id="newsletter" class="ancla"></span>
+    <div class="caja-ancha oro">
+        <div>
+            <h2 id="t-oro" class="titulo">El Oro de la Semana</h2>
+            <p>Cada viernes, solo lo que vale oro.</p>
+        </div>
+        <div>
+            {% include oro-form.html placement="inicio" %}
+            <a class="oro-mas" href="/newsletter/">Qué incluye y ediciones anteriores</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SERVICIOS ============ Llega cuando la visita ya sabe quiénes somos y qué hacemos.
+     Cada tarjeta lleva grabado el relieve real de su región.
      Cada botón abre WhatsApp con su mensaje; qori.js mide el clic (Meta, Google Analytics y TikTok).
      Las anclas mantienen vivos /#servicios y el enlace antiguo /#planes. -->
 {% assign wa = site.whatsapp | split: "?" | first | append: "?text=Hola%2C%20vengo%20de%20la%20web%20de%20QORI%20AI%20y%20quiero%20cotizar%20" -%}
@@ -107,31 +249,20 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
     </div>
 </section>
 
-<!-- ============ POR QUÉ ============ -->
-<section id="por-que" class="bloque" aria-labelledby="t-porque">
-    <div class="caja-ancha porque">
-        <h2 id="t-porque" class="titulo">Por qué QORI AI</h2>
+<!-- ============ COMUNIDAD ============ -->
+<section id="comunidad" class="bloque carbon" aria-labelledby="t-red">
+    <div class="caja-ancha red">
+        <div>
+            <h2 id="t-red" class="titulo">Únete a la Red</h2>
+            <p class="entrada">Sé parte de la primera comunidad QORI AI. Conecta, aprende y crece junto a peruanos que quieren dominar la Inteligencia Artificial.</p>
+            <a href="#oro-de-la-semana" class="btn-linea">Unirme Ahora</a>
+        </div>
         <ul>
-            <li>Hecho en el Perú</li>
-            <li>Creado por personas, potenciado con IA</li>
-            <li>Sabes exactamente qué recibes y cuándo</li>
+            <li><a href="{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/universo_qori_ia/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/channel/UCmLTrqBjfyN7VgADJFnLiog" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.tiktok.com/@universo_qori_ia" target="_blank" rel="noopener">TikTok</a></li>
         </ul>
-    </div>
-</section>
-
-<!-- ============ EL ORO DE LA SEMANA ============ Mismo formulario de Brevo de siempre (lo maneja qori.js).
-     Las anclas vacías mantienen vivos los enlaces antiguos /#oro-banda y /#newsletter. -->
-<section id="oro-de-la-semana" class="bloque" aria-labelledby="t-oro">
-    <span id="newsletter" class="ancla"></span><span id="oro-banda" class="ancla"></span>
-    <div class="caja-ancha oro">
-        <div>
-            <h2 id="t-oro" class="titulo">El Oro de la Semana</h2>
-            <p>Cada viernes, solo lo que vale oro.</p>
-        </div>
-        <div>
-            {% include oro-form.html placement="inicio" %}
-            <a class="oro-mas" href="/newsletter/">Qué incluye y ediciones anteriores</a>
-        </div>
     </div>
 </section>
 
@@ -139,6 +270,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 <section id="cierre" class="cierre" aria-labelledby="t-cierre">
     <div class="caja-ancha">
         {% if page.guia %}<div class="cierre-guia">{% assign v = site.data.guia.vistas | first %}<div class="guia-cuerpo"><img class="guia-vista" src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="QoriBot, el guía de QORI AI" width="{{ v.ancho }}" height="{{ v.alto }}" loading="lazy" decoding="async"></div><p class="globo abierto">{{ site.data.guia.cierre }}</p></div>{% endif %}
+        <picture><source srcset="/assets/img/logo-qori-ia-350.webp" media="(max-width: 767px)"><img src="/assets/img/logo-qori-ia-525.webp" alt="QORI AI" width="525" height="240" loading="lazy" decoding="async" class="cierre-logo logo-blend"></picture>
         <h2 id="t-cierre">¿Listo para empezar 2027 vendiendo más?</h2>
         <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro btn-grande">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
     </div>

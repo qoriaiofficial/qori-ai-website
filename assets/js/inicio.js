@@ -52,7 +52,7 @@
     function foto(i) {
         if (!fotos[i]) {
             var f = new Image(); f.className = 'capa'; f.alt = ''; f.decoding = 'async';
-            f.src = '/assets/img/recorrido/mapa-' + nombres[i] + (vertical ? '-movil' : '-escritorio') + '.webp?v=2';
+            f.src = '/assets/img/recorrido/mapa-' + nombres[i] + (vertical ? '-movil' : '-escritorio') + '.webp?v=3';
             escena.insertBefore(f, lienzo); fotos[i] = f; f.offsetWidth;
         }
         return fotos[i];
@@ -149,7 +149,7 @@
     }
     if (apto()) cuandoLibre(function () {
         if (!hayGrafica()) return;
-        import('/assets/js/mapa-3d.js?v=4').then(function (m) {
+        import('/assets/js/mapa-3d.js?v=5').then(function (m) {
             crearRotulo = m.crearRotulo;
             return m.crearMapa({ canvas: lienzo, permitirSoftware: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
         }).then(function (m) {

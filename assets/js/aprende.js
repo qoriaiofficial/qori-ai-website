@@ -543,7 +543,7 @@ document.querySelectorAll('#modal-priority .budget-option').forEach(o => {
      generate_lead  -> SubmitForm
      begin_checkout -> InitiateCheckout
      purchase       -> CompletePayment
-     file_download  -> Download
+     file_download  -> Download (en qori.js)
 
    Meta Pixel (analytics.html): PageView en cada página y Contact en cada clic
    de WhatsApp (qori.js).
@@ -661,23 +661,6 @@ if (qLeadForm) {
         qTT('SubmitForm');
     });
 }
-
-// file_download: todos los recursos gratuitos alojados en /Downloads/.
-// Un solo listener delegado cubre los 7 enlaces (Prompt Book y Playbook
-// aparecen dos veces cada uno). Los parámetros usan los mismos nombres que
-// la medición mejorada de GA4 para que los informes sean consistentes.
-document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href*="qoriaiofficial.github.io/Downloads/"]');
-    if (!a) return;
-    const file = decodeURIComponent(new URL(a.href).pathname.split('/').pop());
-    qTrack('file_download', {
-        file_name: file,
-        file_extension: (file.split('.').pop() || '').toLowerCase(),
-        link_url: a.href,
-        link_text: a.textContent.trim().replace(/\s+/g, ' ').slice(0, 100)
-    });
-    qTT('Download');
-});
 
 // Video del hero: solo escritorio (>760px), sin movimiento reducido y sin conexion lenta.
 (function () {

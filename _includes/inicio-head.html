@@ -1,8 +1,8 @@
     <script>document.documentElement.classList.add('viaje');</script>
     <script>
-    // Direcciones antiguas de la portada (/#why, /#membresia...): esas secciones viven ahora en /aprende/.
+    // Direcciones antiguas de la portada (/#membresia, /#plus...): esas secciones viven ahora en /aprende/.
     (function () {
-        var movidas = ' why qoribot peru herramientas panorama-ia method recursos cursos membresia comunidad plus pro priority ';
+        var movidas = ' panorama-ia membresia plus pro priority ';
         function mover() {
             var h = location.hash.slice(1);
             if (h && movidas.indexOf(' ' + h + ' ') > -1) location.replace('/aprende/' + location.search + '#' + h);

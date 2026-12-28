@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {%- assign page_title = page.title | default: site.title -%}
 {%- assign page_desc = page.description | default: site.description | strip_html | strip_newlines | truncate: 160 -%}
-{%- if page.image -%}{%- assign page_img = page.image | absolute_url -%}{%- else -%}{%- assign page_img = "/assets/img/og-qori-ai.jpg" | absolute_url -%}{%- endif %}
+{%- if page.image -%}{%- assign page_img = page.image | absolute_url -%}{%- else -%}{%- assign page_img = "https://qoriaiofficial.github.io/Downloads/qori%20ia%20logo%20web.png" -%}{%- endif %}
 {%- comment -%} v: cambia en cada publicación, así ningún teléfono se queda con archivos viejos. {%- endcomment -%}
 {%- assign v = site.time | date: "%s" %}
     <title>{{ page_title }}{% unless page_title == site.title %} | QORI AI{% endunless %}</title>
@@ -53,12 +53,13 @@
     <nav class="nav" aria-label="Menú principal">
         <div class="nav-caja">
             <a href="{% if page.url == '/' %}#top{% else %}/{% endif %}" class="marca" aria-label="QORI AI, inicio">
-                <img src="/assets/img/emblema-qori-ai.webp" alt="" width="48" height="48">
-                <span>QORI AI</span>
+                {%- comment -%} Logo oficial (Downloads/qori ia logo web.png), solo reducido de tamaño y sin pérdida: no redibujar ni recolorear. {%- endcomment %}
+                <img src="/assets/img/logo-qori-ia-350.webp" alt="QORI AI" width="350" height="160" class="logo-blend">
             </a>
             <div class="menu" id="mobile-nav">
-                <a href="{{ ini }}#servicios">Servicios</a>
                 <a href="{{ ini }}#por-que">Por qué QORI AI</a>
+                <a href="{{ ini }}#recursos">Recursos</a>
+                <a href="{{ ini }}#servicios">Servicios</a>
                 <a href="/noticias/"{% if page.url contains "/noticias/" %} aria-current="page"{% endif %}>Noticias</a>
                 <a href="/newsletter/"{% if page.url contains "/newsletter/" %} aria-current="page"{% endif %}>El Oro de la Semana</a>
                 <a href="/aprende/"{% if page.url == "/aprende/" %} aria-current="page"{% endif %}>Aprende</a>

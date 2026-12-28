@@ -2,7 +2,7 @@
 .inicio { background: var(--negro); }
 .caja, .caja-ancha { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-/* ===== Recorrido: la escena queda fija detrás y cada servicio se abre al llegar a su región ===== */
+/* ===== Recorrido: la escena queda fija detrás y cada ficha se abre al llegar a su región ===== */
 .recorrido { position: relative; }
 .escena { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--negro); }
 .escena .capa, .escena .capa img, .escena canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -28,7 +28,7 @@
 .parada .caja, .fija { pointer-events: none; }
 .parada .caja a, .ficha { pointer-events: auto; }
 .parada .cerrado, .parada .cerrado a { pointer-events: none; }
-.ficha:focus-within { opacity: 1; transform: none; }      /* con el teclado, el servicio enfocado siempre se ve */
+.ficha:focus-within { opacity: 1; transform: none; }      /* con el teclado, la ficha enfocada siempre se ve */
 
 .portada { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--nav-alto) + 24px) 0 48px; }
 .portada .caja > h1 { max-width: 640px; }
@@ -39,13 +39,13 @@
 .btn-grande { padding: 19px 32px; font-size: 17px; }
 
 /* Paradas */
-.servicio { scroll-margin-top: calc(-1 * (var(--nav-alto) + 8px)); }      /* al llegar por un enlace, el servicio ya está abierto */
+.region { scroll-margin-top: calc(-1 * (var(--nav-alto) + 8px)); }      /* al llegar por un enlace, la ficha ya está abierta */
 .fija { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding-top: var(--nav-alto); }
-/* El viaje, en alturas de pantalla: --lectura es lo que se baja con el servicio abierto; --viaje, lo que se baja
+/* El viaje, en alturas de pantalla: --lectura es lo que se baja con la ficha abierta; --viaje, lo que se baja
    entre una parada y la siguiente. Las secciones se montan una sobre otra, así el recorrido es corto. */
-.servicio { pointer-events: none; }
+.region { pointer-events: none; }
 html.viaje { --lectura: 32; --viaje: 70; }
-html.viaje .servicio { height: calc((100 + var(--lectura)) * 1vh); height: calc((100 + var(--lectura)) * 1svh); margin-top: calc((var(--viaje) - 100) * 1vh); margin-top: calc((var(--viaje) - 100) * 1svh); }
+html.viaje .region { height: calc((100 + var(--lectura)) * 1vh); height: calc((100 + var(--lectura)) * 1svh); margin-top: calc((var(--viaje) - 100) * 1vh); margin-top: calc((var(--viaje) - 100) * 1svh); }
 html.viaje #costa { --viaje: 80; }
 .ficha {
     --fondo: #0F2F42; --acento: #FFD49A; --a: #2F93A8; --b: #F0C98F; --c: #E58B4B;
@@ -61,12 +61,10 @@ html.viaje #costa { --viaje: 80; }
       conic-gradient(from 45deg at 50% 50%, var(--b) 0 25%, transparent 0 50%, var(--b) 0 75%, transparent 0) 0 0 / 14px 14px,
       linear-gradient(90deg, var(--a) 0 50%, var(--c) 50% 100%) 0 0 / 56px 14px; }
 .lugar { font-size: 17px; font-weight: 600; color: var(--acento); margin-bottom: 10px; }
-.ficha h2 { font-size: clamp(18px, 1.5vw, 20px); font-weight: 400; line-height: 1.55; color: #FFFFFF; }
-.ficha h2 span { display: block; font-family: var(--serif); font-size: clamp(36px, 3.6vw, 50px); line-height: 1.08; letter-spacing: -.018em; margin-bottom: 16px; }
+.ficha h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 2.9vw, 40px); line-height: 1.14; letter-spacing: -.016em; color: #FFFFFF; text-wrap: balance; }
+.ficha-texto { margin: 18px 0 28px; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; color: #F0EBDD; }
 .precio { font-size: 17px; color: #DDD8CC; }
 .precio strong { font-family: var(--serif); font-variant-numeric: lining-nums; font-weight: 400; font-size: 2.6em; line-height: 1; letter-spacing: -.01em; color: var(--oro-luz); margin: 0 .1em; white-space: nowrap; }
-.ficha .precio { margin: 22px 0 26px; color: #FFFFFF; }
-.ficha .precio strong { color: var(--acento); }
 
 /* Nombres de las tres regiones: solo con el mapa 3D en marcha */
 .pines { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
@@ -80,6 +78,70 @@ html.viaje #costa { --viaje: 80; }
 /* ===== Secciones ===== */
 .bloque { position: relative; background: var(--negro); padding: clamp(80px, 9vw, 136px) 0; }
 .bloque + .bloque { padding-top: 0; }
+.carbon { background: #0E0C08; }
+.bloque.carbon, .carbon + .bloque { padding-top: clamp(80px, 9vw, 136px); }
+.entrada { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: #F1E9D2; }
+.btn-linea { display: inline-flex; align-items: center; justify-content: center; margin-top: 40px; padding: 15px 28px; border: 1px solid rgba(244, 211, 94, .6); border-radius: 999px; color: var(--oro-luz); font-size: 16px; font-weight: 600; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
+.btn-linea:hover { background: var(--oro-luz); color: #0B0904; }
+.btn-linea:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 4px; }
+
+/* Franja del newsletter, justo después del viaje */
+.banda { position: relative; background: #14100A; border-top: 1px solid rgba(212, 175, 55, .6); border-bottom: 1px solid rgba(212, 175, 55, .6); padding: 26px 0; }
+.banda .caja-ancha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 20px 40px; align-items: center; }
+.banda p:not(.oro-msg) { font-size: 17px; line-height: 1.5; color: #DDD8CC; }
+.banda b { font-family: var(--serif); font-weight: 500; font-size: 1.15em; color: var(--oro-luz); }
+
+/* Quiénes somos: QoriBot se presenta */
+.guia-oficial .caja-ancha { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: center; }
+.guia-oficial img { width: auto; height: clamp(320px, 38vw, 480px); margin: 0 auto; }
+.guia-oficial .entrada { margin-top: 14px; color: var(--oro-luz); }
+.guia-oficial h3 { font-family: var(--serif); font-weight: 400; font-size: 24px; margin: 32px 0 8px; color: #FFFFFF; }
+.guia-oficial h3 + p { font-size: 17px; line-height: 1.65; color: #DDD8CC; max-width: 62ch; }
+.guia-oficial ul { columns: 2; column-gap: 32px; }
+.guia-oficial li { break-inside: avoid; padding: 9px 0; border-top: 1px solid var(--linea); font-size: 17px; color: #F1E9D2; }
+
+/* El reto */
+.reto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 64px; align-items: start; }
+.reto p { font-size: 18px; line-height: 1.65; color: #DDD8CC; }
+.reto .lema { margin: 22px 0; font-family: var(--serif); font-size: clamp(25px, 2.5vw, 34px); line-height: 1.25; color: var(--oro-luz); text-wrap: balance; }
+
+/* Qué hacemos: laboratorio */
+#herramientas .lugar { color: var(--oro-luz); }
+.lab { margin-top: clamp(32px, 4vw, 52px); }
+.lab > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 6px 48px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--linea); }
+.lab > div:last-child { border-bottom: 1px solid var(--linea); }
+.lab dt { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 31px); line-height: 1.15; color: #FFFFFF; }
+.lab dd { margin: 0; font-size: 17px; line-height: 1.55; color: #DDD8CC; }
+
+/* El método: seis pasos en orden */
+.metodo-cabeza { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 64px; align-items: start; }
+.metodo-cabeza p + p { margin-top: 14px; font-size: 17px; line-height: 1.65; color: #DDD8CC; }
+.pasos { counter-reset: paso; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: clamp(32px, 4vw, 56px); }
+.pasos li { counter-increment: paso; position: relative; padding: 24px 0 30px 62px; border-top: 1px solid var(--linea); }
+.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 16px; font-family: var(--serif); font-variant-numeric: lining-nums; font-size: 46px; line-height: 1; color: var(--oro); }
+.pasos h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; color: #FFFFFF; }
+.pasos p { margin-top: 8px; font-size: 16.5px; line-height: 1.55; color: #DDD8CC; }
+
+/* Recursos gratuitos y cursos */
+.recursos { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 56px 56px; align-items: start; }
+.recursos .titulo { font-size: clamp(34px, 3.6vw, 50px); }
+.descargas { margin-top: 28px; }
+.descargas li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding: 26px 0; border-top: 1px solid var(--linea); }
+.descargas li:last-child { border-bottom: 1px solid var(--linea); }
+.recursos h3 { font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.2; color: #FFFFFF; }
+.recursos p { margin-top: 8px; font-size: 16.5px; line-height: 1.55; color: #DDD8CC; }
+.recursos .btn-oro { padding: 14px 22px; font-size: 15.5px; white-space: nowrap; }
+.curso { margin-top: 28px; padding: 32px 28px; border: 1px solid rgba(212, 175, 55, .45); border-radius: 10px; background: #17130B; }
+.curso .btn-oro { margin-top: 24px; }
+
+/* Comunidad */
+.red { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px 72px; align-items: center; }
+.red .entrada { margin-top: 18px; }
+.red li { border-top: 1px solid var(--linea); }
+.red li:last-child { border-bottom: 1px solid var(--linea); }
+.red li a { display: block; padding: 18px 2px; font-family: var(--serif); font-size: 26px; line-height: 1.2; color: #F1E9D2; transition: color .2s ease; }
+.red li a:hover { color: var(--oro-luz); }
+.red li a:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: -2px; }
 .titulo { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.018em; color: #FFFFFF; text-wrap: balance; }
 
 /* Servicios: lingotes de oro con el relieve de su región grabado */
@@ -115,14 +177,13 @@ html.viaje #costa { --viaje: 80; }
 .oro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 48px; align-items: center; }
 .oro > div:first-child p { margin-top: 14px; font-size: 18px; color: #DDD8CC; }
 .bloque .oro { position: relative; }
-#oro-de-la-semana .caja-ancha::before { content: ''; position: absolute; left: 24px; right: 24px; top: calc(clamp(80px, 9vw, 136px) / -2); height: 1px; background: linear-gradient(90deg, rgba(212,175,55,0), var(--linea) 20%, var(--linea) 80%, rgba(212,175,55,0)); }
-.oro .oro-form { display: flex; flex-wrap: wrap; gap: 12px; }
-.oro .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.oro .oro-input { flex: 1 1 240px; min-width: 0; padding: 16px 22px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; font-size: 16px; }
-.oro .oro-btn { padding: 16px 28px; border-radius: 999px; font-size: 16px; font-weight: 650; transition: background-color .2s ease; }
-.oro .oro-input:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 2px; }
-.oro .oro-btn:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 4px; }
-.oro .oro-msg { flex-basis: 100%; font-size: 15px; }
+.oro .oro-form, .banda .oro-form { display: flex; flex-wrap: wrap; gap: 12px; }
+.oro .sr-only, .banda .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.oro .oro-input, .banda .oro-input { flex: 1 1 240px; min-width: 0; padding: 16px 22px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; font-size: 16px; }
+.oro .oro-btn, .banda .oro-btn { padding: 16px 28px; border-radius: 999px; font-size: 16px; font-weight: 650; transition: background-color .2s ease; }
+.oro .oro-input:focus-visible, .banda .oro-input:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 2px; }
+.oro .oro-btn:focus-visible, .banda .oro-btn:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 4px; }
+.oro .oro-msg, .banda .oro-msg { flex-basis: 100%; font-size: 15px; }
 .oro-mas { display: inline-block; margin-top: 16px; padding: 6px 0; font-size: 15px; color: var(--texto-2); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(212, 175, 55, .6); }
 .oro-mas:hover { color: #FFFFFF; }
 .ancla { position: absolute; top: 0; }
@@ -130,14 +191,18 @@ html.viaje #costa { --viaje: 80; }
 /* Cierre */
 .cierre { position: relative; isolation: isolate; overflow: hidden; background: var(--negro); padding: clamp(110px, 14vw, 200px) 0; text-align: center; }
 .cierre::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('/assets/img/curvas-cierre.svg') center / cover no-repeat; opacity: .5; -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.15) 20%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.15) 20%, #000 60%, transparent 100%); }
+.cierre-logo { width: auto; height: 112px; margin: 0 auto 32px; }
 .cierre h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5.6vw, 78px); line-height: 1.08; letter-spacing: -.022em; color: #FFFFFF; font-variant-numeric: lining-nums; max-width: 15ch; margin: 0 auto 40px; text-wrap: balance; }
 
 /* ===== Tableta ===== */
 @media (max-width: 1000px) {
     .lingotes, .lingotes-nota, .membresias { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
-    .porque, .oro { grid-template-columns: 1fr; }
+    .porque, .oro, .reto, .metodo-cabeza, .recursos, .red, .banda .caja-ancha { grid-template-columns: minmax(0, 1fr); }
+    .guia-oficial .caja-ancha { gap: 32px 40px; }
+    .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .curso { max-width: 560px; }
 }
-/* ===== Pantallas verticales: el mapa arriba, el servicio abajo ===== */
+/* ===== Pantallas verticales: el mapa arriba, la ficha abajo ===== */
 @media (max-aspect-ratio: 9/10) {
     .portada { align-items: flex-end; padding: 0 0 100px; }
     .portada .caja { padding-top: 18px; padding-bottom: 100px; margin-bottom: -100px; background: linear-gradient(to bottom, rgba(5,5,5,0), rgba(5,5,5,.86) 26px); }
@@ -150,41 +215,46 @@ html.viaje #costa { --viaje: 80; }
     .btn-grande, .parada .btn-oro { width: 100%; }
     .portada .btn-oro { max-width: 420px; }
     .ficha { width: auto; max-width: none; margin: 0 14px; padding: 34px 22px 22px; }
-    .ficha h2 { font-size: 17.5px; line-height: 1.5; }
-    .ficha h2 span { font-size: clamp(31px, 8.6vw, 36px); margin-bottom: 10px; }
+    .ficha h2 { font-size: clamp(26px, 7.2vw, 30px); line-height: 1.17; }
+    .ficha-texto { margin: 12px 0 20px; font-size: 16.5px; line-height: 1.5; }
     .lugar { margin-bottom: 6px; }
-    .ficha .precio { margin: 14px 0 18px; }
     .portada-texto { margin: 16px 0 24px; }
     .lingote { padding: 30px 24px 26px; }
     .lingote .precio { font-size: 16px; }
     .lingote .precio strong { font-size: 2.1em; }
-    #oro-de-la-semana .caja-ancha::before { left: 20px; right: 20px; }
-    .oro .oro-btn { flex: 1 1 100%; }
+    .oro .oro-btn, .banda .oro-btn { flex: 1 1 100%; }
+    .banda { padding: 28px 0; }
+    .guia-oficial .caja-ancha { grid-template-columns: minmax(0, 1fr); }
+    .guia-oficial img { height: 300px; }
+    .lab > div { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
+    .pasos { grid-template-columns: minmax(0, 1fr); }
+    .pasos li { padding: 20px 0 22px 54px; }
+    .descargas li { grid-template-columns: minmax(0, 1fr); }
+    .descargas .btn-oro, .curso .btn-oro { width: 100%; }
+    .btn-linea { width: 100%; }
+    .cierre-logo { height: 64px; margin-bottom: 26px; }
 }
 /* Movimiento discreto al entrar en pantalla: solo CSS, y solo donde se puede. */
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-        .titulo, .lingote, .porque li, .oro > div, .cierre h2 { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+        .titulo, .lingote, .porque li, .oro > div, .descargas li, .pasos li, .lab > div, .cierre h2 { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
         @keyframes subir { from { transform: translateY(36px); } to { transform: none; } }
     }
 }
-/* Pantallas bajas (teléfono acostado): el servicio completo tiene que caber */
+/* Pantallas bajas (teléfono acostado): la ficha completa tiene que caber */
 @media (max-height: 540px) and (min-aspect-ratio: 9/10) {
     .fija { padding-bottom: 82px; }
     .ficha { width: 460px; margin-left: 20px; padding: 22px 22px 14px; }
     .ficha .lugar { display: none; }
-    .ficha h2 { font-size: 15.5px; line-height: 1.4; }
-    .ficha h2 span { font-size: 27px; margin-bottom: 6px; }
-    .ficha .precio { margin: 4px 0 8px; font-size: 15px; }
-    .ficha .precio strong { font-size: 2em; }
+    .ficha h2 { font-size: 24px; }
+    .ficha-texto { margin: 6px 0 10px; font-size: 15px; line-height: 1.4; }
     .parada .ficha .btn-oro { width: auto; padding: 10px 20px; font-size: 15px; }
     .portada h1 { font-size: 36px; }
     .portada-texto { margin: 12px 0 16px; font-size: 16px; }
 }
 @media (max-height: 690px) and (max-aspect-ratio: 9/10) {
     .ficha { padding: 28px 20px 18px; }
-    .ficha h2 { font-size: 16.5px; line-height: 1.42; }
-    .ficha h2 span { font-size: 29px; margin-bottom: 6px; }
-    .ficha .precio { margin: 8px 0 12px; }
+    .ficha h2 { font-size: 25px; }
+    .ficha-texto { margin: 8px 0 14px; font-size: 16px; line-height: 1.42; }
 }
 @media (max-width: 1180px) and (min-aspect-ratio: 9/10) and (min-height: 541px) { .portada .caja > h1 { max-width: 440px; font-size: 47px; } }

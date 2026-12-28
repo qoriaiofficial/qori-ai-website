@@ -1,6 +1,6 @@
 /* QORI AI: script compartido de todas las páginas.
    - Menú móvil.
-   - Medición de los clics a WhatsApp.
+   - Medición de los clics a WhatsApp y de las descargas gratuitas.
    - Formularios .oro-form -> Brevo en segundo plano, con honeypot. */
 (function () {
     'use strict';
@@ -32,6 +32,21 @@
         if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
         if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click');
         if (window.ttq) window.ttq.track('Contact');
+    });
+
+    // ---- file_download: los recursos gratuitos alojados en /Downloads/ ----
+    // Mismos parámetros que la medición mejorada de GA4, para que los informes sean consistentes.
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href*="qoriaiofficial.github.io/Downloads/"]');
+        if (!a) return;
+        var file = decodeURIComponent(new URL(a.href).pathname.split('/').pop());
+        if (typeof window.gtag === 'function') window.gtag('event', 'file_download', {
+            file_name: file,
+            file_extension: (file.split('.').pop() || '').toLowerCase(),
+            link_url: a.href,
+            link_text: a.textContent.trim().replace(/\s+/g, ' ').slice(0, 100)
+        });
+        if (window.ttq) window.ttq.track('Download', {}, {});
     });
 
     // ---- Newsletter "El Oro de la Semana" ----

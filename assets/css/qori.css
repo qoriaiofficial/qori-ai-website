@@ -22,10 +22,10 @@
     --oro: #D4AF37; --oro-luz: #F4D35E;
     --texto: #FFFFFF; --texto-2: #B8B8B8;
     --linea: rgba(212, 175, 55, .22);
-    --nav-alto: 76px;
+    --nav-alto: 96px;
     --serif: 'Playfair Display', 'Playfair reserva', Georgia, serif;
 }
-@media (max-width: 1159px) { :root { --nav-alto: 64px; } }
+@media (max-width: 767px), (max-height: 540px) { :root { --nav-alto: 64px; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 .saltar { position: fixed; left: 12px; top: -60px; z-index: 120; background: var(--oro-luz); color: var(--negro); padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }
@@ -50,9 +50,9 @@ main.interior { padding-top: calc(var(--nav-alto) + 40px); }
 /* ===== Menú ===== */
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; background: #050505; border-bottom: 1px solid rgba(255, 255, 255, .06); }
 .nav-caja { height: var(--nav-alto); max-width: 1320px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
-.marca { display: flex; align-items: center; gap: 11px; margin-right: auto; }
-.marca img { width: 48px; height: 48px; }
-.marca span { font-size: 18px; font-weight: 600; letter-spacing: .15em; color: var(--oro-luz); white-space: nowrap; }
+.marca { display: block; flex: none; margin-right: auto; }
+.marca img { width: auto; height: 80px; }      /* mismas medidas que en la portada anterior: 80 px en escritorio, 48 px en teléfono */
+@media (max-width: 767px), (max-height: 540px) { .marca img { height: 48px; } }
 .menu { display: flex; align-items: center; gap: 24px; }
 .menu a { font-size: 14px; color: #CFCFCF; white-space: nowrap; transition: color .2s ease; }
 .menu a:hover { color: #FFFFFF; }
@@ -60,10 +60,9 @@ main.interior { padding-top: calc(var(--nav-alto) + 40px); }
 .nav-wa { padding: 11px 18px; font-size: 14px; white-space: nowrap; gap: 8px; }
 .nav-wa .ico-wa { width: 17px; height: 17px; }
 #nav-toggle { display: none; }
-@media (min-width: 1160px) and (max-width: 1300px) { .nav-caja { gap: 20px; } .menu { gap: 17px; } .menu a { font-size: 13.5px; } .marca span { font-size: 16px; } }
+@media (min-width: 1160px) and (max-width: 1300px) { .nav-caja { gap: 20px; } .menu { gap: 17px; } .menu a { font-size: 13.5px; } }
 @media (max-width: 1159px) {
     .nav-caja { padding: 0 14px 0 18px; gap: 12px; }
-    .marca img { width: 42px; height: 42px; }
     #nav-toggle { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; color: #FFFFFF; }
     #nav-toggle .nav-icon-close, #nav-toggle.open .nav-icon-open { display: none; }
     #nav-toggle.open .nav-icon-close { display: block; }
