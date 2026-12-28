@@ -101,6 +101,7 @@
         }).catch(function () { apagar(); });
     }
     function apagar() {                                                                                 // vuelve a la imagen fija
+        if (presenta) presenta.closest('section').classList.add('lista');
         var b = bot; bot = window.QORI_GUIA.bot = null; if (casa) casa.classList.remove('con-3d'); casa = null; raiz.classList.remove('qoribot-vivo');
         [presenta, cierre, lado].forEach(function (e) { if (e) { e.style.transform = ''; e.style.visibility = ''; } }); if (id) cancelAnimationFrame(id); id = 0;
         if (lienzo && lienzo.parentNode) lienzo.parentNode.removeChild(lienzo);

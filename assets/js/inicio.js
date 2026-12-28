@@ -132,9 +132,11 @@
     }
     if (location.hash || nav0 === 'reload' || nav0 === 'back_forward') prepara(true);             // llega directo a una sección: medidas exactas desde el principio
     else window.addEventListener('load', function () { setTimeout(prepara, 200); });
-    document.addEventListener('click', function (e) { if (e.target.closest('a[href*="#"]')) prepara(true); }, true);
+    document.addEventListener('click', function (e) { if (e.target.closest('a[href*="#"]')) { prepara(true); resuelto(); } }, true);
 
     /* ---------- Mapa 3D ---------- */
+    var tarjeta = document.getElementById('qoribot');      // su sección espera a saber si él llega en 3D: así su foto no se descarga en vano
+    function resuelto() { if (tarjeta) tarjeta.classList.add('lista'); }
     function apto() {
         if (forzar) return true;
         if (modo === 'foto' || quieto || ahorro) return false;
@@ -157,8 +159,9 @@
         var libre = window.requestIdleCallback ? function () { requestIdleCallback(fn, { timeout: 4000 }); } : function () { setTimeout(fn, 600); };
         if (document.readyState === 'complete') libre(); else window.addEventListener('load', libre);
     }
+    if (apto()) { porPreparar = porPreparar.filter(function (x) { return x !== tarjeta; }); document.addEventListener('qoribot', resuelto); }
     if (apto()) cuandoLibre(function () {
-        if (!hayGrafica()) return;
+        if (!hayGrafica()) return resuelto();
         import('/assets/js/mapa-3d.js?v=5').then(function (m) {
             crearRotulo = m.crearRotulo;
             return m.crearMapa({ canvas: lienzo, permitirSoftware: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
@@ -168,7 +171,7 @@
             lienzo.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (mapa) apagar(); });
             requestAnimationFrame(function () { escena.classList.add('viva'); seguir(); });
         }).catch(function () { /* se quedan las imágenes fijas */ }).then(function () {              // QoriBot llega después del mapa
-            if (mapa && window.QORI_GUIA) window.QORI_GUIA.vivo({ forzar: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
+            if (!mapa) resuelto(); else if (window.QORI_GUIA) window.QORI_GUIA.vivo({ forzar: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
         });
     });
 })();

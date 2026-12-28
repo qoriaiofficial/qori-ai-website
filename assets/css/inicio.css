@@ -204,7 +204,7 @@ html.viaje #costa { --viaje: 80; }
 /* Movimiento discreto al entrar en pantalla: solo CSS, y solo donde se puede. */
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-        .titulo, .lingote, .oro > div, .medio h2:not(.titulo), .medio .grid > .glass-panel, .cierre h2 { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+        .titulo, .lingote, .oro > div, .medio h2:not(.titulo), .medio .grid > .glass-panel, .cierre h2 { animation: subir linear backwards; animation-timeline: view(); animation-range: entry 0% entry 55%; }
         @keyframes subir { from { transform: translateY(36px); } to { transform: none; } }
     }
 }
