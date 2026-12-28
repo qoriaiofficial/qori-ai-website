@@ -64,7 +64,7 @@
     }
     function destino() {
         var fin = document.getElementById('recorrido').getBoundingClientRect().bottom, t = barra ? barra.getBoundingClientRect().bottom : 0;
-        if (fin > t + 110) return bot && !visible ? null : guia;                                      // todavía en el viaje
+        if (fin > t + 24) return bot && !visible ? null : guia;                                       // todavía en el viaje: termina cuando sus botas ya pasaron bajo el menú
         var p = parte(presentaFoto), c = parte(cierreFoto);
         if (c > (casa === cierreFoto ? .12 : .40)) return cierreFoto;
         if (p > (casa === presentaFoto ? .10 : .22)) return presentaFoto;
@@ -112,7 +112,7 @@
         var c = a.getBoundingClientRect(), x = c.left - corre, m = c.width * .3;
         return a === presentaFoto && x > W * .45 ? W - x + m : -(x + c.width + m);
     }
-    function mudar(a) {                                                                                 // un solo lienzo: el viaje o el cierre
+    function mudar(a) {                                                                                 // un solo lienzo: el viaje, su presentación, el costado o el cierre
         if (casa) casa.classList.remove('con-3d'); casa = a; a.appendChild(lienzo); cambia = true; bot.gesto(''); charla = .35; turno = 0; zona = ''; yendose = false; corre = 0;
         [presenta, cierre, lado].forEach(function (e) { if (e) e.style.transform = ''; }); oculta(a); if (a !== guia) { corre = fuera(a); caja(a).style.transform = 'translateX(' + corre.toFixed(1) + 'px)'; }
     }
