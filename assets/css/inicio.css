@@ -96,6 +96,10 @@ html.viaje #costa { --viaje: 80; }
 .lingote .precio strong { color: #120C02; font-size: 2.3em; }
 .lingote .precio .junto { margin-right: 0; }
 .lingotes-nota { margin-top: 28px; font-size: 17px; line-height: 1.5; color: #DDD8CC; }
+.membresias { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+.membresias a { display: inline-block; padding: 6px 0; color: var(--texto-2); }
+.membresias span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(212, 175, 55, .6); white-space: nowrap; }
+.membresias a:hover { color: #FFFFFF; }
 .btn-negro { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: auto; padding: 16px 20px; border-radius: 999px; background: #0B0904; color: var(--oro-luz); font-size: 15.5px; font-weight: 650; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
 .btn-negro:hover { background: #FFFFFF; color: #0B0904; }
 .btn-negro:focus-visible { outline: 3px solid #0B0904; outline-offset: 3px; }
@@ -129,7 +133,7 @@ html.viaje #costa { --viaje: 80; }
 
 /* ===== Tableta ===== */
 @media (max-width: 1000px) {
-    .lingotes, .lingotes-nota { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .lingotes, .lingotes-nota, .membresias { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
     .porque, .oro { grid-template-columns: 1fr; }
 }
 /* ===== Pantallas verticales: el mapa arriba, el servicio abajo ===== */

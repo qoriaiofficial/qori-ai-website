@@ -63,7 +63,6 @@ Each item was clicked from 5 page types, on desktop and phone.
 | Header | Por qué QORI AI | /#por-que | 10 | Yes |
 | Header | Servicios | /#servicios | 10 | Yes |
 | Header | Manifiesto | /#manifiesto | 10 | Yes |
-| Header | Planes | /#planes | 10 | Yes |
 | Header | Noticias | /noticias/ | 10 | Yes |
 | Header | El Oro de la Semana | /newsletter/ | 10 | Yes |
 | Header | Aprende | /aprende/ | 10 | Yes |

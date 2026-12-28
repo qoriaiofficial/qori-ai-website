@@ -23,6 +23,7 @@ export const CIUDADES = {
   ],
   sierra: [
     ['Cajamarca', -7.16, -78.50, 2834],
+    ['Pataz', -7.78, -77.59, 2881],
     ['Huaraz y Cordillera Blanca', -9.53, -77.53, 3405],
     ['Chavín de Huántar', -9.59, -77.18, 3739],
     ['Huancayo y Valle del Mantaro', -12.07, -75.21, 3285],
@@ -39,7 +40,6 @@ export const CIUDADES = {
     ['Kuélap', -6.42, -77.92, 2564],
     ['Moyobamba', -6.03, -76.97, 911],
     ['Tarapoto (Ahuashiyacu)', -6.47, -76.33, 587],
-    ['Pataz', -7.78, -77.59, 2881],
     ['Tingo María', -9.30, -76.00, 828],
     ['Chanchamayo (La Merced)', -11.05, -75.33, 1192],
     ['Villa Rica y Oxapampa', -10.66, -75.33, 2233],
