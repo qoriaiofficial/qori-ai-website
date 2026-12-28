@@ -1,57 +1,15 @@
-/* QORI AI · Ciudades y lugares del mapa 3D.
-   Para agregar, quitar o corregir un lugar: [nombre tal como se lee, latitud, longitud, altura del terreno en metros].
-   Los pines los dibuja mapa-3d.js; aquí está la etiqueta con el nombre: al pasar el puntero en computadora, al tocar en teléfono.
+/* QORI AI · Pines del mapa 3D: la etiqueta con el nombre, el toque que abre su tarjeta y el uso con teclado.
+   Los lugares y sus textos están en _data/pines.yml; los pines los dibuja mapa-3d.js y la tarjeta es tarjeta.js.
    En la portada se ven todos; en cada parada, solo los de esa región. */
-export const CIUDADES = {
-  costa: [
-    ['Punta Sal', -3.98, -80.98, 19],
-    ['Máncora', -4.10, -81.05, 31],
-    ['Lobitos', -4.46, -81.28, 19],
-    ['Puerto Pizarro', -3.51, -80.39, 8],
-    ['Pimentel', -6.84, -79.93, 5],
-    ['Puerto Malabrigo (Chicama)', -7.70, -79.44, 12],
-    ['Huanchaco', -8.08, -79.12, 22],
-    ['Chan Chan', -8.11, -79.07, 26],
-    ['Caral', -10.89, -77.52, 506],
-    ['Lima', -12.05, -77.04, 142],
-    ['Pachacamac', -12.26, -76.90, 30],
-    ['Cerro Azul', -13.03, -76.48, 16],
-    ['El Carmen, Chincha', -13.50, -76.06, 178],
-    ['Paracas', -13.84, -76.25, 29],
-    ['Huacachina', -14.09, -75.76, 460],
-    ['Líneas de Nasca', -14.74, -75.13, 448]
-  ],
-  sierra: [
-    ['Cajamarca', -7.16, -78.50, 2834],
-    ['Pataz', -7.78, -77.59, 2881],
-    ['Huaraz y Cordillera Blanca', -9.53, -77.53, 3405],
-    ['Chavín de Huántar', -9.59, -77.18, 3739],
-    ['Huancayo y Valle del Mantaro', -12.07, -75.21, 3285],
-    ['Ayacucho', -13.16, -74.22, 2895],
-    ['Pampa de Quinua', -13.05, -74.13, 3347],
-    ['Cusco', -13.53, -71.97, 3581],
-    ['Machu Picchu', -13.16, -72.55, 2553],
-    ['Vinicunca', -13.87, -71.30, 4738],
-    ['Cañón del Colca (Chivay)', -15.64, -71.60, 3989],
-    ['Arequipa y el Misti', -16.40, -71.54, 2412],
-    ['Puno y Lago Titicaca', -15.84, -70.02, 3949]
-  ],
-  selva: [
-    ['Kuélap', -6.42, -77.92, 2564],
-    ['Moyobamba', -6.03, -76.97, 911],
-    ['Tarapoto (Ahuashiyacu)', -6.47, -76.33, 587],
-    ['Tingo María', -9.30, -76.00, 828],
-    ['Chanchamayo (La Merced)', -11.05, -75.33, 1192],
-    ['Villa Rica y Oxapampa', -10.66, -75.33, 2233],
-    ['Tambopata (Puerto Maldonado)', -12.59, -69.19, 199],
-    ['Iquitos', -3.75, -73.25, 87]
-  ]
-};
+import { crearTarjeta } from './tarjeta.js?v=1';
 
 export function crearRotulo({ mapa, escena }) {
   const caja = document.createElement('div'); caja.className = 'ciudad'; caja.hidden = true; caja.setAttribute('aria-hidden', 'true'); escena.appendChild(caja);
   const nav = document.querySelector('.nav');
+  const raiz = document.documentElement, paradas = [...document.querySelectorAll('.parada')], guia = () => window.QORI_GUIA || {};
   let elegida = -1, juntas = [], texto = '', tacto = false, px = 0, py = 0, bajo = null, ancho = 0, alto = 0;
+
+  const JUNTOS = 14;                                                 // px: dos pines más cerca que esto comparten tarjeta
 
   // Un pin tapado por una ficha, el menú, un botón, una ventana o QoriBot no responde.
   const tapa = e => !e || !e.closest('#recorrido') || e.closest('a, button, .ficha');
@@ -62,7 +20,7 @@ export function crearRotulo({ mapa, escena }) {
   // Lo que no se puede tapar: fichas, globos, QoriBot, el botón de WhatsApp y las líneas de texto de la portada.
   function estorbos() {
     const L = [];
-    document.querySelectorAll('.parada .globo.abierto, .guia, .wa-flotante, .ficha:not(.cerrado), .portada .caja:not(.cerrado) > *').forEach(e => {
+    document.querySelectorAll('.carta-pin.abierta, .parada .globo.abierto, .guia, .wa-flotante, .ficha:not(.cerrado), .portada .caja:not(.cerrado) > *').forEach(e => {
       if (getComputedStyle(e).visibility === 'hidden') return;
       if (/^(H1|P)$/.test(e.tagName) && !e.classList.contains('globo')) { const g = document.createRange(); g.selectNodeContents(e); L.push(...g.getClientRects()); } else L.push(e.getBoundingClientRect());
     });
@@ -74,9 +32,10 @@ export function crearRotulo({ mapa, escena }) {
     return mejor;
   }
   function elige(i) {
+    if (i < 0) i = tarjeta.abierta();                                // con la tarjeta abierta, su pin sigue marcado
     if (i === elegida) return; elegida = i; mapa.marcar(i);
     if (i < 0) { caja.hidden = true; texto = ''; return; }
-    const L = mapa.ciudades(), c = L.find(q => q.i === i);
+    const L = mapa.ciudades(), c = L.find(q => q.i === i); if (!c) { caja.hidden = true; texto = ''; return; }
     // Lugares vecinos que en pantalla caen en el mismo pin (Huanchaco y Chan Chan, por ejemplo): se leen los dos.
     juntas = L.filter(q => q.i === i || q.r === c.r && q.a > .5 && Math.hypot(q.x - c.x, q.y - c.y) < 5).sort((a, b) => a.y - b.y).map(q => q.n);
     const t = juntas.join('\n'); if (t !== texto) { texto = t; caja.textContent = ''; juntas.forEach(n => { const s = document.createElement('span'); s.textContent = n; caja.appendChild(s); }); }
@@ -84,8 +43,9 @@ export function crearRotulo({ mapa, escena }) {
   }
   /* Coloca la etiqueta junto a su pin, dentro de la pantalla y sin tapar textos, globos ni a QoriBot. Se llama en cada cuadro del mapa. */
   function cuadro() {
-    if (elegida < 0) return null;
-    const c = mapa.ciudades().find(q => q.i === elegida); if (!c || c.a < .35 || !tacto && !libre(c)) { elige(-1); return null; }
+    coloca(); if (elegida < 0) return null;
+    const c = mapa.ciudades().find(q => q.i === elegida), fijo = tacto || elegida === tarjeta.abierta(); if (!c || c.a < .35 || !fijo && !libre(c)) { if (fijo) caja.hidden = true; else elige(-1); return null; }
+    if (caja.hidden) { if (!texto) { elegida = -1; elige(c.i); return null; } caja.hidden = false; }
     const E = estorbos(), W = innerWidth, techo = nav.getBoundingClientRect().bottom + 6, m = c.h * .5 + 6, y1 = c.y - c.h - 8 - alto, y2 = c.y - c.h * .6 - alto / 2, y3 = c.y + 8;
     const sitios = [[c.x - ancho / 2, y1], [c.x + m, y2], [c.x - m - ancho, y2], [c.x - ancho / 2, y3], [c.x, y1], [c.x - ancho, y1], [c.x, y3], [c.x - ancho, y3]];
     let mejor = null, menos = 1e9;                                   // el primer sitio libre; si no hay, el que menos tapa
@@ -99,15 +59,70 @@ export function crearRotulo({ mapa, escena }) {
     return { left: x, right: x + ancho, top: y, bottom: y + alto };
   }
 
-  let pide = 0;
-  document.addEventListener('pointermove', e => {
+  /* ---------- La tarjeta ---------- */
+  let donde = 0, alAbrir = 0;                                        // donde: en qué parada está la página
+  const tarjeta = crearTarjeta({ alElegir: abre, alCerrar(i, devolver) {
+    if (guia().aparta) guia().aparta(false);
+    tacto = false; elige(-1); if (devolver) boton(i).focus({ preventScroll: true }); mapa.pedir();
+  } });
+  function abre(i, mismos) {                                         // mismos: al cambiar de vecino desde la tarjeta, el grupo no cambia
+    const L = mapa.ciudades(), c = L.find(q => q.i === i), cerca = mismos ? mismos.filter(q => q.i !== i) : c ? L.filter(q => q.i !== i && q.r === c.r && q.a > .5 && Math.hypot(q.x - c.x, q.y - c.y) < JUNTOS).sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y)).slice(0, 2) : [];
+    alAbrir = donde; tarjeta.abrir(i, mapa.lugares[i], cerca); elige(i);
+    if (guia().aparta) guia().aparta(true); mapa.pedir();
+  }
+  const fuera = e => tarjeta.abierta() >= 0 && !tarjeta.el.contains(e);
+  // Al seguir el viaje, la tarjeta se cierra igual que la ficha de su región.
+  function estado(e) { donde = e.i; if (tarjeta.abierta() >= 0 && e.texto[alAbrir] < .6) tarjeta.cerrar(false); }
+  function baja() { if (tarjeta.abierta() >= 0 && document.getElementById('recorrido').getBoundingClientRect().bottom < innerHeight - 60) tarjeta.cerrar(false); }
+  addEventListener('scroll', baja, { passive: true });
+
+  /* ---------- Teclado y lectores de pantalla: cada pin es un botón. Tab entra al grupo y las flechas pasan de pin en pin ---------- */
+  const grupos = paradas.map((p, k) => {
+    const g = document.createElement('div'); g.className = 'pin-grupo'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Pines del mapa');
+    mapa.lugares.forEach((d, i) => {
+      if (k && d.r !== k - 1) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'pin-boton'; b.dataset.i = i; b.tabIndex = g.firstChild ? -1 : 0;
+      b.setAttribute('aria-label', 'Lo que hicimos en ' + d.lugar); b.setAttribute('aria-haspopup', 'dialog'); g.appendChild(b);
+    });
+    g.addEventListener('click', e => { const b = e.target.closest('.pin-boton'); if (b) abre(+b.dataset.i); });
+    g.addEventListener('keydown', e => {
+      const L = [...g.children], j = L.indexOf(e.target), n = { ArrowRight: j + 1, ArrowDown: j + 1, ArrowLeft: j - 1, ArrowUp: j - 1, Home: 0, End: L.length - 1 }[e.key];
+      if (n === undefined || j < 0) return; e.preventDefault(); L[(n + L.length) % L.length].focus({ preventScroll: true });
+    });
+    g.addEventListener('focusin', e => {
+      [...g.children].forEach(b => { b.tabIndex = b === e.target ? 0 : -1; }); if (!e.target.matches(':focus-visible')) return;
+      if (donde !== k) k ? p.scrollIntoView() : scrollTo(0, 0);
+      tacto = true; elige(+e.target.dataset.i); sucio = true; mapa.pedir();
+    });
+    g.addEventListener('focusout', () => { if (tarjeta.abierta() < 0) { tacto = false; elige(-1); } });
+    (p.querySelector('.fija') || p).appendChild(g); return g;
+  });
+  function boton(i) { return grupos[donde].querySelector(`[data-i="${i}"]`) || grupos[0].querySelector(`[data-i="${i}"]`); }
+  let sucio = true, antes = -1;
+  function coloca() {                                                // los botones invisibles siguen a su pin; se acomodan cuando el mapa se detiene
+    const p = mapa.progreso(); if (p !== antes) { antes = p; sucio = true; return; } if (!sucio && !grupos[donde].contains(document.activeElement)) return;
+    sucio = false; const y0 = escena.getBoundingClientRect().top;
+    mapa.ciudades().forEach(c => { const b = grupos[donde].querySelector(`[data-i="${c.i}"]`); if (b) b.style.transform = `translate(${(c.x - 16).toFixed(1)}px,${(c.y - c.h * .6 - 16 + y0).toFixed(1)}px)`; });
+  }
+
+  /* ---------- Puntero y dedo ---------- */
+  let pide = 0, tipo = 'mouse'; const viva = () => escena.classList.contains('viva');
+  const alMover = e => {
     if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; bajo = e.target; tacto = false;
-    if (!pide) pide = requestAnimationFrame(() => { pide = 0; if (escena.classList.contains('viva')) { elige(tapa(bajo) ? -1 : busca(px, py, 17)); mapa.pedir(); } });
-  }, { passive: true });
-  document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { px = e.clientX; py = e.clientY; } }, { passive: true });
-  document.addEventListener('pointerup', e => {                          // un toque corto; si el dedo se desliza, es para bajar por la página
-    if (e.pointerType === 'mouse' || !escena.classList.contains('viva') || Math.hypot(e.clientX - px, e.clientY - py) > 10) return;
-    tacto = true; elige(tapa(e.target) ? -1 : busca(px, py, 26)); mapa.pedir();
-  }, { passive: true });
-  return { cuadro, quitar() { elige(-1); caja.remove(); } };
+    if (!pide) pide = requestAnimationFrame(() => { pide = 0; if (viva()) { const i = tapa(bajo) ? -1 : busca(px, py, 17); raiz.classList.toggle('sobre-pin', i >= 0); elige(i); mapa.pedir(); } });
+  };
+  const alBajar = e => { tipo = e.pointerType; if (tipo !== 'mouse') { px = e.clientX; py = e.clientY; } };
+  const alSoltar = e => {                                            // un toque corto; si el dedo se desliza, es para bajar por la página
+    if (e.pointerType === 'mouse' || !viva() || Math.hypot(e.clientX - px, e.clientY - py) > 10) return;
+    const i = tapa(e.target) ? -1 : busca(px, py, 26); if (i >= 0) abre(i); else if (fuera(e.target)) tarjeta.cerrar(true);
+  };
+  const alHacerClic = e => {
+    if (tipo !== 'mouse' || !e.detail || !viva()) return;            // con el dedo ya lo resolvió alSoltar; con el teclado, el botón del pin
+    const i = tapa(e.target) ? -1 : busca(e.clientX, e.clientY, 17); if (i >= 0) abre(i); else if (fuera(e.target)) tarjeta.cerrar(true);
+  };
+  document.addEventListener('pointermove', alMover, { passive: true }); document.addEventListener('pointerdown', alBajar, { passive: true });
+  document.addEventListener('pointerup', alSoltar, { passive: true }); document.addEventListener('click', alHacerClic);
+  return { cuadro, estado, quitar() {
+    document.removeEventListener('pointermove', alMover); document.removeEventListener('pointerdown', alBajar); document.removeEventListener('pointerup', alSoltar); document.removeEventListener('click', alHacerClic); removeEventListener('scroll', baja);
+    tarjeta.quitar(); elige(-1); raiz.classList.remove('sobre-pin'); caja.remove(); grupos.forEach(g => g.remove());
+  } };
 }

@@ -76,7 +76,7 @@
             if (v !== vista) { foto(v); fotos.forEach(function (f, i) { if (f) f.classList.toggle('fuera', i !== v); }); vista = v; }
             return false;
         }
-        mapa.ir(e.p, true);
+        mapa.ir(e.p, true); if (rotulo) rotulo.estado(e);
         var sigue = mapa.cuadro(dt), z = rotulo && rotulo.cuadro();
         mapa.etiquetas().forEach(function (q) {
             var s = pines[q.k]; if (!s) return;
@@ -112,6 +112,7 @@
         var sigue = pintar(ultimo, Math.min(dt, .1)) || ys !== y;
         if (window.QORI_GUIA) window.QORI_GUIA.cuadro(ultimo, dt, quieto || ahorro);
         if (mapa && sigue) vigilar(dt);
+        if (window.QORI_GUIA && window.QORI_GUIA.moviendo()) sigue = true;                         // QoriBot se aparta de una tarjeta, o vuelve
         if (sigue && !document.hidden) seguir(); else antes = 0;                                  // en lectura, nada se mueve y no gasta batería
     }
     function seguir() { if (!id) id = requestAnimationFrame(cuadro); }
@@ -162,7 +163,7 @@
     if (apto()) { porPreparar = porPreparar.filter(function (x) { return x !== tarjeta; }); document.addEventListener('qoribot', resuelto); }
     if (apto()) cuandoLibre(function () {
         if (!hayGrafica()) return resuelto();
-        import('/assets/js/mapa-3d.js?v=5').then(function (m) {
+        import('/assets/js/mapa-3d.js?v=6').then(function (m) {
             crearRotulo = m.crearRotulo;
             return m.crearMapa({ canvas: lienzo, permitirSoftware: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
         }).then(function (m) {

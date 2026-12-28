@@ -42,8 +42,8 @@ export async function crearQoriBot({ lienzo, ligero }) {
 
   const cargador = new GLTFLoader(); cargador.setMeshoptDecoder(MeshoptDecoder);
   if (!ligero) {
-    // El lector de texturas viaja comprimido (245 KB en vez de 527) y se abre aquí.
-    const [{ KTX2Loader }, wasm] = await Promise.all([import('./vendor/ktx2-qori.min.js?v=1'), fetch('/assets/js/vendor/basis/basis_transcoder.wasm.bin?v=1').then(x => new Response(x.body.pipeThrough(new DecompressionStream('gzip'))).blob())]);
+    // El lector de texturas viaja comprimido (233 KB en vez de 527) y se abre aquí.
+    const [{ KTX2Loader }, wasm] = await Promise.all([import('./vendor/ktx2-qori.min.js?v=1'), fetch('/assets/js/vendor/basis/basis_transcoder.wasm.bin?v=2').then(x => new Response(x.body.pipeThrough(new DecompressionStream('gzip'))).blob())]);
     const lector = URL.createObjectURL(wasm), rutas = new LoadingManager(); rutas.setURLModifier(u => /basis_transcoder\.wasm/.test(u) ? lector : u);
     cargador.setKTX2Loader(new KTX2Loader(rutas).setTranscoderPath('/assets/js/vendor/basis/').setWorkerLimit(2).detectSupport(r));
   }

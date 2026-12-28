@@ -16,6 +16,7 @@
     var presenta = document.querySelector('.presenta'), presentaFoto = presenta && presenta.querySelector('.guia-cuerpo');
     var lado = document.getElementById('companero'), ladoFoto = lado && lado.querySelector('.guia-cuerpo');
     var recursos = document.getElementById('recursos'), servicios = document.getElementById('servicios');
+    var aparte = false, lejos = 0;      // en teléfono, mientras hay una tarjeta de pin abierta, sale caminando (lejos: de 0 a 1) y vuelve al cerrarla
     var sitio = [], ancho = 1, W = 1, H = 1, suelo = 34, vertical = false, bot = null, abierto = -1, visible = false;
     var apoyo = paradas.map(function (p) { return p.querySelector('h1, .ficha'); }), textos = paradas.map(function (p) { return p.querySelector('.caja, .ficha'); });
 
@@ -43,6 +44,8 @@
             else if (t > entra[0]) { s = sitio[++i]; q = (t - entra[0]) / (entra[1] - entra[0]); x = (1 - curva(q)) * (W + ancho * .35 - s.x); llego = q > .97; }
             else se = 0;
         }
+        var pide = aparte && vertical ? 1 : 0; lejos = fijo ? pide : lejos + Math.max(-dt * 1.7, Math.min(dt * 1.7, pide - lejos));
+        if (lejos > 0) { x += curva(lejos) * (s.x + ancho / 2 < W / 2 ? -(s.x + ancho * 1.35) : W + ancho * .35 - s.x); llego = llego && lejos < .03; if (lejos === 1) se = 0; }
         // El suelo: en pantallas anchas, el borde de abajo; en teléfono, el borde de arriba de la ficha (o del título en la portada).
         var y = vertical ? H - apoyo[i].getBoundingClientRect().top + (i ? 0 : 12) : suelo;
         if (fijo && e.texto[i] < .5) se = 0;                                                        // la imagen fija aparece o no aparece: tampoco se desvanece
@@ -51,7 +54,7 @@
         var a = llego && se ? i : -1; if (a !== abierto) { abierto = a; charla = .35; turno = 0; }
         globos.forEach(function (g, n) { if (g) g.classList.toggle('abierto', n === a); });
         latir();
-    }, vivo: vivo, apagar: apagar };
+    }, vivo: vivo, apagar: apagar, aparta: function (v) { aparte = v; }, moviendo: function () { return vertical && lejos !== (aparte ? 1 : 0); } };
 
     /* ---------- Dónde está después del viaje ---------- */
     function parte(e) {                                                                               // cuánto se ve de su figura grande, de 0 a 1

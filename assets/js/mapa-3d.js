@@ -2,7 +2,7 @@
    Terreno real: relieve (SRTM / GMTED2010 / ETOPO1) y cobertura (Natural Earth), dominio público.
    Las imágenes de /assets/3d/ se generan con tools/mapa-3d/generar_terreno.py; el sol y las sombras
    ya vienen pintados en la textura. three.js va dentro del repo.
-   Lo carga /assets/js/inicio.js cuando la página ya es interactiva. Los pines de ciudades están en ciudades.js.
+   Lo carga /assets/js/inicio.js cuando la página ya es interactiva. Los pines salen de _data/pines.yml (pines.js).
 
    Paradas del recorrido (p = 0..3):  0 país completo, en oro · 1 Costa · 2 Sierra · 3 Selva.
    Para mover la cámara: TOMAS. Para cambiar cielo y ambiente de cada parada: AMBIENTE. */
@@ -10,8 +10,8 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial, Vector3, Color,
   Texture, LinearFilter, LinearMipmapLinearFilter
 } from './vendor/three-qori.min.js?v=3';
-import { CIUDADES } from './ciudades.js?v=1';
-export { crearRotulo } from './ciudades.js?v=1';
+import { PINES } from './pines.js';
+export { crearRotulo } from './ciudades.js?v=2';
 
 const ALTURA = 0.000135;         // unidades por metro (1 unidad = 1 grado): relieve exagerado unas 15 veces
 const LON0 = -75, LAT0 = -9.2, K = Math.cos(LAT0 * Math.PI / 180);
@@ -129,8 +129,8 @@ const PIN_F = /* glsl */`
     float a = 1. - smoothstep(borde - w * .7, borde + w * .7, d), sombra = .42 * (1. - smoothstep(.0, .24, length(vP * vec2(1., 2.1))));
     gl_FragColor = vec4(mix(vec3(.05,.03,.01), c, a), max(a, sombra) * vA);
   }`;
-const REGIONES = Object.keys(CIUDADES);
-const LUGARES = REGIONES.flatMap((k, r) => CIUDADES[k].map(([n, lat, lon, m], j) => ({ n, r, lat, pos: punto(lon, lat, m), orden: j / CIUDADES[k].length }))).sort((a, b) => b.lat - a.lat);      // de norte a sur: los de adelante tapan a los de atrás
+const REGIONES = ['costa', 'sierra', 'selva'];
+const LUGARES = REGIONES.flatMap((k, r) => PINES.filter(d => d.region === k).map((d, j, L) => ({ ...d, n: d.lugar, r, lat: d.mapa[0], pos: punto(d.mapa[1], d.mapa[0], d.mapa[2]), orden: j / L.length }))).sort((a, b) => b.lat - a.lat);      // de norte a sur: los de adelante tapan a los de atrás
 function geometriaPines() {
   const N = LUGARES.length, p = new Float32Array(N * 12), e = new Float32Array(N * 8), d = new Float32Array(N * 12), ix = new Uint16Array(N * 6);
   LUGARES.forEach((c, i) => {
@@ -242,7 +242,7 @@ export async function crearMapa({ canvas, base = '/assets/3d/', permitirSoftware
   if (renderer.extensions.has('KHR_parallel_shader_compile')) await renderer.compileAsync(scene, camera);
 
   return {
-    tamano, cuadro, etiquetas, ciudades, pedir() {},
+    tamano, cuadro, etiquetas, ciudades, lugares: LUGARES, pedir() {},
     marcar(i) { u.uSel.value = i < 0 ? -9 : i; },
     ir(n, ya) { meta = Math.min(Math.max(n, 0), 3); if (ya) p = meta; },
     progreso: () => p,

@@ -1,0 +1,261 @@
+# Pines del mapa 3D: "Lo que hicimos en [lugar]". Un solo archivo para el mapa, las etiquetas y las tarjetas.
+# Para corregir una tarjeta, cambia su texto aquí. Para quitar un pin, borra su bloque completo.
+#   region:   costa, sierra o selva
+#   mapa:     [latitud, longitud, altura del terreno en metros]
+#   servicio: es la etiqueta pequeña de la tarjeta y completa el mensaje de WhatsApp:
+#             "Hola, vi el mapa de QORI AI y quiero información sobre [servicio]."
+#   video:    el número del video en https://www.tiktok.com/@universo_qori_ia/video/[número] (siempre entre comillas)
+
+# ---------- Costa ----------
+- lugar: "Punta Sal"
+  region: costa
+  mapa: [-3.98, -80.98, 19]
+  pieza: "Antes de solicitar Amazon Afiliados"
+  fecha: "30 nov 2026"
+  idea: "Qué tener listo antes de pedir tu cuenta de afiliado"
+  servicio: "Amazon Afiliados"
+  video: "7714027698401742100"
+- lugar: "Puerto Malabrigo (Chicama)"
+  region: costa
+  mapa: [-7.70, -79.44, 12]
+  pieza: "¿Cuántas veces publicas a la semana?"
+  fecha: "16 nov 2026"
+  idea: "La constancia pesa más que publicar mucho un solo día"
+  servicio: "Lanzamiento QORI"
+  video: "7708938324400000262"
+- lugar: "Huanchaco"
+  region: costa
+  mapa: [-8.08, -79.12, 22]
+  pieza: "Invitación al LIVE de revisión de perfiles"
+  fecha: "29 oct 2026"
+  idea: "Revisamos perfiles de negocio en vivo"
+  servicio: "Lanzamiento QORI"
+  video: "7702221468540620052"
+- lugar: "Chan Chan"
+  region: costa
+  mapa: [-8.11, -79.07, 26]
+  pieza: "Así convertimos material real en contenido"
+  fecha: "29 nov 2026"
+  idea: "Tu material real se vuelve publicaciones"
+  servicio: "Contenido"
+  video: "7713594281776237845"
+- lugar: "Caral"
+  region: costa
+  mapa: [-10.89, -77.52, 506]
+  pieza: "¿Qué te quita más tiempo?"
+  fecha: "8 nov 2026"
+  idea: "Mensajes, publicaciones o cuentas: qué delegar primero"
+  servicio: "Lanzamiento QORI"
+  video: "7705800944310701364"
+- lugar: "Lima"
+  region: costa
+  mapa: [-12.05, -77.04, 142]
+  pieza: "¿Cómo se ve un enlace de afiliado?"
+  fecha: "7 dic 2026"
+  idea: "Cómo luce un enlace de afiliado bien usado"
+  servicio: "Amazon Afiliados"
+  video: "7716624465861414196"
+- lugar: "Pachacamac"
+  region: costa
+  mapa: [-12.26, -76.90, 30]
+  pieza: "Cómo planificamos un mes de contenido"
+  fecha: "20 dic 2026"
+  idea: "Un mes de contenido se planifica antes de grabar"
+  servicio: "Contenido"
+  video: "7721386973855780097"
+- lugar: "Cerro Azul"
+  region: costa
+  mapa: [-13.03, -76.48, 16]
+  pieza: "¿Qué es Amazon Afiliados?"
+  fecha: "24 nov 2026"
+  idea: "Qué es Amazon Afiliados y qué hacemos contigo"
+  servicio: "Amazon Afiliados"
+  video: "7711816098127088917"
+- lugar: "El Carmen, Chincha"
+  region: costa
+  mapa: [-13.50, -76.06, 178]
+  pieza: "Una foto de tu negocio, varias publicaciones"
+  fecha: "6 dic 2026"
+  idea: "Una sola foto da para varias publicaciones"
+  servicio: "Contenido"
+  video: "7716191501595823378"
+- lugar: "Paracas"
+  region: costa
+  mapa: [-13.84, -76.25, 29]
+  pieza: "Un negocio que merece más clientes"
+  fecha: "2 nov 2026"
+  idea: "Etiqueta un negocio de tu ciudad que merece crecer"
+  servicio: "Lanzamiento QORI"
+  video: "7703635078185815302"
+- lugar: "Huacachina"
+  region: costa
+  mapa: [-14.09, -75.76, 460]
+  pieza: "¿Cuál es tu producto estrella?"
+  fecha: "9 nov 2026"
+  idea: "Tu producto estrella debe verse primero"
+  servicio: "Web QORI"
+  video: "7706234103988833542"
+- lugar: "Líneas de Nasca"
+  region: costa
+  mapa: [-14.74, -75.13, 448]
+  pieza: "Un logro de tu semana"
+  fecha: "22 nov 2026"
+  idea: "Celebrar lo que avanzaste esta semana"
+  servicio: "Lanzamiento QORI"
+  video: "7710998017054182664"
+
+# ---------- Sierra ----------
+- lugar: "Cajamarca"
+  region: sierra
+  mapa: [-7.16, -78.50, 2834]
+  pieza: "¿Halloween, Canción Criolla… o los dos?"
+  fecha: "31 oct 2026"
+  idea: "Elegir qué fecha celebra tu negocio"
+  servicio: "Lanzamiento QORI"
+  video: "7702955139178499349"
+- lugar: "Pataz"
+  region: sierra
+  mapa: [-7.78, -77.59, 2881]
+  pieza: "¿Cuál conserva el fondo original?"
+  fecha: "30 oct 2026"
+  idea: "Comparar imágenes antes de creerle a la IA"
+  servicio: "Lanzamiento QORI"
+  video: "7702613616196996372"
+- lugar: "Huaraz y Cordillera Blanca"
+  region: sierra
+  mapa: [-9.53, -77.53, 3405]
+  pieza: "¿Vas a hacer Black Friday?"
+  fecha: "4 nov 2026"
+  idea: "Decidir con tiempo si participas en una fecha de ventas"
+  servicio: "Lanzamiento QORI"
+  video: "7704517045446020370"
+- lugar: "Huancayo y Valle del Mantaro"
+  region: sierra
+  mapa: [-12.07, -75.21, 3285]
+  pieza: "Qué ve un cliente cuando te busca"
+  fecha: "2 dic 2026"
+  idea: "Lo primero que ve un cliente cuando busca tu negocio"
+  servicio: "Presencia en internet"
+  video: "7714865428371213589"
+- lugar: "Ayacucho"
+  region: sierra
+  mapa: [-13.16, -74.22, 2895]
+  pieza: "¿Cuándo empieza la Navidad en tus redes?"
+  fecha: "11 nov 2026"
+  idea: "Planear la campaña de Navidad antes de que llegue"
+  servicio: "Lanzamiento QORI"
+  video: "7707114822961319186"
+- lugar: "Pampa de Quinua"
+  region: sierra
+  mapa: [-13.05, -74.13, 3347]
+  pieza: "Tu perfil de negocio completo"
+  fecha: "9 dic 2026"
+  idea: "Un perfil completo genera confianza"
+  servicio: "Presencia en internet"
+  video: "7717341029057268993"
+- lugar: "Cusco"
+  region: sierra
+  mapa: [-13.53, -71.97, 3581]
+  pieza: "3 errores que hacen que no te encuentren"
+  fecha: "17 dic 2026"
+  idea: "Tres errores que esconden tu negocio en internet"
+  servicio: "Presencia en internet"
+  video: "7720263041287212294"
+- lugar: "Machu Picchu"
+  region: sierra
+  mapa: [-13.16, -72.55, 2553]
+  pieza: "Lo probamos primero con nuestra propia cuenta"
+  fecha: "24 oct 2026"
+  idea: "Probamos el contenido con IA en nuestra cuenta antes de ofrecerlo"
+  servicio: "Lanzamiento QORI"
+  video: "7700361188663938324"
+- lugar: "Cañón del Colca (Chivay)"
+  region: sierra
+  mapa: [-15.64, -71.60, 3989]
+  pieza: "Faltan 9 días: ¿vas a participar en el Black Friday?"
+  fecha: "18 nov 2026"
+  idea: "Prepararte antes de una fecha de ventas"
+  servicio: "Lanzamiento QORI"
+  video: "7709711139025751302"
+- lugar: "Arequipa y el Misti"
+  region: sierra
+  mapa: [-16.40, -71.54, 2412]
+  pieza: "5 formas de usar la IA para vender más esta Navidad"
+  fecha: "5 dic 2026"
+  idea: "Cinco usos de la IA para vender más en Navidad"
+  servicio: "Contenido"
+  video: "7715974483806375188"
+- lugar: "Puno y Lago Titicaca"
+  region: sierra
+  mapa: [-15.84, -70.02, 3949]
+  pieza: "¿Tu negocio aparece en Google?"
+  fecha: "25 nov 2026"
+  idea: "Revisar si tu negocio aparece cuando te buscan"
+  servicio: "Presencia en internet"
+  video: "7712109426462706965"
+
+# ---------- Selva ----------
+- lugar: "Kuélap"
+  region: selva
+  mapa: [-6.42, -77.92, 2564]
+  pieza: "Tu meta de diciembre en una palabra"
+  fecha: "15 nov 2026"
+  idea: "Una meta clara para cerrar el año"
+  servicio: "Lanzamiento QORI"
+  video: "7708588876734024980"
+- lugar: "Moyobamba"
+  region: selva
+  mapa: [-6.03, -76.97, 911]
+  pieza: "Lo que el lector ve primero"
+  fecha: "11 dic 2026"
+  idea: "La portada y la descripción venden tu libro"
+  servicio: "Autor: tu libro en Amazon"
+  video: "7718232383920655668"
+- lugar: "Tarapoto (Ahuashiyacu)"
+  region: selva
+  mapa: [-6.47, -76.33, 587]
+  pieza: "¿Verdadero o falso?"
+  fecha: "13 nov 2026"
+  idea: "Verificar antes de creerle a la IA"
+  servicio: "Lanzamiento QORI"
+  video: "7707846279853804821"
+- lugar: "Tingo María"
+  region: selva
+  mapa: [-9.30, -76.00, 828]
+  pieza: "De Word a libro en 4 pasos"
+  fecha: "18 dic 2026"
+  idea: "De un archivo Word a un libro listo"
+  servicio: "Autor: tu libro en Amazon"
+  video: "7720782990011272469"
+- lugar: "Chanchamayo (La Merced)"
+  region: selva
+  mapa: [-11.05, -75.33, 1192]
+  pieza: "Qué necesita tu manuscrito antes de publicarse"
+  fecha: "4 dic 2026"
+  idea: "Lo que revisar antes de publicar tu libro"
+  servicio: "Autor: tu libro en Amazon"
+  video: "7715590530993900821"
+- lugar: "Villa Rica y Oxapampa"
+  region: selva
+  mapa: [-10.66, -75.33, 2233]
+  pieza: "Encuentra el dato inventado"
+  fecha: "6 nov 2026"
+  idea: "La IA puede inventar datos: revísalos"
+  servicio: "Lanzamiento QORI"
+  video: "7705197168784674054"
+- lugar: "Tambopata (Puerto Maldonado)"
+  region: selva
+  mapa: [-12.59, -69.19, 199]
+  pieza: "¿Cuánto gasta tu cliente en un regalo?"
+  fecha: "20 nov 2026"
+  idea: "Conocer a tu cliente antes de la campaña"
+  servicio: "Lanzamiento QORI"
+  video: "7710392854924905735"
+- lugar: "Iquitos"
+  region: selva
+  mapa: [-3.75, -73.25, 87]
+  pieza: "¿Escribiste un libro y sigue en tu laptop?"
+  fecha: "28 nov 2026"
+  idea: "Tu libro puede salir de la laptop"
+  servicio: "Autor: tu libro en Amazon"
+  video: "7713284936102432018"
