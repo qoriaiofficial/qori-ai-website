@@ -58,19 +58,20 @@ export function crearRotulo({ mapa, escena }) {
   }
 
   /* ---------- La tarjeta ---------- */
-  let donde = 0, alAbrir = 0;                                        // donde: en qué parada está la página
+  let donde = 0, alAbrir = 0, origen = -1, leido = [1, 0, 0, 0];                                        // donde: en qué parada está la página
   const tarjeta = crearTarjeta({ alElegir: abre, alCerrar(i, devolver) {
     if (guia().aparta) guia().aparta(false);
     tacto = false; elige(-1); if (devolver) boton(i).focus({ preventScroll: true }); mapa.pedir();
   } });
   function abre(i) {
     const R = mapa.lugares.map((d, k) => d.r === mapa.lugares[i].r ? k : -1).filter(k => k >= 0), j = R.indexOf(i), n = R.length;
-    if (tarjeta.abierta() < 0) alAbrir = donde; tarjeta.abrir(i, mapa.lugares[i], [R[(j + n - 1) % n], R[(j + 1) % n]]); elige(i);
+    if (tarjeta.abierta() < 0) { alAbrir = donde; origen = i; } tarjeta.abrir(i, mapa.lugares[i], [R[(j + n - 1) % n], R[(j + 1) % n]]); elige(i);
     if (guia().aparta) guia().aparta(true); mapa.pedir();
   }
   const fuera = e => tarjeta.abierta() >= 0 && !tarjeta.el.contains(e);
   // Al seguir el viaje, la tarjeta se cierra igual que la ficha de su región.
-  function estado(e) { donde = e.i; if (tarjeta.abierta() >= 0 && e.texto[alAbrir] < .6) tarjeta.cerrar(false); }
+  // Pasada la mitad del viaje ya cuenta la parada siguiente: los enlaces (/#costa) dejan la página justo en su borde.
+  function estado(e) { const i = e.t > .5 ? e.i + 1 : e.i; leido = e.texto; if (donde !== i) { donde = i; sucio = true; } if (tarjeta.abierta() >= 0 && e.texto[alAbrir] < .6) tarjeta.cerrar(false); }
   function baja() { if (tarjeta.abierta() >= 0 && document.getElementById('recorrido').getBoundingClientRect().bottom < innerHeight - 60) tarjeta.cerrar(false); }
   addEventListener('scroll', baja, { passive: true });
 
@@ -83,23 +84,30 @@ export function crearRotulo({ mapa, escena }) {
     });
     g.addEventListener('click', e => { const b = e.target.closest('.pin-boton'); if (b) abre(+b.dataset.i); });
     g.addEventListener('keydown', e => {
-      const L = [...g.children], j = L.indexOf(e.target), n = { ArrowRight: j + 1, ArrowDown: j + 1, ArrowLeft: j - 1, ArrowUp: j - 1, Home: 0, End: L.length - 1 }[e.key];
+      const L = [...g.children].filter(b => !b.hidden), j = L.indexOf(e.target), n = { ArrowRight: j + 1, ArrowDown: j + 1, ArrowLeft: j - 1, ArrowUp: j - 1, Home: 0, End: L.length - 1 }[e.key];
       if (n === undefined || j < 0) return; e.preventDefault(); L[(n + L.length) % L.length].focus({ preventScroll: true });
     });
     g.addEventListener('focusin', e => {
       [...g.children].forEach(b => { b.tabIndex = b === e.target ? 0 : -1; }); if (!e.target.matches(':focus-visible')) return;
-      if (donde !== k) k ? p.scrollIntoView() : scrollTo(0, 0);
+      if (donde !== k || leido[k] < .6) k ? p.scrollIntoView() : scrollTo(0, 0);      // si la página está en otra región, o entre dos, primero lleva a la suya
       tacto = true; elige(+e.target.dataset.i); sucio = true; mapa.pedir();
     });
     g.addEventListener('focusout', () => { if (tarjeta.abierta() < 0) { tacto = false; elige(-1); } });
     (p.querySelector('.fija') || p).appendChild(g); return g;
   });
-  function boton(i) { return grupos[donde].querySelector(`[data-i="${i}"]`) || grupos[0].querySelector(`[data-i="${i}"]`); }
+  // Al cerrar, el foco vuelve al pin de la tarjeta; si ahí no se ve, al que la abrió.
+  function boton(i) { const g = grupos[donde], b = k => g.querySelector(`[data-i="${k}"]:not([hidden])`); return b(i) || b(origen) || g.querySelector('.pin-boton:not([hidden])') || g.firstChild; }
   let sucio = true, antes = -1;
   function coloca() {                                                // los botones invisibles siguen a su pin; se acomodan cuando el mapa se detiene
-    const p = mapa.progreso(); if (p !== antes) { antes = p; sucio = true; return; } if (!sucio && !grupos[donde].contains(document.activeElement)) return;
+    const p = mapa.progreso(); if (p !== antes) { antes = p; sucio = true; mapa.pedir(); return; } if (!sucio && !grupos[donde].contains(document.activeElement)) return;
     sucio = false; const y0 = escena.getBoundingClientRect().top;
-    mapa.ciudades().forEach(c => { const b = grupos[donde].querySelector(`[data-i="${c.i}"]`); if (b) b.style.transform = `translate(${(c.x - 16).toFixed(1)}px,${(c.y - c.h * .6 - 16 + y0).toFixed(1)}px)`; });
+    const G = grupos[donde], todos = [...G.children], ve = {};
+    mapa.ciudades().forEach(c => { ve[c.i] = c.a > .35; const b = G.querySelector(`[data-i="${c.i}"]`); if (b) b.style.transform = `translate(${(c.x - 16).toFixed(1)}px,${(c.y - c.h * .6 - 16 + y0).toFixed(1)}px)`; });
+    grupos.forEach(g => g.classList.toggle('aqui', g === G)); if (leido[donde] < .6) return;
+    // Los que aquí no se ven (lejos, en la bruma) se saltan: están en la portada y en las flechas de la tarjeta.
+    const si = todos.filter(b => ve[b.dataset.i]); if (!si.length) return; const mudo = document.activeElement;
+    if (todos.includes(mudo) && !si.includes(mudo)) { si[0].hidden = false; si[0].focus({ preventScroll: true }); }
+    todos.forEach(b => { b.hidden = !si.includes(b); }); if (!si.some(b => b.tabIndex === 0)) si[0].tabIndex = 0;
   }
 
   /* ---------- Puntero y dedo ---------- */
