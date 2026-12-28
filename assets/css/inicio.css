@@ -84,17 +84,15 @@ html.sobre-pin { cursor: pointer; }
 .carta-pin { position: fixed; z-index: 45; left: max(24px, calc((100vw - 1180px) / 2 + 24px)); top: calc(50% + var(--nav-alto) / 2); width: 432px; max-height: calc(100vh - var(--nav-alto) - 24px); overflow: auto; overscroll-behavior: contain; padding: 32px 32px 30px;
     border: 1px solid rgba(212, 175, 55, .55); border-radius: 18px; background: linear-gradient(180deg, #17130A 0, #0B0B0B 190px); color: #FFFFFF; box-shadow: 0 24px 60px -18px rgba(5, 5, 5, .8), inset 0 1px 0 rgba(255, 255, 255, .05);
     outline: none; opacity: 0; transform: translateY(calc(-50% + 16px)); transition: opacity .22s ease, transform .22s ease; pointer-events: none; }
-.carta-pin[hidden], .carta-cerca[hidden] { display: none; }
+.carta-pin[hidden] { display: none; }
 .carta-pin.abierta { opacity: 1; transform: translateY(-50%); }
 .carta-pin.lista { pointer-events: auto; }
-.carta-x { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--oro-luz); }
-.carta-x:hover { background: rgba(244, 211, 94, .14); }
-.carta-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.carta-barra { position: absolute; right: 12px; top: 12px; display: flex; }
+.carta-barra button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--oro-luz); }
+.carta-barra button:hover { background: rgba(244, 211, 94, .14); }
+.carta-barra svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .carta-region { font-size: 16px; font-weight: 600; color: var(--oro-luz); }
-.carta-pin h2 { margin-top: 6px; padding-right: 34px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.16; letter-spacing: -.012em; text-wrap: balance; }
-.carta-cerca { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.carta-cerca button { padding: 7px 14px; border: 1px solid rgba(212, 175, 55, .5); border-radius: 999px; color: #F1E9D2; font-size: 14px; }
-.carta-cerca button[aria-current] { border-color: var(--oro-luz); background: rgba(244, 211, 94, .16); color: var(--oro-luz); font-weight: 600; }
+.carta-pin h2 { margin-top: 12px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.16; letter-spacing: -.012em; text-wrap: balance; }
 .carta-pieza { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--linea); font-size: 18px; font-weight: 600; line-height: 1.35; }
 .carta-fecha { margin-top: 4px; font-size: 14.5px; color: var(--texto-2); }
 .carta-rotulo { margin-top: 16px; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--oro-luz); }
@@ -107,14 +105,15 @@ html.sobre-pin { cursor: pointer; }
 @media (max-aspect-ratio: 9/10) {      /* teléfono: sube desde abajo y el botón verde queda a la vista, sobre su borde vacío */
     .carta-pin { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: 620px; margin: 0 auto; max-height: calc(100vh - var(--nav-alto) - 10px); max-height: calc(100dvh - var(--nav-alto) - 10px); padding: 20px 20px calc(80px + env(safe-area-inset-bottom, 0px)); border-width: 1px 0 0; border-radius: 22px 22px 0 0; opacity: 1; transform: translateY(102%); transition-duration: .28s; }
     .carta-pin.abierta { transform: none; }
-    .carta-x { right: 8px; top: 8px; }
+    .carta-barra { right: 8px; top: 8px; }
     .carta-region { font-size: 15px; }
-    .carta-pin h2 { margin-top: 2px; font-size: 25px; }
+    .carta-pin h2 { margin-top: 10px; font-size: 25px; }
     .carta-pieza { margin-top: 14px; padding-top: 14px; font-size: 17px; }
     .carta-rotulo { margin-top: 12px; }
     .carta-video { margin-top: 16px; }
     .carta-servicio { margin: 12px 0 7px; }
 }
+@media (max-height: 690px) and (max-aspect-ratio: 9/10) { .carta-pin { padding-top: 16px; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } .carta-barra { top: 4px; } .carta-pin h2 { margin-top: 8px; font-size: 23px; } .carta-pieza { margin-top: 10px; padding-top: 10px; font-size: 16.5px; } .carta-rotulo { margin-top: 9px; } .carta-idea { font-size: 16px; line-height: 1.42; } .carta-video { margin-top: 12px; padding: 12px 20px; } .carta-servicio { margin: 9px 0 6px; } .carta-pin .carta-wa { padding: 13px 20px; } }
 @media (max-height: 540px) and (min-aspect-ratio: 9/10) { .carta-pin { padding: 18px 24px 16px; } .carta-pin h2 { font-size: 23px; } .carta-pieza { margin-top: 10px; padding-top: 10px; } .carta-rotulo { margin-top: 8px; } .carta-video { margin-top: 12px; padding: 10px 20px; } .carta-servicio { margin: 8px 0 5px; } .carta-pin .carta-wa { padding: 11px 20px; } }
 @media (prefers-reduced-motion: reduce) { .carta-pin { transition: none; } }
 

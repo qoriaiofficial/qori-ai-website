@@ -9,8 +9,6 @@ export function crearRotulo({ mapa, escena }) {
   const raiz = document.documentElement, paradas = [...document.querySelectorAll('.parada')], guia = () => window.QORI_GUIA || {};
   let elegida = -1, juntas = [], texto = '', tacto = false, px = 0, py = 0, bajo = null, ancho = 0, alto = 0;
 
-  const JUNTOS = 14;                                                 // px: dos pines más cerca que esto comparten tarjeta
-
   // Un pin tapado por una ficha, el menú, un botón, una ventana o QoriBot no responde.
   const tapa = e => !e || !e.closest('#recorrido') || e.closest('a, button, .ficha');
   function libre(c) {
@@ -33,11 +31,11 @@ export function crearRotulo({ mapa, escena }) {
   }
   function elige(i) {
     if (i < 0) i = tarjeta.abierta();                                // con la tarjeta abierta, su pin sigue marcado
-    if (i === elegida) return; elegida = i; mapa.marcar(i);
+    if (i === elegida && !(i >= 0 && i === tarjeta.abierta() && juntas.length > 1)) return; elegida = i; mapa.marcar(i);
     if (i < 0) { caja.hidden = true; texto = ''; return; }
     const L = mapa.ciudades(), c = L.find(q => q.i === i); if (!c) { caja.hidden = true; texto = ''; return; }
     // Lugares vecinos que en pantalla caen en el mismo pin (Huanchaco y Chan Chan, por ejemplo): se leen los dos.
-    juntas = L.filter(q => q.i === i || q.r === c.r && q.a > .5 && Math.hypot(q.x - c.x, q.y - c.y) < 5).sort((a, b) => a.y - b.y).map(q => q.n);
+    juntas = L.filter(q => q.i === i || tarjeta.abierta() < 0 && q.r === c.r && q.a > .5 && Math.hypot(q.x - c.x, q.y - c.y) < 5).sort((a, b) => a.y - b.y).map(q => q.n);
     const t = juntas.join('\n'); if (t !== texto) { texto = t; caja.textContent = ''; juntas.forEach(n => { const s = document.createElement('span'); s.textContent = n; caja.appendChild(s); }); }
     caja.hidden = false; ancho = caja.offsetWidth; alto = caja.offsetHeight; cuadro();
   }
@@ -65,9 +63,9 @@ export function crearRotulo({ mapa, escena }) {
     if (guia().aparta) guia().aparta(false);
     tacto = false; elige(-1); if (devolver) boton(i).focus({ preventScroll: true }); mapa.pedir();
   } });
-  function abre(i, mismos) {                                         // mismos: al cambiar de vecino desde la tarjeta, el grupo no cambia
-    const L = mapa.ciudades(), c = L.find(q => q.i === i), cerca = mismos ? mismos.filter(q => q.i !== i) : c ? L.filter(q => q.i !== i && q.r === c.r && q.a > .5 && Math.hypot(q.x - c.x, q.y - c.y) < JUNTOS).sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y)).slice(0, 2) : [];
-    alAbrir = donde; tarjeta.abrir(i, mapa.lugares[i], cerca); elige(i);
+  function abre(i) {
+    const R = mapa.lugares.map((d, k) => d.r === mapa.lugares[i].r ? k : -1).filter(k => k >= 0), j = R.indexOf(i), n = R.length;
+    if (tarjeta.abierta() < 0) alAbrir = donde; tarjeta.abrir(i, mapa.lugares[i], [R[(j + n - 1) % n], R[(j + 1) % n]]); elige(i);
     if (guia().aparta) guia().aparta(true); mapa.pedir();
   }
   const fuera = e => tarjeta.abierta() >= 0 && !tarjeta.el.contains(e);

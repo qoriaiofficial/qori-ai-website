@@ -16,7 +16,7 @@
     var presenta = document.querySelector('.presenta'), presentaFoto = presenta && presenta.querySelector('.guia-cuerpo');
     var lado = document.getElementById('companero'), ladoFoto = lado && lado.querySelector('.guia-cuerpo');
     var recursos = document.getElementById('recursos'), servicios = document.getElementById('servicios');
-    var aparte = false, lejos = 0;      // en teléfono, mientras hay una tarjeta de pin abierta, sale caminando (lejos: de 0 a 1) y vuelve al cerrarla
+    var aparte = false, lejos = 0, callado = -1, paradaVista = 0;      // en teléfono, mientras hay una tarjeta de pin abierta, sale caminando (lejos: de 0 a 1); al cerrarla vuelve, sin repetir su globo en esa parada (callado)
     var sitio = [], ancho = 1, W = 1, H = 1, suelo = 34, vertical = false, bot = null, abierto = -1, visible = false;
     var apoyo = paradas.map(function (p) { return p.querySelector('h1, .ficha'); }), textos = paradas.map(function (p) { return p.querySelector('.caja, .ficha'); });
 
@@ -51,10 +51,11 @@
         if (fijo && e.texto[i] < .5) se = 0;                                                        // la imagen fija aparece o no aparece: tampoco se desvanece
         guia.style.visibility = se ? 'visible' : 'hidden'; visible = !!se;
         guia.style.transform = 'translate(' + (s.x + x).toFixed(1) + 'px,' + (-y).toFixed(1) + 'px)';
-        var a = llego && se ? i : -1; if (a !== abierto) { abierto = a; charla = .35; turno = 0; }
+        paradaVista = i; if (callado !== i) callado = -1;
+        var a = llego && se && !(vertical && callado === i) ? i : -1; if (a !== abierto) { abierto = a; charla = .35; turno = 0; }
         globos.forEach(function (g, n) { if (g) g.classList.toggle('abierto', n === a); });
         latir();
-    }, vivo: vivo, apagar: apagar, aparta: function (v) { aparte = v; }, moviendo: function () { return vertical && lejos !== (aparte ? 1 : 0); } };
+    }, vivo: vivo, apagar: apagar, aparta: function (v) { aparte = v; if (v) callado = paradaVista; }, moviendo: function () { return vertical && lejos !== (aparte ? 1 : 0); } };
 
     /* ---------- Dónde está después del viaje ---------- */
     function parte(e) {                                                                               // cuánto se ve de su figura grande, de 0 a 1
