@@ -172,7 +172,7 @@
     function vivo(op) {
         if (encendido || !window.IntersectionObserver) return; encendido = true; forzar = op.forzar; ligero = op.ligero;
         lienzo = document.createElement('canvas'); lienzo.className = 'guia-3d'; lienzo.setAttribute('aria-hidden', 'true');
-        import('/assets/js/qoribot-3d.js?v=3').then(function (m) { return m.crearQoriBot({ lienzo: lienzo, ligero: ligero }); }).then(function (b) {
+        import('/assets/js/qoribot-3d.js?v=4').then(function (m) { return m.crearQoriBot({ lienzo: lienzo, ligero: ligero }); }).then(function (b) {
             bot = b; dpr = Math.min(window.devicePixelRatio || 1, 2); window.QORI_GUIA.bot = b;
             lienzo.addEventListener('webglcontextlost', function (e) { e.preventDefault(); apagar(); });
             raiz.classList.add('qoribot-vivo'); [lado, banda].forEach(function (e) { if (e) e.classList.remove('a-la-vista'); }); oculta(null);
