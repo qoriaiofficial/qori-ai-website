@@ -675,3 +675,4 @@ body::after {
 
 /* Teléfonos: la misma foto de la portada de Aprende, solo la parte que se ve en vertical (con 55 % queda en el mismo sitio). Pesa la mitad. */
 @media (max-width: 520px) { .inti-scope .landscape.active { background-image: url('/assets/img/hero-poster-v2-movil.webp') !important; } }
+.inti-scope .hero-copy p { font-weight: 500; }      /* sobre la foto, Satoshi un poco más firme */
