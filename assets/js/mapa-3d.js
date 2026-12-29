@@ -56,8 +56,10 @@ const AMBIENTE = [
 /* ---------- Shaders (colores ya en espacio de pantalla) ---------- */
 const TERRENO_V = /* glsl */`
   uniform sampler2D uAlturas; varying vec2 vU; varying vec3 vW; varying float vD;
+  //#v0
   void main(){
     vU = position.xy; vec2 c = clamp(vU, 0., 1.), o = abs(vU - .5) - .5; float h = texture2D(uAlturas, c).r * (1. - smoothstep(-.035, -.004, max(o.x, o.y)));      // en el borde de los datos, el relieve baja a cero
+    //#v1
     float lon = mix(${CAJA[0].toFixed(1)}, ${CAJA[1].toFixed(1)}, vU.x), lat = mix(${CAJA[2].toFixed(1)}, ${CAJA[3].toFixed(1)}, vU.y);
     vW = vec3((lon - (${LON0.toFixed(1)})) * ${K.toFixed(6)}, h * h * ${(6500 * ALTURA).toFixed(5)}, ${LAT0.toFixed(1)} - lat);
     vec4 m = modelViewMatrix * vec4(vW, 1.); vD = -m.z; gl_Position = projectionMatrix * m;
@@ -65,7 +67,7 @@ const TERRENO_V = /* glsl */`
 const TERRENO_F = /* glsl */`
   varying vec2 vU; varying vec3 vW; varying float vD;
   uniform sampler2D uTerreno, uMascara, uAlturas, uFrontera; uniform vec3 uHorizonte, uOrigen, uTinte;
-  uniform float uNatural, uBruma, uNiebla, uLejos, uT, uCerca;
+  uniform float uNatural, uBruma, uNiebla, uLejos, uT, uCerca, uBorde;
   float azar(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
     return mix(mix(azar(i), azar(i + vec2(1, 0)), f.x), mix(azar(i + vec2(0, 1)), azar(i + vec2(1, 1)), f.x), f.y); }
@@ -74,6 +76,7 @@ const TERRENO_F = /* glsl */`
   vec3 oro(float t){                                                // metal: bronce hondo en la sombra, oro limpio en la luz y un filo casi blanco en las cumbres
     vec3 c = mix(vec3(.050, .031, .008), vec3(.40, .270, .062), smoothstep(.0, .34, t));
     c = mix(c, vec3(.78, .580, .165), smoothstep(.26, .56, t)); c = mix(c, vec3(.957, .800, .335), smoothstep(.50, .80, t)); return mix(c, vec3(1., .955, .77), smoothstep(.80, 1.12, t)); }
+  //#f0
   void main(){
     vec2 u = clamp(vU, 0., 1.);
     vec3 nat = texture2D(uTerreno, u).rgb, m = texture2D(uMascara, u).rgb; float fr = texture2D(uFrontera, u).r;
@@ -82,6 +85,7 @@ const TERRENO_F = /* glsl */`
     float fb = fwidth(fr), dentro = smoothstep(.5 - fb, .5 + fb, fr), agua = m.g;
     vec2 g = vW.xz * 58.; float grano = (ruido(g) - ruido(g + vec2(.55, .35))) * .6 + (ruido(g * 2.3) - ruido(g * 2.3 + vec2(.5, .3))) * .4;
     nat *= 1. + grano * mix(.34, .62, m.b) * uCerca * (1. - agua) * (1. - ext);      // copas y rocas finas, con la luz del mismo lado
+    //#f1
     float l = dot(nat, vec3(.30, .58, .12));
     // El color natural nace en la costa y se extiende por el país
     float r = distance(vW.xz, uOrigen.xz) / 17. + (ruido(vW.xz * .8) - .5) * .10;
@@ -92,13 +96,15 @@ const TERRENO_F = /* glsl */`
     float monte = smoothstep(.22, .55, alt), brillo = dot(vW.xz, vec2(.60, .80)) + 3.6;
     float metal = .435 + (l - entorno) * mix(1.15, 1.8, monte) + monte * .075 + .085 * exp(-brillo * brillo * .07) - dot(vW.xz, vec2(.004, .004));      // y un reflejo ancho, como en una plancha de metal
     vec3 dorado = mix(NOCHE + vec3(.100, .072, .022) * exp(-dot(lej, lej) * 2.4) + vec3(.66, .47, .13) * pow(cerca, 9.), oro(metal), dentro);      // detrás del mapa, una luz cálida y suave
+    //#f2
     nat *= uTinte; vec3 fuera = mix(vec3(l), nat, .84) * .90;
     vec3 c = mix(dorado, mix(fuera, nat, max(dentro, step(.5, agua) * .85)), n);
     // Curvas de nivel: muy finas y tenues
     float h = alt * alt * 13.; float w = fwidth(h), q = abs(fract(h - .5) - .5) / max(w, 1e-4);
-    c += vec3(1., .86, .58) * (1. - smoothstep(.0, 1.1, q)) * (1. - smoothstep(.10, .45, w)) * dentro * mix(.13, .07, n) * step(.35, h);
+    c += vec3(1., .86, .58) * (1. - smoothstep(.0, 1.1, q)) * (1. - smoothstep(.10, .45, w)) * dentro * mix(.13, .07, n) * uBorde * step(.35, h);
     // Frontera: una línea dorada fina
-    c = mix(c, mix(vec3(1., .885, .53), vec3(.97, .80, .46), n), (1. - smoothstep(fb * .6, fb * mix(1.5, 1.8, n), abs(fr - .5))) * mix(.95, .28, n) * (1. - ext));
+    c = mix(c, mix(vec3(1., .885, .53), vec3(.97, .80, .46), n), (1. - smoothstep(fb * .6, fb * mix(1.5, 1.8, n), abs(fr - .5))) * mix(.95, .28, n) * (1. - ext) * uBorde);
+    //#f3
     // Neblina baja sobre la selva
     float nb = smoothstep(.40, .78, nubes(vW.xz * 1.15 + vec2(uT * .012, uT * .005))) * m.b * uNiebla;
     c = mix(c, vec3(.87, .92, .86), nb * .62);
@@ -171,18 +177,20 @@ export async function crearMapa({ canvas, base = '/assets/3d/', permitirSoftware
   const u = {
     uTerreno: { value: tex[0] }, uMascara: { value: tex[1] }, uAlturas: { value: tex[2] }, uFrontera: { value: tex[3] }, uTinte: { value: new Color(1, 1, 1) },
     uAlto: { value: new Color() }, uHorizonte: { value: new Color() }, uOrigen: { value: LIMA },
-    uNatural: { value: 0 }, uBruma: { value: 0 }, uNiebla: { value: 0 }, uLejos: { value: 40 }, uT: { value: 0 }, uCerca: { value: 0 }, uLinea: { value: 0.5 },
+    uNatural: { value: 0 }, uBruma: { value: 0 }, uNiebla: { value: 0 }, uLejos: { value: 40 }, uT: { value: 0 }, uCerca: { value: 0 }, uBorde: { value: 1 }, uLinea: { value: 0.5 },
     uVer: { value: new Vector3(1, 1, 1) }, uPant: { value: { x: 1, y: 1, isVector2: true } }, uPin: { value: 12 }, uSel: { value: -9 }
   };
   const cg = new BufferGeometry(); cg.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
   const cielo = new Mesh(cg, new ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vS; void main(){ vS = position.xy * .5 + .5; gl_Position = vec4(position.xy, 1., 1.); }', fragmentShader: CIELO_F }));
   cielo.frustumCulled = false; cielo.renderOrder = -1; scene.add(cielo);
-  const terreno = new Mesh(ligero ? geometria(194, 258) : geometria(386, 514), new ShaderMaterial({ uniforms: u, vertexShader: TERRENO_V, fragmentShader: TERRENO_F }));
+  const base0 = ligero ? [194, 258] : [386, 514];
+  const terreno = new Mesh(geometria(...base0), new ShaderMaterial({ uniforms: u, vertexShader: TERRENO_V, fragmentShader: TERRENO_F }));
   terreno.frustumCulled = false; scene.add(terreno);
   const pines = new Mesh(geometriaPines(), new ShaderMaterial({ uniforms: u, vertexShader: PIN_V, fragmentShader: PIN_F, transparent: true, depthTest: false, depthWrite: false }));
   pines.frustumCulled = false; pines.renderOrder = 2; pines.visible = conPines; scene.add(pines);      // sin pines: solo para sacar las imágenes fijas
 
   /* ---------- Cámara ---------- */
+  let fina = null;                                         // el terreno en alta definición, cuando ya llegó (mapa-hd.js)
   let W = 1, H = 1, tomas = TOMAS.escritorio, enc = ENCUADRE.escritorio, factor = 1, meta = 0, p = 0, reloj = 0, deriva = 1, altoPin = [12, 25];
   const ojo = new Vector3(), mira = new Vector3(), v3 = new Vector3();
   const mez = (a, b, t) => a + (b - a) * t;
@@ -221,8 +229,9 @@ export async function crearMapa({ canvas, base = '/assets/3d/', permitirSoftware
     const paso = (x, a, b) => { x = Math.min(Math.max((x - a) / (b - a), 0), 1); return x * x * (3 - 2 * x); }, todos = 1 - paso(p, .12, .5);
     u.uVer.value.set(p < 1 ? 1 : 1 - paso(p, 1.08, 1.4), Math.max(todos, 1 - paso(Math.abs(p - 2), .08, .4)), Math.max(todos, 1 - paso(Math.abs(p - 3), .08, .4)));
     u.uPin.value = mez(altoPin[0], altoPin[1], paso(p, .1, .9));
+    const vive = fina ? fina.cuadro(dt, p) : false;
     renderer.render(scene, camera);
-    return p !== meta || deriva > .01;
+    return p !== meta || deriva > .01 || (vive && 'ambiente');      // 'ambiente': la cámara está quieta y solo se mueven las nubes y el agua
   }
 
   /* Posición en pantalla (px) del nombre de cada región. Solo en la portada: en las paradas ya lo dice la ficha. */
@@ -267,6 +276,13 @@ export async function crearMapa({ canvas, base = '/assets/3d/', permitirSoftware
 
   return {
     tamano, cuadro, etiquetas, ciudades, zonas, lugares: LUGARES, pedir() {},
+    /* Terreno en alta definición: se baja aparte y después de todo lo demás, y entra de a poco. Si algo falla, queda el de siempre. */
+    async fino(o = {}) {
+      const m = await import('./mapa-hd.js?v=1');
+      fina = await m.montar({ renderer, scene, camera, terreno, u, movil: ligero, base0, lugares: LUGARES, V: TERRENO_V, F: TERRENO_F, CAJA, base: base + 'hd/', K, LON0, LAT0, ...o });
+    },
+    basico() { if (fina) fina.quitar(); fina = null; },
+    get vivo() { return fina; },
     marcar(i) { u.uSel.value = i < 0 ? -9 : i; },
     ir(n, ya) { meta = Math.min(Math.max(n, 0), 3); if (ya) p = meta; },
     progreso: () => p,
