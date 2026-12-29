@@ -81,6 +81,9 @@
     // ---- Movimiento fino: rueda suave, grano de película y secciones que llegan con suavidad. Nada de esto con "reducir movimiento" o ahorro de datos ----
     var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches, ahorro = !!(navigator.connection && navigator.connection.saveData), raiz = document.documentElement;
 
+    // Fundido entre páginas (qori.css): si el visitante cambia de idea a la mitad, el navegador lo corta; no es un error, no hace falta avisarlo.
+    ['pageswap', 'pagereveal'].forEach(function (t) { window.addEventListener(t, function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (q) { if (q) q.catch(function () {}); }); }); });
+
     // Rueda del mouse en computadora: cada paso frena de a poco. Teclado, barra, enlaces, trackpad y pantallas táctiles siguen siendo del navegador.
     if (!quieto && window.matchMedia('(hover: hover) and (pointer: fine)').matches) (function () {
         var meta = 0, y = 0, dejo = 0, id = 0, antes = 0;
