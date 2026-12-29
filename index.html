@@ -5,7 +5,7 @@ description: "Redes, videos y página web hechos con inteligencia artificial, de
 clase_main: inicio
 tailwind_antes: true
 css: [componentes, modales, inicio, guia]
-js: [libro, modales, componentes, guia, inicio]
+js: [medio, libro, modales, componentes, guia, inicio]
 guia: true
 modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 ---
@@ -89,6 +89,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 {% comment %} ============ EL MEDIO ============ Mismas tarjetas, bordes, iconos y botones de la portada anterior (la que sigue en /aprende/). {% endcomment %}
 {% comment %} QUIÉNES SOMOS {% endcomment %}
 <section id="qoribot" class="medio relative min-h-screen flex items-center py-20 md:py-32 px-4 md:px-8 overflow-hidden">
+    {% include relieve.html %}
         <div class="medio-luz" aria-hidden="true"></div>
         
         <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 md:gap-12 items-center relative z-10 w-full">
@@ -148,6 +149,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 
 {% comment %} ============ EL RETO + POR QUÉ QORI AI ============ {% endcomment %}
 <section id="why" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5">
+    {% include relieve.html %}
         <div class="max-w-7xl mx-auto">
             <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center mb-12">
                 <h2 class="text-3xl md:text-6xl titular tracking-tight leading-tight text-white">
@@ -197,6 +199,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 
 {% comment %} ============ QUÉ HACEMOS: LABORATORIO DE IA ============ {% endcomment %}
 <section id="herramientas" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-secondary">
+    {% include relieve.html %}
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-10 md:mb-20">
                 <span class="text-xs md:text-sm uppercase tracking-widest text-ai-blue mb-2 md:mb-4 block">Laboratorio de IA</span>
@@ -243,6 +246,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 
 {% comment %} ============ PANORAMA COMPLETO DE LA IA ============ El directorio, cerrado al entrar: _includes/panorama.html {% endcomment %}
 <section id="panorama-ia" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
+    {% include relieve.html %}
         <div class="max-w-4xl mx-auto">
             <div class="text-center mb-10 md:mb-16">
                 <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-4 block">Directorio Curado</span>
@@ -260,6 +264,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 
 {% comment %} ============ EL MÉTODO ============ {% endcomment %}
 <section id="method" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-secondary">
+    {% include relieve.html %}
         <div class="max-w-7xl mx-auto">
             <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center mb-10 md:mb-20">
                 <div>
@@ -316,6 +321,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 {% comment %} ============ RECURSOS GRATUITOS + CURSOS ============ Mismos textos, archivos y enlaces de la portada anterior.
      qori.js mide cada descarga (file_download en Google Analytics, Download en TikTok). {% endcomment %}
 <section id="recursos" class="medio medio-recursos border-t border-white/5" aria-labelledby="t-recursos">
+    {% include relieve.html %}
     <div class="max-w-7xl mx-auto recursos">
         <div>
             <h2 id="t-recursos" class="titulo">Recursos Gratuitos</h2>
@@ -403,6 +409,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 
 {% comment %} ============ COMUNIDAD ============ {% endcomment %}
 <section id="comunidad" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
+    {% include relieve.html %}
         <div class="max-w-5xl mx-auto text-center">
             <h2 class="text-3xl md:text-6xl titular mb-6 md:mb-8 tracking-tight text-white">Únete a la Red</h2>
             <p class="text-text-secondary text-sm md:text-lg mb-8 md:mb-12 max-w-2xl mx-auto">Sé parte de la primera comunidad QORI AI. Conecta, aprende y crece junto a peruanos que quieren dominar la Inteligencia Artificial.</p>

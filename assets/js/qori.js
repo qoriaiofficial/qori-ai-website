@@ -53,7 +53,7 @@
         if (quiere && !ctx) { ctx = new Contexto(); ctx.onstatechange = revisa; }
         if (!ctx) return;
         if (quiere) ctx.resume().catch(function () {});
-        import('/assets/js/sonido.js?v=4').then(function (m) { m.sonar(ctx, quiere); }).catch(function () { quiere = false; revisa(); });
+        import('/assets/js/sonido.js?v=5').then(function (m) { m.sonar(ctx, quiere); }).catch(function () { quiere = false; revisa(); });
     }
     function primerToque(e) {
         if (son.contains(e.target) || (navigator.userActivation && !navigator.userActivation.isActive)) return;      // el botón tiene su propio clic
@@ -138,7 +138,7 @@
                     if (e.target._fuera) e.target.animate([{ opacity: 0, transform: 'translateY(34px)' }, { opacity: 1, transform: 'none' }], { duration: 720, easing: 'cubic-bezier(.2, .65, .25, 1)' });      // lo que ya estaba a la vista al cargar no se toca
                 });
             });
-            [].forEach.call(document.querySelectorAll('main > section:not(#cierre):not(#oro-banda):not(#top) > *, main > div > section, main > article > *, .pie-columnas'), function (e) {
+            [].forEach.call(document.querySelectorAll('main > section:not(#cierre):not(#oro-banda):not(#top):not(.medio) > *, main > div > section, main > article > *, .pie-columnas'), function (e) {
                 if (!/absolute|ancla|medio-luz/.test(e.getAttribute('class') || '')) ojo.observe(e);
             });
         });

@@ -54,18 +54,13 @@ html.viaje { --lectura: 32; --viaje: 70; }
 html.viaje .region { height: calc((100 + var(--lectura)) * 1vh); height: calc((100 + var(--lectura)) * 1svh); margin-top: calc((var(--viaje) - 100) * 1vh); margin-top: calc((var(--viaje) - 100) * 1svh); }
 html.viaje #costa { --viaje: 80; }
 .ficha {
-    --fondo: #0F2F42; --acento: #FFD49A; --a: #2F93A8; --b: #F0C98F; --c: #E58B4B;
-    position: relative; width: 500px; max-width: calc(100vw - 48px); margin-left: max(24px, calc((100vw - 1180px) / 2 + 24px)); padding: 48px 38px 38px;
-    border-radius: 18px; overflow: hidden; background: var(--fondo); color: #FFFFFF; box-shadow: 0 24px 60px -18px rgba(8, 14, 16, .55);
+    --fondo: #0F2F42; --acento: #FFD49A;
+    position: relative; width: 500px; max-width: calc(100vw - 48px); margin-left: max(24px, calc((100vw - 1180px) / 2 + 24px)); padding: 38px;
+    border-radius: 18px; background: var(--fondo); color: #FFFFFF; box-shadow: 0 24px 60px -18px rgba(8, 14, 16, .55), inset 0 0 0 1px rgba(255, 255, 255, .07);
     transform: translateY(calc((1 - var(--ver, 1)) * 26px));
 }
-#sierra .ficha { --fondo: #26402F; --acento: #F6E3A6; --a: #7FA25A; --b: #D9CDB4; --c: #6FA9CC; }
-#selva .ficha { --fondo: #123A2B; --acento: #E4EFB9; --a: #3F8A57; --b: #CFE0CF; --c: #D9A441; }
-/* Franja tejida: rombos escalonados con los colores de la región */
-.ficha::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14px;
-    background:
-      conic-gradient(from 45deg at 50% 50%, var(--b) 0 25%, transparent 0 50%, var(--b) 0 75%, transparent 0) 0 0 / 14px 14px,
-      linear-gradient(90deg, var(--a) 0 50%, var(--c) 50% 100%) 0 0 / 56px 14px; }
+#sierra .ficha { --fondo: #26402F; --acento: #F6E3A6; }
+#selva .ficha { --fondo: #123A2B; --acento: #E4EFB9; }
 .lugar { font-size: 17px; font-weight: 600; color: var(--acento); margin-bottom: 10px; }
 .ficha h2 { font-family: var(--titulos); word-spacing: .025em; font-weight: 500; font-size: clamp(29.5px, 2.7vw, 37px); line-height: 1.14; letter-spacing: -.01em; color: #FFFFFF; text-wrap: balance; }
 .ficha-texto { margin: 18px 0 28px; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; color: #F0EBDD; }
@@ -146,6 +141,31 @@ html.sobre-pin { cursor: pointer; }
 /* La línea dorada que se dibuja en el borde de cada sección */
 .medio::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, #D4AF37 20%, #F4D35E 50%, #D4AF37 80%, transparent); opacity: .7; pointer-events: none; }
 
+/* Fondo vivo del medio: las curvas finas del cierre (el mismo archivo), casi apagadas y sin moverse nunca. Cada tanto una luz lenta las recorre
+   de un lado al otro y descansa: la misma idea del latido, en calma. Al bajar, el fondo avanza un poco más despacio que el texto (profundidad).
+   Cada <s> es una copia de las curvas; la segunda va en espejo, así calzan sin costura en las secciones altas. Lo enciende .anda (inicio.js): solo a la vista. */
+.medio { isolation: isolate; view-timeline: --medio block; }
+.relieve { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#0000, #000 140px calc(100% - 140px), #0000); mask: linear-gradient(#0000, #000 140px calc(100% - 140px), #0000); }
+.relieve div { position: absolute; left: 50%; top: -90px; width: max(1600px, 100vw); margin-left: calc(max(1600px, 100vw) / -2 + var(--x, 0px)); }
+.relieve s { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; margin-top: -1px; background: rgba(212, 175, 55, .13); -webkit-mask: url('/assets/img/curvas-cierre.svg') center / 100% 100%; mask: url('/assets/img/curvas-cierre.svg') center / 100% 100%; }
+.relieve s:nth-child(2) { transform: scaleY(-1); }
+.relieve b { position: absolute; left: 0; top: 0; width: 46%; height: 100%; background: linear-gradient(90deg, #0000, rgba(255, 226, 140, .21) 50%, #0000); transform: translateX(-101%); }
+#why { --x: 260px; } #herramientas { --x: -300px; } #panorama-ia { --x: 120px; } #method { --x: -180px; } #recursos { --x: 340px; } #comunidad { --x: -60px; }
+@media (prefers-reduced-motion: no-preference) {
+    .anda .relieve b { animation: recorre 10s cubic-bezier(.45, .1, .55, .9) .6s infinite backwards; }
+    @supports (animation-timeline: view()) { :root:not(.sin-movimiento) .relieve div { animation: fondo linear both; animation-timeline: --medio; } }
+}
+@keyframes recorre { 0% { transform: translateX(-101%); } 62%, 100% { transform: translateX(219%); } }
+@keyframes fondo { from { transform: translateY(-80px); } to { transform: translateY(80px); } }
+/* Al llegar cada tarjeta, una luz en diagonal la cruza una sola vez, como en Servicios (medio.js la pone y la quita). */
+.medio .qm-card { position: relative; }
+.pasada { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.pasada b { position: absolute; left: 0; top: 0; width: 55%; height: 100%; transform: translateX(-160%) skewX(-18deg); background: linear-gradient(90deg, #0000, rgba(244, 211, 94, .17) 42% 58%, #0000); }
+/* Los números del Método se dibujan solos; al terminar queda el número de siempre. */
+#method .qm-card > span { position: relative; }
+.traza { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.traza text { font: inherit; fill: none; stroke: #F4D35E; stroke-width: 1.1; stroke-dasharray: 150; }
+
 /* Los títulos de las tarjetas caben en su tarjeta en todos los anchos (tabletas y portátiles chicos incluidos) */
 @media (max-width: 359px) { #why .md\:grid-cols-4 h3 { font-size: 16px; } }
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -166,7 +186,7 @@ html.sobre-pin { cursor: pointer; }
 .recursos .btn-oro { width: 100%; padding: 14px 22px; font-size: 15.5px; white-space: nowrap; }
 .descargas { margin-top: 28px; }
 .descargas li { display: grid; gap: 16px; padding: 26px 0; border-top: 1px solid var(--linea); }
-.descargas li:last-child { border-bottom: 1px solid var(--linea); }
+.descargas li:last-of-type { border-bottom: 1px solid var(--linea); }
 .curso { margin-top: 28px; padding: 32px 28px; border-radius: 16px; }
 .curso .btn-oro { margin-top: 24px; }
 @media (max-width: 767px) { .descargas.glass-panel { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } }
@@ -178,7 +198,7 @@ html.sobre-pin { cursor: pointer; }
     .recursos .btn-oro { width: auto; padding: 8px 16px; font-size: 14px; font-weight: 400; line-height: 20px; }
     .descargas, .curso { margin-top: 24px; padding: 32px; border-radius: 24px; }
     .descargas li { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 24px 0 16px; border-top: 0; border-bottom: 1px solid rgba(255, 255, 255, .05); }
-    .descargas li:first-child { padding-top: 0; } .descargas li:last-child { padding-bottom: 0; border-bottom: 0; }
+    .descargas li:first-child { padding-top: 0; } .descargas li:last-of-type { padding-bottom: 0; border-bottom: 0; }
     #cursos { display: flex; flex-direction: column; }
     .curso { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; border-color: rgba(51, 207, 255, .1); }
     .recursos .curso h3 { font-size: 24px; line-height: 32px; margin-bottom: 8px; }
@@ -297,7 +317,7 @@ html.sobre-pin { cursor: pointer; }
     .caja, .caja-ancha { padding-left: 20px; padding-right: 20px; }
     .btn-grande, .parada .btn-oro { width: 100%; }
     .portada .btn-oro { max-width: 420px; }
-    .ficha { width: auto; max-width: none; margin: 0 14px; padding: 34px 22px 22px; }
+    .ficha { width: auto; max-width: none; margin: 0 14px; padding: 24px 22px 22px; }
     .ficha h2 { font-size: clamp(25px, 6.9vw, 28.5px); line-height: 1.17; }
     .ficha-texto { margin: 12px 0 20px; font-size: 16.5px; line-height: 1.5; }
     .lugar { margin-bottom: 6px; }
@@ -321,7 +341,7 @@ html.sobre-pin { cursor: pointer; }
 /* Pantallas bajas (teléfono acostado): la ficha completa tiene que caber */
 @media (max-height: 540px) and (min-aspect-ratio: 9/10) {
     .fija { padding-bottom: 82px; }
-    .ficha { width: 460px; margin-left: 20px; padding: 22px 22px 14px; }
+    .ficha { width: 460px; margin-left: 20px; padding: 16px 22px 14px; }
     .ficha .lugar { display: none; }
     .ficha h2 { font-size: 23px; }
     .ficha-texto { margin: 6px 0 10px; font-size: 15px; line-height: 1.4; }
@@ -331,7 +351,7 @@ html.sobre-pin { cursor: pointer; }
     .portada-texto { margin: 12px 0 16px; font-size: 16px; }
 }
 @media (max-height: 690px) and (max-aspect-ratio: 9/10) {
-    .ficha { padding: 28px 20px 18px; }
+    .ficha { padding: 18px 20px; }
     .ficha h2 { font-size: 24px; }
     .ficha-texto { margin: 8px 0 14px; font-size: 16px; line-height: 1.42; }
 }

@@ -2,7 +2,7 @@
    Qué voz le toca a cada parada se elige en _data/guia.yml ("voces").
    Este archivo y el audio se bajan recién cuando el visitante enciende el sonido (botón de la cabecera, ver qori.js).
    No cambia nada del sitio: solo mira lo que pasa en la página (se abre una tarjeta, arranca la cámara, habla QoriBot) y lo acompaña. */
-const VOLUMEN = { musica: .25, pin: .45, card: .4, region: .35, qoribot: .4, shimmer: .35 };
+const VOLUMEN = { musica: .25, pin: .22, card: .4, region: .35, qoribot: .4, shimmer: .35 };
 const ESPERA = { pin: .25, card: .15, region: 1.5, shimmer: 1, qoribot: .4 };      // segundos mínimos entre dos iguales
 const LAZO = [.25, 77.05];      // la música da la vuelta entre estos segundos; el archivo trae un poco más a cada lado para que no se note
 
@@ -65,12 +65,20 @@ function arma() {
 function mira() {
   const raiz = document.documentElement, $ = q => [...document.querySelectorAll(q)];
 
-  /* Tarjetas de los pines: abrir desde un pin suena distinto que las flechas y el cierre. */
-  let carta = '', flecha = false;
+  /* Todo lo que se abre y se cierra hace el mismo clic suave: la tarjeta de una ciudad, el menú y el Panorama. */
+  let carta = '';
   const titulo = () => raiz.classList.contains('carta-abierta') ? document.getElementById('carta-titulo').textContent : '';
-  const tarjeta = () => { const c = titulo(); if (c === carta) return; carta = c; toca(c && !flecha ? 'pin' : 'card'); };
+  const tarjeta = () => { const c = titulo(); if (c === carta) return; carta = c; toca('card'); };
   carta = titulo();
-  document.addEventListener('click', e => { flecha = !!e.target.closest('.carta-antes, .carta-sigue'); setTimeout(() => { tarjeta(); flecha = false; }); }, true);
+  const menu = document.getElementById('mobile-nav'), abre = new MutationObserver(() => toca('card'));      // si uno se abre y otro se cierra a la vez, es un solo clic
+  [menu, ...$('.accordion-header')].forEach(e => e && abre.observe(e, { attributes: true, attributeFilter: ['class'] }));
+
+  /* Los botones principales de las secciones del medio: la campanita dorada, bajita. Los de WhatsApp y los formularios, en silencio. */
+  document.addEventListener('click', e => {
+    setTimeout(tarjeta); const b = e.target.closest('a, button'); if (!b || /wa\.me|whatsapp/i.test(b.href || '')) return;
+    if (b.matches('.medio .qm-btn, .recursos .btn-oro')) toca('pin');
+    else if (b.matches('.menu a') && !menu.classList.contains('open')) toca('card');      // en computadora el menú siempre está abierto: suena al elegir
+  }, true);
 
   /* Viaje: suena en el mismo cuadro en que la cámara arranca hacia otra región (inicio.js avisa por dónde va, de 0 = portada a 3 = Selva).
      Una sola vez por cambio: arrepentirse y volver no lo repite. Con imágenes fijas, suena cuando cambia la imagen. */
@@ -115,7 +123,7 @@ function mira() {
     const c = e.target.closest && e.target.closest('.lingote'); if (c && c !== sobre && !quieto) toca('shimmer'); sobre = c;
   }, { passive: true });
   $('.lingote').forEach(c => {
-    c.addEventListener('click', () => { if (dedo) toca('shimmer'); });
+    c.addEventListener('click', e => { if (dedo && !e.target.closest('a')) toca('shimmer'); });      // su botón de WhatsApp, en silencio
     c.addEventListener('focusin', e => { if (!c.contains(e.relatedTarget) && e.target.matches(':focus-visible')) toca('shimmer'); });
   });
 }
