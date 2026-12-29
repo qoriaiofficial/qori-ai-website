@@ -135,6 +135,13 @@
     else window.addEventListener('load', function () { setTimeout(prepara, 200); });
     document.addEventListener('click', function (e) { if (e.target.closest('a[href*="#"]')) { prepara(true); resuelto(); } }, true);
 
+    /* ---------- Brillo de los lingotes y curvas vivas del cierre: solo a la vista; con la pestaña oculta, en pausa ---------- */
+    if (window.IntersectionObserver && !quieto && !ahorro) {
+        var ojo = new IntersectionObserver(function (l) { l.forEach(function (e) { e.target.classList.toggle('anda', e.isIntersecting); }); });
+        $('.lingotes, .cierre').forEach(function (e) { ojo.observe(e); });
+        document.addEventListener('visibilitychange', function () { document.documentElement.classList.toggle('oculta', document.hidden); });
+    }
+
     /* ---------- Mapa 3D ---------- */
     var tarjeta = document.getElementById('qoribot');      // su sección espera a saber si él llega en 3D: así su foto no se descarga en vano
     function resuelto() { if (tarjeta) tarjeta.classList.add('lista'); }
@@ -163,7 +170,7 @@
     if (apto()) { porPreparar = porPreparar.filter(function (x) { return x !== tarjeta; }); document.addEventListener('qoribot', resuelto); }
     if (apto()) cuandoLibre(function () {
         if (!hayGrafica()) return resuelto();
-        import('/assets/js/mapa-3d.js?v=7').then(function (m) {
+        import('/assets/js/mapa-3d.js?v=8').then(function (m) {
             crearRotulo = m.crearRotulo;
             return m.crearMapa({ canvas: lienzo, permitirSoftware: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
         }).then(function (m) {

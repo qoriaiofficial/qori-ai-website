@@ -47,7 +47,7 @@ const ENCUADRE = { escritorio: [[0.69, 0.51], [0.71, 0.56], [0.77, 0.55], [0.79,
 
 /* Cielo alto, horizonte (también es la bruma de lejos), cuánta bruma, y neblina baja de selva. */
 const AMBIENTE = [
-  { alto: '#050505', horizonte: '#0E0A06', tinte: '#FFFFFF', bruma: 0, niebla: 0 },
+  { alto: '#050505', horizonte: '#060605', tinte: '#FFFFFF', bruma: 0, niebla: 0 },
   { alto: '#5E8FA8', horizonte: '#F4B887', tinte: '#FFF4E2', bruma: 1, niebla: 0 },
   { alto: '#3E84BA', horizonte: '#BFDBE9', tinte: '#FFFFFF', bruma: 1, niebla: 0 },
   { alto: '#5E8F7E', horizonte: '#D3DFCB', tinte: '#D6E6CE', bruma: .85, niebla: .8 }
@@ -70,10 +70,10 @@ const TERRENO_F = /* glsl */`
   float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
     return mix(mix(azar(i), azar(i + vec2(1, 0)), f.x), mix(azar(i + vec2(0, 1)), azar(i + vec2(1, 1)), f.x), f.y); }
   float nubes(vec2 p){ return ruido(p) * .55 + ruido(p * 2.1 + 7.) * .28 + ruido(p * 4.3 + 19.) * .17; }
-  const vec3 NOCHE = vec3(.055, .039, .024);
-  vec3 oro(float l){                                                // relieve fundido en oro cálido, sin brillo de neón
-    vec3 c = mix(vec3(.055,.034,.014), vec3(.36,.215,.065), smoothstep(.05, .34, l));
-    c = mix(c, vec3(.80,.565,.215), smoothstep(.28, .62, l)); return mix(c, vec3(1.,.90,.68), smoothstep(.60, .98, l)); }
+  const vec3 NOCHE = vec3(.024, .022, .019);
+  vec3 oro(float t){                                                // metal: bronce hondo en la sombra, oro limpio en la luz y un filo casi blanco en las cumbres
+    vec3 c = mix(vec3(.050, .031, .008), vec3(.40, .270, .062), smoothstep(.0, .34, t));
+    c = mix(c, vec3(.78, .580, .165), smoothstep(.26, .56, t)); c = mix(c, vec3(.957, .800, .335), smoothstep(.50, .80, t)); return mix(c, vec3(1., .955, .77), smoothstep(.80, 1.12, t)); }
   void main(){
     vec2 u = clamp(vU, 0., 1.);
     vec3 nat = texture2D(uTerreno, u).rgb, m = texture2D(uMascara, u).rgb; float fr = texture2D(uFrontera, u).r;
@@ -87,14 +87,18 @@ const TERRENO_F = /* glsl */`
     float r = distance(vW.xz, uOrigen.xz) / 17. + (ruido(vW.xz * .8) - .5) * .10;
     float n = smoothstep(r - .08, r + .14, uNatural * 1.5 - .10); n = max(n, smoothstep(.86, 1., uNatural));
     float cerca = 1. - clamp((.5 - fr) * 2., 0., 1.);
-    vec3 dorado = mix(NOCHE + vec3(.20, .125, .045) * pow(cerca, 6.) * (.45 + l), oro(l), dentro);      // afuera, solo un resplandor cálido
+    // Portada en negro y oro. El tono sale del relieve (lo que cada punto se aparta de su entorno), no del color del suelo: así brillan las crestas y no los desiertos.
+    float alt = texture2D(uAlturas, u).r, entorno = dot(texture2D(uTerreno, u, 4.5).rgb, vec3(.30, .58, .12)); vec2 lej = (vW.xz - vec2(.1, .25)) / vec2(8.5, 11.);
+    float monte = smoothstep(.22, .55, alt), brillo = dot(vW.xz, vec2(.60, .80)) + 3.6;
+    float metal = .435 + (l - entorno) * mix(1.15, 1.8, monte) + monte * .075 + .085 * exp(-brillo * brillo * .07) - dot(vW.xz, vec2(.004, .004));      // y un reflejo ancho, como en una plancha de metal
+    vec3 dorado = mix(NOCHE + vec3(.100, .072, .022) * exp(-dot(lej, lej) * 2.4) + vec3(.66, .47, .13) * pow(cerca, 9.), oro(metal), dentro);      // detrás del mapa, una luz cálida y suave
     nat *= uTinte; vec3 fuera = mix(vec3(l), nat, .84) * .90;
     vec3 c = mix(dorado, mix(fuera, nat, max(dentro, step(.5, agua) * .85)), n);
     // Curvas de nivel: muy finas y tenues
-    float h = texture2D(uAlturas, u).r; h = h * h * 13.; float w = fwidth(h), q = abs(fract(h - .5) - .5) / max(w, 1e-4);
+    float h = alt * alt * 13.; float w = fwidth(h), q = abs(fract(h - .5) - .5) / max(w, 1e-4);
     c += vec3(1., .86, .58) * (1. - smoothstep(.0, 1.1, q)) * (1. - smoothstep(.10, .45, w)) * dentro * mix(.13, .07, n) * step(.35, h);
     // Frontera: una línea dorada fina
-    c = mix(c, vec3(.97, .80, .46), (1. - smoothstep(fb * .6, fb * 1.8, abs(fr - .5))) * mix(.55, .28, n) * (1. - ext));
+    c = mix(c, mix(vec3(1., .885, .53), vec3(.97, .80, .46), n), (1. - smoothstep(fb * .6, fb * mix(1.5, 1.8, n), abs(fr - .5))) * mix(.95, .28, n) * (1. - ext));
     // Neblina baja sobre la selva
     float nb = smoothstep(.40, .78, nubes(vW.xz * 1.15 + vec2(uT * .012, uT * .005))) * m.b * uNiebla;
     c = mix(c, vec3(.87, .92, .86), nb * .62);
@@ -118,14 +122,15 @@ const PIN_V = /* glsl */`
     vP = vec2(aEsq.x * .62, aEsq.y * .72 + .5); gl_Position = c + vec4(vP * h * 2. / uPant * c.w, 0., 0.);
   }`;
 const PIN_F = /* glsl */`
-  varying vec2 vP; varying float vA, vSel;
+  varying vec2 vP; varying float vA, vSel; uniform float uNatural;
   float gota(vec2 p){ const float r1 = .035, r2 = .30, h = .665; p.x = abs(p.x); float b = (r1 - r2) / h, a = sqrt(1. - b * b), k = dot(p, vec2(-b, a));      // punta abajo, cabeza redonda arriba
     return k < 0. ? length(p) - r1 : k > a * h ? length(p - vec2(0., h)) - r2 : dot(p, vec2(a, b)) - r1; }
   void main(){
     float d = gota(vP), w = fwidth(d), borde = max(.055, w * 1.15);
-    vec3 oro = mix(vec3(.80,.56,.13), vec3(1.,.90,.58), smoothstep(.25, 1., vP.y - vP.x * .5)); oro = mix(oro, vec3(1.,.97,.86), vSel * .75);
+    vec3 oro = mix(mix(vec3(.957,.78,.24), vec3(.80,.56,.13), uNatural), mix(vec3(1.,.95,.70), vec3(1.,.90,.58), uNatural), smoothstep(.25, 1., vP.y - vP.x * .5));      // en la portada, el oro limpio del logo
+    oro = mix(oro, vec3(1.,.97,.86), vSel * .75);
     float ojo = 1. - smoothstep(-w * .7, w * .7, length(vP - vec2(0., .665)) - .115);
-    vec3 c = mix(oro, vec3(.13,.08,.02), max(smoothstep(-w * .7, w * .7, d), ojo * .92));
+    vec3 c = mix(oro, mix(vec3(.03,.022,.01), vec3(.13,.08,.02), uNatural), max(smoothstep(-w * .7, w * .7, d), ojo * .92));
     float a = 1. - smoothstep(borde - w * .7, borde + w * .7, d), sombra = .42 * (1. - smoothstep(.0, .24, length(vP * vec2(1., 2.1))));
     gl_FragColor = vec4(mix(vec3(.05,.03,.01), c, a), max(a, sombra) * vA);
   }`;

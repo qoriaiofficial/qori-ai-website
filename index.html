@@ -19,8 +19,8 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 <div id="recorrido" class="recorrido">
     <div class="escena" id="escena">
         <picture class="capa" data-foto="0">
-            <source srcset="/assets/img/mapa-movil.webp?v=2" media="(max-aspect-ratio: 9/10)" width="780" height="1688">
-            <img src="/assets/img/mapa-escritorio.webp?v=2" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+            <source srcset="/assets/img/mapa-movil.webp?v=3" media="(max-aspect-ratio: 9/10)" width="780" height="1688">
+            <img src="/assets/img/mapa-escritorio.webp?v=3" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
         </picture>
         <canvas id="mapa" aria-hidden="true"></canvas>
         <!-- Paisaje de cada región: aparece completo, sin recortar, al llegar y se funde con el terreno. -->
@@ -379,18 +379,21 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
                 <p class="precio">desde <strong>S/ 1,000</strong> al mes</p>
                 <p class="lingote-que">12 videos y 4 carruseles al mes, calendario de publicación y reporte mensual. Tu primera entrega llega 7&nbsp;días después de tu pago.</p>
                 <a href="{{ wa }}Lanzamiento%20QORI" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Lanzamiento QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
+                <i class="halo"></i><i class="brillo"><b><u></u></b></i>
             </article>
             <article class="lingote" style="--curvas: url('/assets/img/curvas-sierra.svg')">
                 <h3>Web QORI</h3>
                 <p class="precio">desde <strong class="junto">S/ 2,200</strong>, pago&nbsp;único</p>
                 <p class="lingote-que">Web de hasta 5 páginas para tu negocio.</p>
                 <a href="{{ wa }}Web%20QORI" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Web QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
+                <i class="halo"></i><i class="brillo"><b><u></u></b></i>
             </article>
             <article class="lingote" style="--curvas: url('/assets/img/curvas-selva.svg')">
                 <h3>Gestión de marketing</h3>
                 <p class="precio">desde <strong>S/ 2,500</strong> al mes</p>
                 <p class="lingote-que">Te contamos qué incluye para tu negocio por WhatsApp.</p>
                 <a href="{{ wa }}Gesti%C3%B3n%20de%20marketing" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Gestión de marketing">{% include ico-wa.html %}Cotizar por WhatsApp</a>
+                <i class="halo"></i><i class="brillo"><b><u></u></b></i>
             </article>
         </div>
         <p class="lingotes-nota">El precio final depende de tu negocio: te cotizamos por WhatsApp.</p>
@@ -425,6 +428,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 
 <!-- ============ CIERRE ============ -->
 <section id="cierre" class="cierre" aria-labelledby="t-cierre">
+    <div class="curvas" aria-hidden="true"><i><s><b><u></u></b></s></i></div>
     <div class="caja-ancha">
         {% if page.guia %}<div class="cierre-guia">{% assign v = site.data.guia.vistas | first %}<div class="guia-cuerpo"><img class="guia-vista" src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="QoriBot, el guía de QORI AI" width="{{ v.ancho }}" height="{{ v.alto }}" loading="lazy" decoding="async"></div>{% include globo.html frases=site.data.guia.cierre %}</div>{% endif %}
         <picture><source srcset="/assets/img/logo-qori-ia-350.webp" media="(max-width: 767px)"><img src="/assets/img/logo-qori-ia-525.webp" alt="QORI AI" width="525" height="240" loading="lazy" decoding="async" class="cierre-logo logo-blend"></picture>

@@ -69,7 +69,7 @@ html.viaje #costa { --viaje: 80; }
 /* Nombres de las tres regiones: solo con el mapa 3D en marcha */
 .pines { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
 .escena.viva .pines { opacity: 1; }
-.pines span { position: absolute; left: 0; top: 0; padding: 5px 12px; border-radius: 999px; background: rgba(12, 10, 6, .72); color: #FFF3D6; font-size: 14px; font-weight: 600; white-space: nowrap; translate: -50% -100%; will-change: transform, opacity; }
+.pines span { position: absolute; left: 0; top: 0; padding: 5px 12px; border-radius: 999px; background: rgba(5, 5, 5, .82); box-shadow: inset 0 0 0 1px rgba(244, 211, 94, .5); color: var(--oro-luz); font-size: 14px; font-weight: 600; white-space: nowrap; translate: -50% -100%; will-change: transform, opacity; }
 /* Nombre del lugar elegido (assets/js/ciudades.js) */
 .ciudad { position: absolute; left: 0; top: 0; z-index: 3; padding: 7px 13px; border-radius: 10px; background: #FBF3E2; color: #1A1204; font-size: 15px; font-weight: 600; line-height: 1.4; white-space: nowrap; pointer-events: none; box-shadow: 0 6px 20px rgba(10, 8, 4, .45); }
 .ciudad[hidden] { display: none; }
@@ -185,12 +185,40 @@ html.sobre-pin { cursor: pointer; }
 /* Servicios: lingotes de oro con el relieve de su región grabado */
 .lingotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 4vw, 56px); }
 .lingote {
-    position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start;
+    position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start;
     padding: 34px 30px 30px; border-radius: 10px; color: #1A1204;
     background: linear-gradient(158deg, #FBE7A1 0%, #EAC65A 30%, #D4AF37 62%, #BC8F27 100%);
     box-shadow: inset 0 1px 0 rgba(255, 250, 225, .9), inset 0 -2px 0 rgba(90, 62, 8, .45);
 }
-.lingote::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--curvas) center / cover no-repeat; opacity: .22; }
+.lingote::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #2A1B02; opacity: .22; }
+.lingote::before, .brillo u { -webkit-mask: var(--curvas) center / cover no-repeat; mask: var(--curvas) center / cover no-repeat; }      /* las curvas, siempre como máscara: un solo archivo, una sola descarga */
+/* Resplandor que respira (::after) y otro más fuerte al pasar por encima (.halo). Brillo: una franja de luz (b) cruza la tarjeta;
+   dentro, las curvas de nivel (u) se mueven al revés, así quedan quietas en su sitio y solo destellan donde pasa la luz.
+   Todo es transform y opacity. La clase .anda la pone inicio.js cuando el grupo está a la vista: un solo reloj, así brillan una tras otra. */
+.lingote::after, .halo, .brillo { content: ''; position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none; }
+.lingote::after { box-shadow: 0 0 30px 1px rgba(244, 211, 94, .34), 0 14px 50px -12px rgba(212, 175, 55, .55); opacity: .55; }
+.halo { box-shadow: 0 0 46px 5px rgba(244, 211, 94, .46), 0 24px 66px -14px rgba(244, 211, 94, .6); opacity: 0; transition: opacity .4s ease; }
+.brillo { z-index: -1; overflow: hidden; }
+.brillo b, .brillo u { position: absolute; left: 0; top: 0; height: 100%; }
+.brillo b { width: 55%; transform: translateX(-160%) skewX(-18deg); background: rgba(255, 247, 208, .62); -webkit-mask: linear-gradient(90deg, #0000, #000 42% 58%, #0000); mask: linear-gradient(90deg, #0000, #000 42% 58%, #0000); }
+.brillo u { width: 181.82%; transform-origin: 27.5% 50%; transform: skewX(18deg) translateX(88%); background: #FFFFFF; }
+.anda .lingote::after { animation: respira 3.4s ease-in-out infinite alternate; }
+.anda .brillo b { animation: pasa 6s ease-in-out var(--turno, 0s) infinite backwards; }
+.anda .brillo u { animation: queda 6s ease-in-out var(--turno, 0s) infinite backwards; }
+.lingote:nth-child(2) { --turno: 1.6s; } .lingote:nth-child(3) { --turno: 3.2s; }
+@keyframes respira { from { opacity: .4; } to { opacity: 1; } }
+@keyframes pasa { 0% { transform: translateX(-160%) skewX(-18deg); } 25%, 100% { transform: translateX(245%) skewX(-18deg); } }
+@keyframes queda { 0% { transform: skewX(18deg) translateX(88%); } 25%, 100% { transform: skewX(18deg) translateX(-134.75%); } }
+@keyframes pasa2 { from { transform: translateX(-160%) skewX(-18deg); } to { transform: translateX(245%) skewX(-18deg); } }
+@keyframes queda2 { from { transform: skewX(18deg) translateX(88%); } to { transform: skewX(18deg) translateX(-134.75%); } }
+@media (prefers-reduced-motion: no-preference) {
+    .lingote { transition: transform .4s ease; }
+    .anda .lingote:is(:hover, :focus-within) { transform: translateY(-6px); }
+    .anda .lingote:is(:hover, :focus-within) .halo { opacity: 1; }
+    .anda .lingote:is(:hover, :focus-within) .brillo b { animation: pasa 6s ease-in-out var(--turno, 0s) infinite backwards, pasa2 1.1s ease-in-out both; }
+    .anda .lingote:is(:hover, :focus-within) .brillo u { animation: queda 6s ease-in-out var(--turno, 0s) infinite backwards, queda2 1.1s ease-in-out both; }
+}
+.oculta .anda :is(i, s, b, u), .oculta .anda :is(s, .lingote)::after { animation-play-state: paused !important; }
 .lingote h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(27px, 2.3vw, 32px); line-height: 1.12; letter-spacing: -.012em; }
 .lingote-que { margin-bottom: 28px; font-size: 16.5px; line-height: 1.5; }
 .lingote .precio { color: #1A1204; font-weight: 500; margin: 18px 0; padding-bottom: 18px; width: 100%; border-bottom: 1px solid rgba(26, 18, 4, .35); }
@@ -222,7 +250,26 @@ html.sobre-pin { cursor: pointer; }
 
 /* Cierre */
 .cierre { position: relative; isolation: isolate; overflow: hidden; background: var(--negro); padding: clamp(110px, 14vw, 200px) 0; text-align: center; }
-.cierre::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('/assets/img/curvas-cierre.svg') center / cover no-repeat; opacity: .5; -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.15) 20%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.15) 20%, #000 60%, transparent 100%); }
+/* Fondo vivo: el mapa de curvas deriva en un óvalo muy lento (28 s, sin corte) y una luz cruza las líneas. Misma técnica del lingote. */
+.curvas, .curvas :is(i, s) { position: absolute; inset: 0; }
+.curvas i { inset: -8%; }
+.curvas s::before, .curvas s::after { content: ''; position: absolute; inset: 0; background: #D4AF37; opacity: .5; }
+.curvas s::after { background: radial-gradient(circle at 17% 34%, #FFEFB5, #0000 13%), radial-gradient(circle at 84% 62%, #FFEFB5, #0000 15%), radial-gradient(circle at 70% 16%, #FFEFB5, #0000 9%); opacity: 0; }
+.curvas b, .curvas u { position: absolute; left: 0; top: 0; height: 100%; }
+.curvas b { width: 60%; transform: translateX(-140%) skewX(-22deg); -webkit-mask: linear-gradient(90deg, #0000 16%, #000 42% 58%, #0000 84%); mask: linear-gradient(90deg, #0000 16%, #000 42% 58%, #0000 84%); }
+.curvas u { width: 166.67%; transform-origin: 30% 50%; transform: skewX(22deg) translateX(84%); background: #FFEBA8; }
+.curvas u, .curvas s::before, .curvas s::after { -webkit-mask: url('/assets/img/curvas-cierre.svg') center / cover no-repeat; mask: url('/assets/img/curvas-cierre.svg') center / cover no-repeat; }
+.anda .curvas i { animation: va 14s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+.anda .curvas s { animation: viene 14s cubic-bezier(.37, 0, .63, 1) -7s infinite alternate; }
+.anda .curvas s::after { animation: destella 5.5s ease-in-out infinite alternate; }
+.anda .curvas b { animation: cruza 11s ease-in-out infinite; }
+.anda .curvas u { animation: calma 11s ease-in-out infinite; }
+@keyframes va { from { transform: translateX(-3.4%); } to { transform: translateX(3.4%); } }
+@keyframes viene { from { transform: translateY(-4%); } to { transform: translateY(4%); } }
+@keyframes destella { 0%, 35% { opacity: 0; } 100% { opacity: .75; } }
+@keyframes cruza { 0% { transform: translateX(-140%) skewX(-22deg); } 80%, 100% { transform: translateX(210%) skewX(-22deg); } }
+@keyframes calma { 0% { transform: skewX(22deg) translateX(84%); } 80%, 100% { transform: skewX(22deg) translateX(-126%); } }
+.curvas { z-index: -1; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.15) 20%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.15) 20%, #000 60%, transparent 100%); }
 .cierre-logo { width: auto; height: 112px; margin: 0 auto 32px; }
 .cierre h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5.6vw, 78px); line-height: 1.08; letter-spacing: -.022em; color: #FFFFFF; font-variant-numeric: lining-nums; max-width: 15ch; margin: 0 auto 40px; text-wrap: balance; }
 
@@ -234,7 +281,7 @@ html.sobre-pin { cursor: pointer; }
 /* ===== Pantallas verticales: el mapa arriba, la ficha abajo ===== */
 @media (max-aspect-ratio: 9/10) {
     .portada { align-items: flex-end; padding: 0 0 100px; }
-    .portada .caja { padding-top: 18px; padding-bottom: 100px; margin-bottom: -100px; background: linear-gradient(to bottom, rgba(5,5,5,0), rgba(5,5,5,.86) 26px); }
+    .portada .caja { padding-top: 18px; padding-bottom: 100px; margin-bottom: -100px; background: linear-gradient(to bottom, rgba(5,5,5,0), rgba(5,5,5,.86) 18px); }
     .fija { align-items: flex-end; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
     .ficha { margin: 0 auto; }
     .postal, .postal[data-postal="3"] { width: calc(100vw - 32px); top: 46%; padding: 9px; }
@@ -249,6 +296,8 @@ html.sobre-pin { cursor: pointer; }
     .lugar { margin-bottom: 6px; }
     .portada-texto { margin: 16px 0 24px; }
     .lingote { padding: 30px 24px 26px; }
+    .lingote::after { box-shadow: 0 0 22px 0 rgba(244, 211, 94, .34); }      /* más liviano en teléfono */
+    .curvas s::after { display: none; }
     .lingote .precio { font-size: 16px; }
     .lingote .precio strong { font-size: 2.1em; }
     .oro .oro-btn, .banda .oro-btn { flex: 1 1 100%; }
@@ -271,6 +320,7 @@ html.sobre-pin { cursor: pointer; }
     .ficha-texto { margin: 6px 0 10px; font-size: 15px; line-height: 1.4; }
     .parada .ficha .btn-oro { width: auto; padding: 10px 20px; font-size: 15px; }
     .portada h1 { font-size: 36px; }
+    .portada h1, .portada-texto { width: fit-content; border-radius: 9px; background: rgba(5, 5, 5, .8); box-shadow: 0 0 9px 7px rgba(5, 5, 5, .8); }      /* aquí el título pisa el mapa: sombra suave para que se lea */
     .portada-texto { margin: 12px 0 16px; font-size: 16px; }
 }
 @media (max-height: 690px) and (max-aspect-ratio: 9/10) {
