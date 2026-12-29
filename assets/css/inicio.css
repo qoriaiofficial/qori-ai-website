@@ -36,7 +36,7 @@
 
 .portada { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--nav-alto) + 24px) 0 48px; }
 .portada .caja > h1 { max-width: 640px; }
-.portada h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 5.5vw, 78px); line-height: 1.06; letter-spacing: -.022em; text-wrap: balance; }
+.portada h1 { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: clamp(38px, 4.9vw, 70px); line-height: 1.06; letter-spacing: -.01em; text-wrap: balance; }
 .portada h1 em { color: var(--oro-luz); }
 .portada-texto { margin: 26px 0 34px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #EDE6D6; }
 .portada .portada-texto { max-width: 440px; }
@@ -65,10 +65,10 @@ html.viaje #costa { --viaje: 80; }
       conic-gradient(from 45deg at 50% 50%, var(--b) 0 25%, transparent 0 50%, var(--b) 0 75%, transparent 0) 0 0 / 14px 14px,
       linear-gradient(90deg, var(--a) 0 50%, var(--c) 50% 100%) 0 0 / 56px 14px; }
 .lugar { font-size: 17px; font-weight: 600; color: var(--acento); margin-bottom: 10px; }
-.ficha h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 2.9vw, 40px); line-height: 1.14; letter-spacing: -.016em; color: #FFFFFF; text-wrap: balance; }
+.ficha h2 { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: clamp(32px, 2.9vw, 40px); line-height: 1.14; letter-spacing: -.01em; color: #FFFFFF; text-wrap: balance; }
 .ficha-texto { margin: 18px 0 28px; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; color: #F0EBDD; }
 .precio { font-size: 17px; color: #DDD8CC; }
-.precio strong { font-family: var(--serif); font-variant-numeric: lining-nums; font-weight: 400; font-size: 2.6em; line-height: 1; letter-spacing: -.01em; color: var(--oro-luz); margin: 0 .1em; white-space: nowrap; }
+.precio strong { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: 2.6em; line-height: 1; letter-spacing: -.01em; color: var(--oro-luz); margin: 0 .1em; white-space: nowrap; }
 
 /* Nombres de las tres regiones: solo con el mapa 3D en marcha */
 .pines { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
@@ -96,7 +96,7 @@ html.sobre-pin { cursor: pointer; }
 .carta-barra button:hover { background: rgba(244, 211, 94, .14); }
 .carta-barra svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .carta-region { font-size: 16px; font-weight: 600; color: var(--oro-luz); }
-.carta-pin h2 { margin-top: 12px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.16; letter-spacing: -.012em; text-wrap: balance; }
+.carta-pin h2 { margin-top: 12px; font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: 30px; line-height: 1.16; letter-spacing: -.01em; text-wrap: balance; }
 .carta-pieza { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--linea); font-size: 18px; font-weight: 600; line-height: 1.35; }
 .carta-fecha { margin-top: 4px; font-size: 14.5px; color: var(--texto-2); }
 .carta-rotulo { margin-top: 16px; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--oro-luz); }
@@ -128,7 +128,7 @@ html.sobre-pin { cursor: pointer; }
 .banda { position: relative; background: #14100A; border-top: 1px solid rgba(212, 175, 55, .6); border-bottom: 1px solid rgba(212, 175, 55, .6); padding: 26px 0; }
 .banda .caja-ancha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 20px 40px; align-items: center; }
 .banda p:not(.oro-msg) { font-size: 17px; line-height: 1.5; color: #DDD8CC; }
-.banda b { font-family: var(--serif); font-weight: 500; font-size: 1.15em; color: var(--oro-luz); }
+.banda b { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: 1.15em; color: var(--oro-luz); }
 
 /* ===== El medio: mismas tarjetas de la portada anterior, alineadas con el resto de la página ===== */
 .medio { position: relative; }
@@ -159,7 +159,7 @@ html.sobre-pin { cursor: pointer; }
 /* Recursos gratuitos y cursos. Teléfono: texto grande y botones a todo el ancho. */
 .recursos { padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
 .recursos .titulo { font-size: clamp(34px, 3.6vw, 50px); }
-.recursos h3 { font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.2; color: #FFFFFF; }
+.recursos h3 { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: 25px; line-height: 1.2; color: #FFFFFF; }
 .recursos p { margin-top: 8px; font-size: 16.5px; line-height: 1.55; color: #DDD8CC; }
 .recursos .btn-oro { width: 100%; padding: 14px 22px; font-size: 15.5px; white-space: nowrap; }
 .descargas { margin-top: 28px; }
@@ -184,7 +184,7 @@ html.sobre-pin { cursor: pointer; }
     .recursos .curso .btn-oro { margin-top: 24px; padding: 12px 24px; font-weight: 600; }
 }
 
-.titulo { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.018em; color: #FFFFFF; text-wrap: balance; }
+.titulo { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -.01em; color: #FFFFFF; text-wrap: balance; }
 
 /* Servicios: lingotes de oro con el relieve de su región grabado */
 .lingotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 4vw, 56px); }
@@ -223,7 +223,7 @@ html.sobre-pin { cursor: pointer; }
     .anda .lingote:is(:hover, :focus-within) .brillo u { animation: queda 6s ease-in-out var(--turno, 0s) infinite backwards, queda2 1.1s ease-in-out both; }
 }
 .oculta .anda :is(b, u), .oculta .anda .lingote::after { animation-play-state: paused !important; }
-.lingote h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(27px, 2.3vw, 32px); line-height: 1.12; letter-spacing: -.012em; }
+.lingote h3 { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: clamp(27px, 2.3vw, 32px); line-height: 1.12; letter-spacing: -.01em; }
 .lingote-que { margin-bottom: 28px; font-size: 16.5px; line-height: 1.5; }
 .lingote .precio { color: #1A1204; font-weight: 500; margin: 18px 0; padding-bottom: 18px; width: 100%; border-bottom: 1px solid rgba(26, 18, 4, .35); }
 .lingote .precio strong { color: #120C02; font-size: 2.3em; }
@@ -233,7 +233,7 @@ html.sobre-pin { cursor: pointer; }
 .membresias a { display: inline-block; padding: 6px 0; color: var(--texto-2); }
 .membresias span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(212, 175, 55, .6); white-space: nowrap; }
 .membresias a:hover { color: #FFFFFF; }
-.btn-negro { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: auto; padding: 16px 20px; border-radius: 999px; background: #0B0904; color: var(--oro-luz); font-size: 15.5px; font-weight: 650; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
+.btn-negro { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: auto; padding: 16px 20px; border-radius: 999px; background: #0B0904; color: var(--oro-luz); font-size: 15.5px; font-weight: 700; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
 .btn-negro:hover { background: #FFFFFF; color: #0B0904; }
 .btn-negro:focus-visible { outline: 3px solid #0B0904; outline-offset: 3px; }
 
@@ -244,7 +244,7 @@ html.sobre-pin { cursor: pointer; }
 .oro .oro-form, .banda .oro-form { display: flex; flex-flow: row wrap; gap: 12px; }
 .oro .sr-only, .banda .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .oro .oro-input, .banda .oro-input { flex: 1 1 240px; min-width: 0; padding: 16px 22px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; font-size: 16px; line-height: 1.5; }
-.oro .oro-btn, .banda .oro-btn { line-height: 1.5; padding: 16px 28px; border-radius: 999px; font-size: 16px; font-weight: 650; transition: background-color .2s ease; }
+.oro .oro-btn, .banda .oro-btn { line-height: 1.5; padding: 16px 28px; border-radius: 999px; font-size: 16px; font-weight: 700; transition: background-color .2s ease; }
 .oro .oro-input:focus-visible, .banda .oro-input:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 2px; }
 .oro .oro-btn:focus-visible, .banda .oro-btn:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 4px; }
 .oro .oro-msg, .banda .oro-msg { flex-basis: 100%; font-size: 15px; }
@@ -267,7 +267,7 @@ html.sobre-pin { cursor: pointer; }
 @keyframes dub { 0%, 22% { transform: scale(1.6); opacity: 0; animation-timing-function: cubic-bezier(.4, .3, .6, 1); } 32% { opacity: .8; } 58% { opacity: .75; } 73%, 100% { transform: scale(.36); opacity: 0; } }
 .curvas { z-index: -1; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.15) 20%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.15) 20%, #000 60%, transparent 100%); }
 .cierre-logo { width: auto; height: 112px; margin: 0 auto 32px; }
-.cierre h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5.6vw, 78px); line-height: 1.08; letter-spacing: -.022em; color: #FFFFFF; font-variant-numeric: lining-nums; max-width: 15ch; margin: 0 auto 40px; text-wrap: balance; }
+.cierre h2 { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: clamp(38px, 5.6vw, 78px); line-height: 1.08; letter-spacing: -.01em; color: #FFFFFF; font-variant-numeric: lining-nums; max-width: 15ch; margin: 0 auto 40px; text-wrap: balance; }
 /* En computadora y tableta, las medidas siguen al alto de la pantalla: logo, título, botón y QoriBot caben siempre, con aire parejo */
 @media (min-width: 768px) {
     .cierre { padding: clamp(20px, 4vh, 48px) 0; }

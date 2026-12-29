@@ -10,7 +10,7 @@
 .con-3d .guia-vista, .con-3d::before, .cierre-guia:has(.con-3d)::before { visibility: hidden; }
 
 .globo { position: absolute; z-index: 2; left: calc(max(24px, (100vw - 1180px) / 2 + 24px) + 534px); bottom: calc(var(--suelo) + clamp(150px, 14.5vw, 210px) * var(--alto-guia, 1.45) + 20px); max-width: 300px; padding: 14px 18px; border-radius: 18px;
-    background: #FFF8EA; color: #221A0C; font-size: 17px; font-weight: 550; line-height: 1.4; box-shadow: 0 12px 30px -10px rgba(10, 8, 4, .5); opacity: 0; transform: translateY(8px) scale(.97); transform-origin: 40px 100%; transition: opacity .22s ease, transform .22s ease; pointer-events: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    background: #FFF8EA; color: #221A0C; font-size: 17px; font-weight: 600; line-height: 1.4; box-shadow: 0 12px 30px -10px rgba(10, 8, 4, .5); opacity: 0; transform: translateY(8px) scale(.97); transform-origin: 40px 100%; transition: opacity .22s ease, transform .22s ease; pointer-events: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .globo::after { content: ''; position: absolute; left: 44px; top: 100%; width: 20px; height: 14px; background: inherit; clip-path: polygon(0 0, 100% 0, 30% 100%); margin-top: -1px; }
 .globo.abierto { opacity: 1; transform: none; pointer-events: auto; }
 /* Las frases de una parada comparten el mismo globo, que mide siempre lo mismo: solo cambia el texto, con un fundido suave. */

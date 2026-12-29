@@ -1,7 +1,7 @@
 /* QORI AI: página /aprende/ (la portada anterior). Reglas traídas tal cual del antiguo index.html. */
 html { scroll-padding-top: 80px; }
 body { 
-    font-family: 'Inter', sans-serif; 
+    font-family: var(--letra); 
     background-color: #050505; 
     color: #FFFFFF; 
     overflow-x: hidden;
@@ -157,7 +157,7 @@ body::after {
    ======================================================== */
 .inti-scope { 
     --inti-gold: #F4D35E; 
-    font-family: 'DM Sans', sans-serif; 
+    font-family: var(--letra); 
     color: #FFFFFF; 
     background: #050505; 
     position: relative; 
@@ -202,8 +202,8 @@ body::after {
 
 .inti-scope .hero { display: flex; flex: 1; min-height: 407px; position: relative; align-items: center; padding: 30px 0 42px; }
 .inti-scope .hero-copy { position: relative; padding-bottom: 5px; }
-.inti-scope h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(58px, 5.55vw, 90px); line-height: 1.115; letter-spacing: -3px; margin: 0 0 24px; text-shadow: 0 2px 30px #12201520; }
-.inti-scope h1 em { color: var(--inti-gold); font-weight: 400; font-style: italic; }
+.inti-scope h1 { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: clamp(50px, 5.1vw, 82px); line-height: 1.115; letter-spacing: -.01em; margin: 0 0 24px; text-shadow: 0 2px 30px #12201520; }
+.inti-scope h1 em { color: var(--inti-gold); }
 .inti-scope .hero-copy > p { font-size: 13px; line-height: 1.9; color: #B8B8B8cf; letter-spacing: .1px; margin: 0 0 29px; max-width: 400px; }
 .inti-scope .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; background: #e8c58a; color: #24291f; font-size: 12px; font-weight: 650; padding: 17px 23px; border-radius: 3px; box-shadow: 0 3px 20px #00000014; transition: background .2s, transform .2s; }
 .inti-scope .primary-button:hover { background: #f5d69e; transform: translateY(-2px); }
@@ -213,7 +213,7 @@ body::after {
 .inti-scope .region-caption { position: absolute; bottom: 39px; right: 2px; width: 30%; text-shadow: 0 2px 8px #0008; }
 .inti-scope .caption-rule { display: block; width: 29px; height: 1px; background: var(--inti-gold); margin-bottom: 13px; }
 .inti-scope .region-caption > span:not(.caption-rule) { font-size: 8px; letter-spacing: 2.5px; color: #D4AF37; }
-.inti-scope .region-caption h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 22px; margin: 8px 0 12px; }
+.inti-scope .region-caption h2 { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: 22px; margin: 8px 0 12px; }
 .inti-scope .caption-dots { display: flex; gap: 6px; }
 .inti-scope .caption-dots button { width: 17px; height: 12px; padding: 5px 0; position: relative; }
 .inti-scope .caption-dots button:after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: #ffffff50; top: 5px; }
@@ -270,7 +270,7 @@ body::after {
 .qori-picker .card-top, .qori-picker .card-bottom { z-index: 2; display: flex; justify-content: space-between; align-items: center; }
 .qori-picker .card-top > span { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #F4D35E; }
 .qori-picker .card-bottom { align-items: flex-end; }
-.qori-picker .card-bottom h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; margin: 0 0 5px; line-height: 1.1; color: #FFFFFF; letter-spacing: 0; }
+.qori-picker .card-bottom h3 { font-family: var(--titulos); word-spacing: .06em; font-size: 24px; font-weight: 500; margin: 0 0 5px; line-height: 1.1; color: #FFFFFF; letter-spacing: 0; }
 .qori-picker .card-bottom > div > span { font-size: 6.5px; letter-spacing: 1.65px; color: #B8B8B8; white-space: nowrap; text-transform: uppercase; }
 .qori-picker .card-bottom > svg { color: #B8B8B8; width: 16px; height: 16px; flex-shrink: 0; transition: color .3s; }
 .qori-picker .region-card:hover .card-bottom > svg { color: #D4AF37; }
@@ -332,9 +332,9 @@ body::after {
     --co-ease: cubic-bezier(.16,1,.3,1);
 }
 #modal-checkout .modal { width: min(1040px, 100%); padding: 40px; }
-#modal-checkout .co-body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--co-white); }
+#modal-checkout .co-body { font-family: var(--letra); line-height: 1.6; color: var(--co-white); }
 #modal-checkout .co-body *, #modal-checkout .co-body *::before, #modal-checkout .co-body *::after { box-sizing: border-box; }
-#modal-checkout h1, #modal-checkout h3, #modal-checkout h4 { font-family: 'Inter', sans-serif; letter-spacing: -.02em; line-height: 1.15; margin: 0; }
+#modal-checkout h1, #modal-checkout h3, #modal-checkout h4 { font-family: var(--letra); letter-spacing: -.02em; line-height: 1.15; margin: 0; }
 #modal-checkout .gold-text {
     background: linear-gradient(135deg, var(--co-gold-bright) 0%, var(--co-gold) 50%, var(--co-gold-deep) 100%);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;
@@ -460,7 +460,7 @@ body::after {
    Portado desde checkout-site (view-priority). Mismo criterio
    que el checkout: sin selectores globales y con las
    variables :root convertidas en --pr-* sobre el contenedor.
-   Desviaciones acordadas: titular en Playfair Display,
+   Desviaciones acordadas: titular en Clash Display,
    selector de contacto a 3 columnas y sin foto de fondo.
    ======================================================== */
 #modal-priority {
@@ -482,14 +482,13 @@ body::after {
 }
 /* overflow-x recorta el resplandor .ambient sin anular el scroll vertical del modal */
 #modal-priority .modal { width: min(1100px, 100%); padding: 40px; overflow-y: auto; overflow-x: hidden; }
-#modal-priority .pr-body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--pr-white); position: relative; z-index: 1; }
+#modal-priority .pr-body { font-family: var(--letra); line-height: 1.6; color: var(--pr-white); position: relative; z-index: 1; }
 #modal-priority .pr-body *, #modal-priority .pr-body *::before, #modal-priority .pr-body *::after { box-sizing: border-box; }
-#modal-priority h2, #modal-priority h4 { font-family: 'Inter', sans-serif; letter-spacing: -.02em; line-height: 1.2; margin: 0; }
-#modal-priority h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; letter-spacing: -.01em; line-height: 1.12; margin: 0; }
+#modal-priority h2, #modal-priority h4 { font-family: var(--letra); letter-spacing: -.02em; line-height: 1.2; margin: 0; }
+#modal-priority h1 { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; letter-spacing: -.01em; line-height: 1.12; margin: 0; }
 #modal-priority .gold-text {
     background: linear-gradient(135deg, var(--pr-gold-bright) 0%, var(--pr-gold) 50%, var(--pr-gold-deep) 100%);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;
-    font-style: italic;
 }
 #modal-priority .ambient { position: absolute; pointer-events: none; border-radius: 50%; filter: blur(90px); z-index: 0; width: 460px; height: 460px; top: -120px; left: -160px; opacity: .4; background: radial-gradient(circle, rgba(212,175,55,.22), transparent 70%); }
 
@@ -593,7 +592,7 @@ body::after {
     .inti-scope .hero-footnote { font-size: 9px; }
     .inti-scope .region-caption h2 { font-size: 27px; }
     .qori-picker .region-card { height: 165px; }
-    .qori-picker .card-bottom h3 { font-size: 30px; }
+    .qori-picker .card-bottom h3 { font-size: 27px; }
     .qori-picker .card-bottom > div > span { font-size: 8px; }
 }
 @media (max-width: 1100px) {
@@ -644,7 +643,7 @@ body::after {
     .inti-scope .region-caption { display: none; }
     .qori-picker .region-cards { gap: 9px; }
     .qori-picker .region-card { height: 139px; padding: 11px; }
-    .qori-picker .card-bottom h3 { font-size: 24px; }
+    .qori-picker .card-bottom h3 { font-size: 19.5px; }
     .qori-picker .card-bottom > div > span { font-size: 5px; letter-spacing: .8px; }
     .qori-picker .card-bottom > svg { width: 12px; height: 12px; }
     .qori-picker .card-top > span { font-size: 8px; }
@@ -655,7 +654,7 @@ body::after {
 @media (max-width: 380px) {
     .qori-picker .region-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .qori-picker .region-card { padding: 9px; }
-    .qori-picker .card-bottom h3 { font-size: 21px; }
+    .qori-picker .card-bottom h3 { font-size: 17.5px; }
 }
 
 /* Campo trampa del formulario de Brevo (misma regla que su sib-styles.css) */

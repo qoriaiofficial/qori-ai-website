@@ -8,8 +8,8 @@ description: "Newsletter de QORI AI. Cada viernes, solo lo que vale oro: las not
 
     <header class="text-center mb-10 md:mb-14">
         <span class="eyebrow-gold">Newsletter de QORI AI</span>
-        <h1 class="text-4xl md:text-7xl font-['Playfair_Display'] font-normal tracking-tight text-white mt-3 mb-4">El Oro de la Semana</h1>
-        <p class="text-gold-highlight text-lg md:text-2xl font-['Playfair_Display'] italic">Cada viernes, solo lo que vale oro.</p>
+        <h1 class="text-4xl md:text-7xl titular tracking-tight text-white mt-3 mb-4">El Oro de la Semana</h1>
+        <p class="text-gold-highlight text-lg md:text-2xl titular">Cada viernes, solo lo que vale oro.</p>
     </header>
 
     <section class="glass-panel glow-gold rounded-2xl md:rounded-3xl p-6 md:p-10 border border-gold-primary/30 mb-12 md:mb-16" aria-label="Suscríbete">
@@ -24,7 +24,7 @@ description: "Newsletter de QORI AI. Cada viernes, solo lo que vale oro: las not
     </section>
 
     <section aria-labelledby="archivo">
-        <h2 id="archivo" class="text-2xl md:text-3xl font-['Playfair_Display'] font-normal text-white mb-6">Ediciones anteriores</h2>
+        <h2 id="archivo" class="text-2xl md:text-3xl titular text-white mb-6">Ediciones anteriores</h2>
         {%- assign ediciones = site.ediciones | sort: "date" | reverse %}
         {%- if ediciones.size > 0 %}
         <ul class="divide-y divide-white/5 border-y border-white/5">
@@ -49,7 +49,7 @@ description: "Newsletter de QORI AI. Cada viernes, solo lo que vale oro: las not
             {%- assign mes = ed.fecha | date: "%-m" | minus: 1 %}
             <article class="glass-panel rounded-2xl md:rounded-3xl p-6 md:p-10 border border-white/5" aria-labelledby="edicion-{{ ed.numero }}">
                 <p class="eyebrow-gold">Edición #{{ ed.numero }} · <time datetime="{{ ed.fecha | date: '%Y-%m-%d' }}">{{ ed.fecha | date: "%-d" }} de {{ fecha_meses[mes] }} de {{ ed.fecha | date: "%Y" }}</time></p>
-                <h3 id="edicion-{{ ed.numero }}" class="text-xl md:text-2xl font-['Playfair_Display'] font-normal text-white leading-snug mt-3 mb-5 md:mb-6">{{ ed.asunto }}</h3>
+                <h3 id="edicion-{{ ed.numero }}" class="text-xl md:text-2xl titular text-white leading-snug mt-3 mb-5 md:mb-6">{{ ed.asunto }}</h3>
                 <ol class="space-y-3 mb-6 md:mb-8">
                     {%- for n in ed.noticias %}
                     <li class="flex gap-3 text-sm md:text-base">

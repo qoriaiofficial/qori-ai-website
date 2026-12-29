@@ -1,15 +1,17 @@
 /* QORI AI: estilos compartidos de todas las páginas (base, menú, pie, botón de WhatsApp, newsletter). */
-@font-face { font-family: 'Inter'; src: url('/assets/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Playfair Display'; src: url('/assets/fonts/playfair.woff2') format('woff2'); font-weight: 400 500; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Playfair Display'; src: url('/assets/fonts/playfair-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+/* Clash Display para los títulos y Satoshi para todo lo demás. Son los archivos oficiales de Fontshare, sin modificar (la licencia no deja recortarlos: assets/fonts/LICENCIAS.md).
+   Satoshi va un 4 % más grande: a igual tamaño, sus letras son más bajas que las de la tipografía anterior. */
+@font-face { font-family: 'Satoshi'; src: url('/assets/fonts/Satoshi-Variable.woff2') format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; size-adjust: 104%; }
+@font-face { font-family: 'Clash Display'; src: url('/assets/fonts/ClashDisplay-Variable.woff2') format('woff2'); font-weight: 200 700; font-style: normal; font-display: swap; }
 
 /* Letras de reserva con las mismas medidas: el texto no salta cuando llega la tipografía. */
-@font-face { font-family: 'Inter reserva'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); ascent-override: 90.49%; descent-override: 22.56%; line-gap-override: 0%; size-adjust: 107.06%; }
-@font-face { font-family: 'Playfair reserva'; src: local('Times New Roman'), local('Noto Serif'), local('Liberation Serif'); ascent-override: 97.25%; descent-override: 22.56%; line-gap-override: 0%; size-adjust: 111.26%; }
+@font-face { font-family: 'Satoshi reserva'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); ascent-override: 102.67%; descent-override: 24.4%; line-gap-override: 10.17%; size-adjust: 102.3%; }
+@font-face { font-family: 'Clash reserva'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); ascent-override: 84.54%; descent-override: 23.75%; line-gap-override: 8.55%; size-adjust: 105.28%; }
 
 /* Base mínima, sin peso: cualquier otra regla le gana. */
 :where(*, *::before, *::after) { box-sizing: border-box; border: 0 solid; }
-:where(html) { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+:where(html) { line-height: 1.5; -webkit-text-size-adjust: 100%; font-synthesis: none; }
+:where(em, i, cite, address) { font-style: normal; }      /* sin cursivas falsas: lo destacado se marca con color o con peso */
 :where(body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset) { margin: 0; }
 :where(ul, ol) { list-style: none; padding: 0; }
 :where(img, svg, video, canvas) { display: block; }
@@ -23,7 +25,8 @@
     --texto: #FFFFFF; --texto-2: #B8B8B8;
     --linea: rgba(212, 175, 55, .22);
     --nav-alto: 96px;
-    --serif: 'Playfair Display', 'Playfair reserva', Georgia, serif;
+    --titulos: 'Clash Display', 'Clash reserva', Arial, sans-serif;
+    --letra: 'Satoshi', 'Satoshi reserva', Arial, sans-serif;
 }
 @media (max-width: 767px), (max-height: 540px) { :root { --nav-alto: 64px; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -41,7 +44,7 @@ main.interior { padding-top: calc(var(--nav-alto) + 40px); }
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     padding: 16px 26px; border-radius: 999px;
     background: var(--oro-luz); color: #0B0904;
-    font-size: 16px; font-weight: 650; line-height: 1.2; text-align: center;
+    font-size: 16px; font-weight: 700; line-height: 1.2; text-align: center;
     transition: background-color .2s ease;
 }
 .btn-oro:hover { background: #FFFFFF; }
@@ -119,7 +122,7 @@ main.interior { padding-top: calc(var(--nav-alto) + 40px); }
 main.interior + .pie { margin-top: 72px; }
 .pie-caja { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 .pie-columnas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 44px; }
-.pie-columnas h2 { font-size: 14px; font-weight: 650; color: var(--oro-luz); margin-bottom: 8px; }
+.pie-columnas h2 { font-size: 14px; font-weight: 700; color: var(--oro-luz); margin-bottom: 8px; }
 .pie-columnas a { display: block; padding: 7px 0; font-size: 14px; color: var(--texto-2); transition: color .2s ease; }
 .pie-columnas a:hover { color: #FFFFFF; }
 @media (max-width: 1359px) { .pie { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); } }
@@ -127,7 +130,7 @@ main.interior + .pie { margin-top: 72px; }
 
         html { scroll-padding-top: calc(var(--nav-alto) + 8px); }
         body {
-            font-family: 'Inter', 'Inter reserva', sans-serif;
+            font-family: var(--letra);
             background-color: #050505;
             color: #FFFFFF;
             overflow-x: hidden;
@@ -244,6 +247,9 @@ main.interior + .pie { margin-top: 72px; }
             color: #050505;
         }
 
+/* Títulos: Clash Display */
+.titular, .titular.tracking-tight { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; letter-spacing: -.01em; }
+
 /* ===== Nuevo: artículos y newsletter ===== */
 .qori-prose { color: #D6D6D6; font-size: 1rem; line-height: 1.75; }
 .qori-prose p { margin: 0 0 1em; }
@@ -253,6 +259,7 @@ main.interior + .pie { margin-top: 72px; }
 .qori-prose ol { list-style: decimal; }
 .qori-prose li { margin: .35em 0; }
 .qori-prose strong { color: #FFFFFF; }
+.qori-prose em { color: #FFFFFF; font-weight: 500; }
 .qori-prose h2, .qori-prose h3 { color: #FFFFFF; font-weight: 700; margin: 1.4em 0 .5em; }
 @media (min-width: 768px) { .qori-prose { font-size: 1.0625rem; } }
 

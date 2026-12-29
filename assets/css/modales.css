@@ -59,14 +59,14 @@
     margin-bottom: 4px;
 }
 .modal h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 43px;
+    font-family: var(--titulos); word-spacing: .06em;
+    font-size: 38px;
     line-height: 1.2;
-    font-weight: 400;
+    font-weight: 500; letter-spacing: -.01em;
     margin: 17px 0;
     color: #FFFFFF;
 }
-.modal h2 em { color: #F4D35E; font-weight: 400; font-style: italic; }
+.modal h2 em { color: #F4D35E; }
 .modal-intro {
     font-size: 12px;
     color: #B8B8B8;
@@ -74,7 +74,7 @@
     margin: 0 0 28px;
 }
 .modal-content h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--titulos); word-spacing: .06em;
     font-size: 20px;
     font-weight: 500;
     margin: 24px 0 8px;
@@ -104,14 +104,14 @@
     margin: 32px 0 10px;
 }
 .m-statement {
-    font-family: 'Playfair Display', serif;
-    font-weight: 400;
-    font-size: 28px;
+    font-family: var(--titulos); word-spacing: .06em;
+    font-weight: 500;
+    font-size: 26px;
     line-height: 1.35;
     color: #FFFFFF;
     margin: 30px 0 10px;
 }
-.m-statement em { color: #F4D35E; font-style: italic; }
+.m-statement em { color: #F4D35E; }
 .m-support {
     font-size: 13px;
     line-height: 1.8;
@@ -121,7 +121,7 @@
 }
 .m-closing { text-align: center; margin-top: 50px; padding-top: 30px; border-top: 1px solid #D4AF372e; }
 .m-closing .m-statement { font-size: 24px; margin: 0 auto 24px; max-width: 480px; }
-.m-signature { font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; color: #F4D35E; margin: 0 0 8px; }
+.m-signature { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: 19px; color: #F4D35E; margin: 0 0 8px; }
 .m-tagline { font-size: 11px; letter-spacing: 1.5px; color: #B8B8B8; }
 
 /* --- modal --- */
@@ -131,7 +131,7 @@
     --lr-muted: #B8B8B8;
 }
 #modal-libro-reclamaciones .modal { width: min(840px, 100%); }
-#modal-libro-reclamaciones .lr-body { font-family: 'Inter', sans-serif; color: #FFFFFF; }
+#modal-libro-reclamaciones .lr-body { font-family: var(--letra); color: #FFFFFF; }
 #modal-libro-reclamaciones .lr-body *, #modal-libro-reclamaciones .lr-body *::before { box-sizing: border-box; }
 #modal-libro-reclamaciones .lr-prov {
     background: rgba(212,175,55,.06);
