@@ -29,7 +29,6 @@
 
 {%- if page.precarga %}
     <link rel="preload" as="image" href="{{ page.precarga }}-movil.webp" media="(max-width: 520px)" fetchpriority="high">
-    <link rel="preload" as="image" href="{{ page.precarga }}.webp" media="(min-width: 521px)" fetchpriority="high">
 {%- endif %}
     <link rel="preload" href="/assets/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
