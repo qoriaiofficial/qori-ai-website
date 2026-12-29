@@ -73,9 +73,9 @@
 .globo.muelle::after { display: none; }
 .fija:has(.globo.muelle.abierto) { z-index: 46; }
 @media (max-width: 767px) {
-    :root:has(.banda-guia .globo.abierto) { --franja: calc(var(--globo-oro, 98px) + 8px); }
+    :root:has(.banda-guia .globo.abierto) { --franja: calc(var(--globo-oro, 98px) + 8px); --fundido: 36px; }
     :root:has(.globo.muelle.abierto) { --franja: var(--globo-muelle, 98px); }
-    :root:is(:has(.banda-guia .globo.abierto), :has(.globo.muelle.abierto)) .wa-franja { height: calc(max(92px, var(--franja) + 10px) + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--negro) calc(max(72px, var(--franja) + 2px) + env(safe-area-inset-bottom, 0px)), rgba(5, 5, 5, 0)); }
+    :root:is(:has(.banda-guia .globo.abierto), :has(.globo.muelle.abierto)) .wa-franja { height: calc(max(92px, var(--franja) + var(--fundido, 10px)) + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--negro) calc(max(72px, var(--franja) + 2px) + env(safe-area-inset-bottom, 0px)), rgba(5, 5, 5, 0)); }
 }
 @media (max-height: 540px) and (min-aspect-ratio: 9/10) { .guia, .fija .globo, .portada .globo, .banda-guia { display: none; } }
 
