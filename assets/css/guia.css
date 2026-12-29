@@ -52,13 +52,15 @@
 .cierre-guia .globo { left: var(--cx, 0px); bottom: calc(100% + 18px); width: max-content; max-width: min(350px, var(--ancho, 350px)); }
 .cierre-guia .globo::after { left: calc(60px - var(--cx, 0px)); }
 @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) { .cierre { view-timeline-name: --cierre; } .cierre-guia { animation: entra ease-out both; animation-timeline: --cierre; animation-range: entry 35% entry 100%; } @keyframes entra { from { transform: translateX(-60vw); } to { transform: none; } } }
+    @supports (animation-timeline: view()) { .cierre { view-timeline-name: --cierre; } .cierre-guia { animation: entra ease-out both; animation-timeline: --cierre; animation-range: entry 25% entry 80%; } @keyframes entra { from { transform: translateX(-60vw); } to { transform: none; } } }
 }
 .sin-movimiento .cierre-guia { animation: none; }
+@media (min-width: 1181px) { .cierre-guia { width: min(clamp(150px, 14.5vw, 200px), 24vh); } }
 @media (max-width: 1180px), (max-aspect-ratio: 9/10) {
     .cierre-guia { position: relative; left: auto; display: flex; align-items: center; justify-content: center; gap: 22px; width: auto; margin: 0 auto 30px; }
     .cierre-guia::before { display: none; }
     .cierre-guia .guia-cuerpo { width: clamp(84px, 22vw, 130px); flex: none; }
+    @media (min-width: 768px) { .cierre-guia { margin-bottom: clamp(10px, 3vh, 30px); } .cierre-guia .guia-cuerpo { width: clamp(70px, 12vh, 130px); } }
     .cierre-guia .globo { position: relative; left: auto; bottom: auto; margin: 0; transform-origin: 0 50%; }
     .cierre-guia .globo::after { left: auto; right: 100%; top: 50%; width: 14px; height: 18px; margin: -9px -1px 0 0; clip-path: polygon(100% 0, 0 60%, 100% 100%); }
 }

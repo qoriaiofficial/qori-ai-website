@@ -143,6 +143,11 @@
         document.addEventListener('visibilitychange', function () { document.documentElement.classList.toggle('oculta', document.hidden); });
     }
 
+    /* ---------- El cierre llena la pantalla: ¿ocupa todo el borde de abajo? (ver .cierre-lleno en inicio.css) ---------- */
+    var final = document.getElementById('cierre');
+    function borde() { var q = final.getBoundingClientRect(), h = window.innerHeight; document.documentElement.classList.toggle('cierre-lleno', q.top < h - 92 && q.bottom > h - 48); }
+    if (final) { ['scroll', 'resize', 'load'].forEach(function (e) { window.addEventListener(e, borde, { passive: true }); }); borde(); }
+
     /* ---------- Mapa 3D ---------- */
     var tarjeta = document.getElementById('qoribot');      // su sección espera a saber si él llega en 3D: así su foto no se descarga en vano
     function resuelto() { if (tarjeta) tarjeta.classList.add('lista'); }
