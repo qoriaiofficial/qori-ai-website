@@ -51,7 +51,7 @@ const F1 = /* glsl */`
     { float mr = max(m.g * (1. - ext), ext * step(vU.x, mix(.80, .33, clamp(vU.y, 0., 1.)))) * uHD * step(alt0, .06); nat *= mix(vec3(1.), vec3(.70, .78, .86), mr * (1. - kf)); }
     if (kf > 0.) {
       luzF = texture2D(uLuzF, qf).r; vec3 suelo = texture2D(uColorF, qf).rgb; float m3 = texture2D(uNieveF, qf).r; frF = texture2D(uFronteraF, qf).r; float ri = textureLod(uRiosF, qf, 0.).r;
-      nieveF = smoothstep(.66, .94, m3); marF = 1. - smoothstep(.44, .56, m3); costaF = clamp(m3 / .40, 0., 1.);      // 1 en la orilla, 0 mar adentro
+      nieveF = smoothstep(mix(.625, .66, uCerca), mix(.73, .94, uCerca), m3); marF = 1. - smoothstep(.44, .56, m3); costaF = clamp(m3 / .40, 0., 1.);      // 1 en la orilla, 0 mar adentro
       vec2 lc = vec2(mix(${f(FINA[0])}, ${f(FINA[1])}, qf.x), mix(${f(FINA[3])}, ${f(FINA[2])}, qf.y)); float recuadro = step(-70.6, lc.x) * step(lc.x, -68.25) * step(lc.y, -15.) * step(-17., lc.y);
       lagoF = recuadro * smoothstep(.5 - max(fwidth(ri), .012), .5 + max(fwidth(ri), .012), ri); orillaF = 1. - smoothstep(.0, max(.07, fwidth(ri) * 2.), ri - .5);
       float dr = (1. - ri) * 24., pr = 1.;      // distancia al cauce y ancho de un píxel de pantalla, los dos en puntos de la imagen fina
@@ -73,7 +73,7 @@ const F1 = /* glsl */`
 const F2 = /* glsl */`
     if (kf > 0.) {
       float fbF = fwidth(frF), dF = smoothstep(.5 - fbF, .5 + fbF, frF); float base = mix(.45, textureLod(uLuzF, qf, 6.).r, .75 * (1. - uCerca)), tono = mix(.505, .45, uCerca) + (luzF - base) * mix(1.8, 1., uCerca) + (base - .45) * .35 + .07 * exp(-brillo * brillo * .06) - dot(vW.xz, vec2(.004, .004)) + smoothstep(.22, .55, alt) * .05 * (1. - uCerca);
-      vec3 metalF = oroF(tono); metalF = mix(metalF, vec3(1., .965, .87) * mix(.42, 1.02, smoothstep(.05, .55, luzF)), nieveF * .92);
+      vec3 metalF = oroF(tono); metalF = mix(metalF, mix(vec3(.70, .565, .33), vec3(1., .98, .91), smoothstep(.02, .42, luzF)), nieveF * .96);
       vec3 noche = NOCHE + vec3(.100, .072, .022) * exp(-dot(lej, lej) * 2.4) + vec3(.66, .47, .13) * pow(cerca, 9.);
       dorado = mix(dorado, mix(noche, metalF, dF), kf); dentro = mix(dentro, dF, kf); alt = mix(alt, texture2D(uAlturasF, qf).r, kf);
     }`;
