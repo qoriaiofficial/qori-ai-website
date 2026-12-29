@@ -42,7 +42,7 @@
 {%- endunless %}
 {%- if page.motion %}
     <link rel="stylesheet" href="/assets/css/qori-motion.css?v=4">
-    <!-- Escritorio con movimiento: el hero queda oculto hasta que arranca la intro (maximo 1 s) para evitar el destello -->
+    {% comment %} Escritorio con movimiento: el hero queda oculto hasta que arranca la intro (maximo 1 s) para evitar el destello {% endcomment %}
     <script>(function(){var mq=function(q){return window.matchMedia&&window.matchMedia(q).matches;};if(mq("(max-width: 760px)")||mq("(prefers-reduced-motion: reduce)"))return;var d=document.documentElement;d.classList.add("qm-pre");setTimeout(function(){d.classList.remove("qm-pre");},1000);})();</script>
 {%- endif %}
 </head>
@@ -52,7 +52,7 @@
     <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=988754960777000&ev=PageView&noscript=1"></noscript>
     <a class="saltar" href="#contenido">Ir al contenido</a>
 
-    <!-- MENÚ (el mismo en todas las páginas) -->
+    {% comment %} MENÚ (el mismo en todas las páginas) {% endcomment %}
     <nav class="nav" aria-label="Menú principal">
         <div class="nav-caja">
             <a href="{% if page.url == '/' %}#top{% else %}/{% endif %}" class="marca" aria-label="QORI AI, inicio">
@@ -69,6 +69,9 @@
                 <a href="{{ ini }}#manifiesto">Manifiesto</a>
             </div>
             <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro nav-wa">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
+            <button id="sonido" type="button" aria-pressed="false" aria-label="Activar sonido">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="si" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/><path class="no" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/></svg>
+            </button>
             <button id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
                 <svg class="nav-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 <svg class="nav-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -82,10 +85,10 @@
 
     <footer class="pie">
         <div class="pie-caja">
-            <!-- AVISO OFICIAL DEL LIBRO DE RECLAMACIONES (Anexo III, DS 011-2011-PCM).
+            {% comment %} AVISO OFICIAL DEL LIBRO DE RECLAMACIONES (Anexo III, DS 011-2011-PCM).
                  Fondo amarillo y texto negro son obligatorios, igual que la frase.
                  El icono es decorativo y propio: el Reglamento no prescribe ninguno
-                 y el logotipo de INDECOPI esta reservado a la entidad. -->
+                 y el logotipo de INDECOPI esta reservado a la entidad. {% endcomment %}
             <a href="{{ ini }}#libro" class="lr-aviso">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.6 5.2 8.6 4.5 6 4.5c-.9 0-1.7.1-2.5.2v13c.8-.1 1.6-.2 2.5-.2 2.6 0 4.6.7 6 2 1.4-1.3 3.4-2 6-2 .9 0 1.7.1 2.5.2v-13c-.8-.1-1.6-.2-2.5-.2-2.6 0-4.6.7-6 2Z"/><path d="M12 6.5v12"/></svg>
                 <span class="lr-aviso-txt">
@@ -135,7 +138,7 @@
         </div>
     </footer>
 
-    <!-- BOTÓN FLOTANTE DE WHATSAPP (todas las páginas). La franja negra evita que tape texto en pantallas angostas. -->
+    {% comment %} BOTÓN FLOTANTE DE WHATSAPP (todas las páginas). La franja negra evita que tape texto en pantallas angostas. {% endcomment %}
     <div class="wa-franja" aria-hidden="true"></div>
     <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="wa-flotante" aria-label="Escríbenos por WhatsApp">{% include ico-wa.html %}</a>
 {% for m in page.modales %}

@@ -1,0 +1,85 @@
+/* QORI AI · Sonido opcional: una música suave y cinco efectos.
+   Este archivo y el audio se bajan recién cuando el visitante enciende el sonido (botón de la cabecera, ver qori.js).
+   No cambia nada del sitio: solo mira lo que pasa en la página (se abre una tarjeta, llega una región, habla QoriBot) y lo acompaña. */
+const VOLUMEN = { musica: .25, pin: .45, card: .4, region: .35, qoribot: .4, shimmer: .35 };
+const ESPERA = { pin: .25, card: .15, region: 1.5, qoribot: 1.5, shimmer: 1 };      // segundos mínimos entre dos iguales
+const LAZO = [.25, 77.05];      // la música da la vuelta entre estos segundos; el archivo trae un poco más a cada lado para que no se note
+
+let ctx, musica, suena = false, reloj = 0, voz = null, ultimo = -9;
+const sonidos = {}, antes = {}, ahora = () => performance.now() / 1000;
+const trae = n => fetch(new URL('../audio/' + n + '.m4a?v=1', import.meta.url)).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); })
+  .then(b => new Promise((si, no) => ctx.decodeAudioData(b, si, no)));
+
+/* Enciende o apaga. El contexto de audio lo crea qori.js dentro del toque del visitante: si no, el teléfono no lo deja sonar. */
+export function sonar(contexto, v) {
+  suena = v; clearTimeout(reloj);
+  if (!ctx) { if (!v) return; ctx = contexto; arma(); }
+  if (v) { ctx.resume(); volumen(VOLUMEN.musica, 2); }
+  else { calla(); volumen(0, 1); reloj = setTimeout(() => ctx.suspend(), 1100); }
+}
+function volumen(v, s, desde) {
+  const g = musica.gain, t = ctx.currentTime, a = desde ?? g.value;
+  g.cancelScheduledValues(t); g.setValueAtTime(a, t); g.linearRampToValueAtTime(v, t + s);
+}
+function calla() { if (voz) { voz.g.gain.setTargetAtTime(0, ctx.currentTime, .06); voz.f.stop(ctx.currentTime + .4); voz = null; } }
+
+/* Un efecto a la vez: el nuevo apaga con suavidad al anterior. */
+function toca(n) {
+  const t = ahora();
+  if (!suena || !sonidos[n] || document.hidden || ctx.state !== 'running' || t - (antes[n] ?? -9) < ESPERA[n]) return;
+  antes[n] = ultimo = t; calla();
+  const f = ctx.createBufferSource(), g = ctx.createGain(), esta = { f, g };
+  f.buffer = sonidos[n]; g.gain.value = VOLUMEN[n]; f.connect(g); g.connect(ctx.destination); f.start(); voz = esta;
+  f.onended = () => { if (voz === esta) voz = null; };
+}
+
+function arma() {
+  musica = ctx.createGain(); musica.gain.value = 0; musica.connect(ctx.destination);
+  Object.keys(ESPERA).forEach(n => trae('sfx-' + n).then(b => { sonidos[n] = b; }).catch(() => {}));
+  trae('qori-musica-loop').then(b => {
+    const f = ctx.createBufferSource(); f.buffer = b; f.loop = true; [f.loopStart, f.loopEnd] = LAZO; f.connect(musica); f.start(0, LAZO[0]);
+    if (suena) volumen(VOLUMEN.musica, 2, 0);
+  }).catch(() => {});
+
+  // Con la pestaña oculta, silencio; al volver, sigue donde quedó. Si el teléfono cortó el audio (una llamada), el siguiente toque lo recupera.
+  const duerme = () => { if (!suena) return; if (document.hidden) { calla(); ctx.suspend(); } else { volumen(VOLUMEN.musica, 1, 0); ctx.resume(); } };
+  document.addEventListener('visibilitychange', duerme); if (document.hidden) duerme();
+  ['pointerup', 'touchend', 'keydown'].forEach(q => document.addEventListener(q, () => { if (suena && !document.hidden && ctx.state !== 'running') ctx.resume(); }, { passive: true }));
+  mira();
+}
+
+function mira() {
+  const raiz = document.documentElement, $ = q => [...document.querySelectorAll(q)];
+
+  /* Tarjetas de los pines: abrir desde un pin suena distinto que las flechas y el cierre. */
+  let carta = '', flecha = false;
+  const titulo = () => raiz.classList.contains('carta-abierta') ? document.getElementById('carta-titulo').textContent : '';
+  const tarjeta = () => { const c = titulo(); if (c === carta) return; carta = c; toca(c && !flecha ? 'pin' : 'card'); };
+  carta = titulo();
+  document.addEventListener('click', e => { flecha = !!e.target.closest('.carta-antes, .carta-sigue'); setTimeout(() => { tarjeta(); flecha = false; }); }, true);
+
+  /* Viaje: al llegar a otra región, una sola vez por cambio. QoriBot: solo la primera frase de cada parada, cuando ya terminó de sonar lo demás. */
+  const lecturas = $('.portada .caja, .region .ficha'), donde = () => { const f = lecturas.find(x => !x.classList.contains('cerrado')); return f && f.closest('section').id; };
+  let region = donde(); const abiertos = new Set($('.globo.abierto')), dicho = new Map();
+  function viaje() { const r = donde(); if (!r || r === region) return; region = r; if (r !== 'top') toca('region'); }
+  function habla(g) {
+    if (!g.classList.contains('abierto')) { abiertos.delete(g); return; }
+    if (abiertos.has(g)) return; abiertos.add(g); if (ahora() - (dicho.get(g) ?? -99) < 8) return;
+    setTimeout(() => { if (abiertos.has(g)) { dicho.set(g, ahora()); toca('qoribot'); } }, Math.max(150, 1200 - (ahora() - ultimo) * 1000));
+  }
+  const ojo = new MutationObserver(L => new Set(L.map(m => m.target)).forEach(e => { if (e === raiz) tarjeta(); else if (e.classList.contains('globo')) habla(e); else viaje(); }));
+  [raiz, ...lecturas, ...$('.globo')].forEach(e => ojo.observe(e, { attributes: true, attributeFilter: ['class'] }));
+
+  /* Tarjetas de Servicios: al poner el ratón encima o llegar con el teclado; en teléfono, al tocarlas. Nunca por bajar la página:
+     el ratón quieto no cuenta, aunque la tarjeta pase por debajo. */
+  let sobre = null, x = -1, y = -1, dedo = false;
+  document.addEventListener('pointerdown', e => { dedo = e.pointerType !== 'mouse'; }, { capture: true, passive: true });
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || e.screenX === x && e.screenY === y) return; const quieto = x < 0; x = e.screenX; y = e.screenY;
+    const c = e.target.closest && e.target.closest('.lingote'); if (c && c !== sobre && !quieto) toca('shimmer'); sobre = c;
+  }, { passive: true });
+  $('.lingote').forEach(c => {
+    c.addEventListener('click', () => { if (dedo) toca('shimmer'); });
+    c.addEventListener('focusin', e => { if (!c.contains(e.relatedTarget) && e.target.matches(':focus-visible')) toca('shimmer'); });
+  });
+}

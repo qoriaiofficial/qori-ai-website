@@ -1,4 +1,4 @@
-    <!-- MODAL: CHECKOUT (portado desde checkout-site) -->
+    {% comment %} MODAL: CHECKOUT (portado desde checkout-site) {% endcomment %}
     <div id="modal-checkout" class="modal-backdrop" onclick="if(event.target === this) closeModal('modal-checkout')">
         <div class="modal" role="dialog" aria-modal="true" aria-label="Finaliza tu membresía">
             <button class="modal-close" onclick="closeModal('modal-checkout')" aria-label="Cerrar">
@@ -7,7 +7,7 @@
 
             <div class="co-body">
 
-                <!-- ===== ESTADO: FORMULARIO ===== -->
+                {% comment %} ===== ESTADO: FORMULARIO ===== {% endcomment %}
                 <div id="co-checkout-state">
                     <div class="checkout-head">
                         <span class="eyebrow"><span class="dot"></span>Checkout seguro</span>
@@ -15,7 +15,7 @@
                         <p>Estás a un paso de comenzar tu viaje con QORI AI.</p>
                     </div>
 
-                    <!-- Billing toggle -->
+                    {% comment %} Billing toggle {% endcomment %}
                     <div class="billing-toggle" id="billingToggle">
                         <span class="active">Mensual</span>
                         <div class="switch" onclick="toggleBilling()" role="button" tabindex="0" aria-label="Cambiar ciclo de facturación"></div>
@@ -24,7 +24,7 @@
 
                     <div class="checkout-grid">
 
-                        <!-- ORDER SUMMARY -->
+                        {% comment %} ORDER SUMMARY {% endcomment %}
                         <aside class="order-summary">
                             <h3>
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
@@ -71,13 +71,13 @@
                             </div>
                         </aside>
 
-                        <!-- PAYMENT FORM -->
+                        {% comment %} PAYMENT FORM {% endcomment %}
                         <div class="payment-form">
                             <h3>Tus datos</h3>
                             <p class="co-form-intro">Los datos de tu tarjeta los ingresarás en el siguiente paso, en el formulario seguro de Culqi.</p>
 
-                            <!-- Culqi: la tarjeta se ingresa en Culqi Checkout (tokeniza en el navegador).
-                                 Este formulario solo recoge los datos del cliente que exige Culqi. -->
+                            {% comment %} Culqi: la tarjeta se ingresa en Culqi Checkout (tokeniza en el navegador).
+                                 Este formulario solo recoge los datos del cliente que exige Culqi. {% endcomment %}
                             <form id="payment-form" onsubmit="processPayment(event)">
                                 <div class="form-row">
                                     <div class="form-group">
@@ -157,7 +157,7 @@
                     </div>
                 </div>
 
-                <!-- ===== ESTADO: ÉXITO ===== -->
+                {% comment %} ===== ESTADO: ÉXITO ===== {% endcomment %}
                 <div id="co-success-state" style="display:none;">
                     <div class="success-content">
                         <div class="success-icon">
@@ -175,7 +175,7 @@
                                 <div>
                                     <h4>Únete a la comunidad QORI AI</h4>
                                     <p>Tu acceso es inmediato: entra al grupo de WhatsApp de miembros, donde compartimos los recursos, talleres y novedades de tu membresía.</p>
-                                    <!-- El enlace NO está en el HTML público: lo entrega el Worker solo con la suscripción activa. -->
+                                    {% comment %} El enlace NO está en el HTML público: lo entrega el Worker solo con la suscripción activa. {% endcomment %}
                                     <a class="btn btn-gold co-community-btn" id="co-community-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Unirme al grupo de WhatsApp</a>
                                     <p class="co-community-fallback" id="co-community-fallback" hidden>Te enviamos el enlace de acceso a tu correo.</p>
                                 </div>
@@ -192,9 +192,9 @@
                     </div>
                 </div>
 
-                <!-- ===== ESTADO: CONFIRMANDO / PENDIENTE =====
+                {% comment %} ===== ESTADO: CONFIRMANDO / PENDIENTE =====
                      Suscripción creada pero sin primer cobro confirmado (status Culqi 1/5),
-                     o resultado incierto (202). No se ofrece "reintentar" para evitar doble cobro. -->
+                     o resultado incierto (202). No se ofrece "reintentar" para evitar doble cobro. {% endcomment %}
                 <div id="co-pending-state" style="display:none;">
                     <div class="success-content">
                         <div class="co-spinner" id="co-pending-spinner" aria-hidden="true"></div>
@@ -207,7 +207,7 @@
                     </div>
                 </div>
 
-                <!-- ===== PIE LEGAL ===== -->
+                {% comment %} ===== PIE LEGAL ===== {% endcomment %}
                 <div class="co-legal">
                     <p>QORI AI es el ecosistema de IA del Perú. Aprende, automatiza, evoluciona.</p>
                     <div class="co-legal-links">

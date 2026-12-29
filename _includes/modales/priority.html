@@ -1,4 +1,4 @@
-    <!-- MODAL: PRIORITY (portado desde checkout-site, view-priority) -->
+    {% comment %} MODAL: PRIORITY (portado desde checkout-site, view-priority) {% endcomment %}
     <div id="modal-priority" class="modal-backdrop" onclick="if(event.target === this) closeModal('modal-priority')">
         <div class="modal" role="dialog" aria-modal="true" aria-label="Solicitar QORI Priority">
             <button class="modal-close" onclick="closeModal('modal-priority')" aria-label="Cerrar">
@@ -8,7 +8,7 @@
 
             <div class="pr-body">
 
-                <!-- ===== ESTADO: FORMULARIO ===== -->
+                {% comment %} ===== ESTADO: FORMULARIO ===== {% endcomment %}
                 <div id="pr-form-state">
                     <button type="button" class="checkout-back" onclick="closeModal('modal-priority')">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -17,7 +17,7 @@
 
                     <div class="priority-grid">
 
-                        <!-- COLUMNA IZQUIERDA -->
+                        {% comment %} COLUMNA IZQUIERDA {% endcomment %}
                         <aside class="priority-info">
                             <span class="eyebrow"><span class="dot"></span>QORI Priority</span>
                             <h1>Diseñado para <span class="gold-text">visionarios</span></h1>
@@ -50,7 +50,7 @@
                             </div>
                         </aside>
 
-                        <!-- COLUMNA DERECHA: FORMULARIO -->
+                        {% comment %} COLUMNA DERECHA: FORMULARIO {% endcomment %}
                         <form class="priority-form" id="priority-form" onsubmit="submitPriority(event)">
                             <h2>Solicitar QORI Priority</h2>
                             <p>Completa el formulario y nos pondremos en contacto contigo. Atención en horario extendido: de 8&nbsp;a.&nbsp;m. a 10&nbsp;p.&nbsp;m., hora Perú.</p>
@@ -164,7 +164,7 @@
                     </div>
                 </div>
 
-                <!-- ===== ESTADO: ÉXITO ===== -->
+                {% comment %} ===== ESTADO: ÉXITO ===== {% endcomment %}
                 <div id="pr-success-state" style="display:none;">
                     <div class="success-content">
                         <div class="success-icon">

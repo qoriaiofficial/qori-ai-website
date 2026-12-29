@@ -1,5 +1,6 @@
 /* QORI AI: script compartido de todas las páginas.
    - Menú móvil.
+   - Botón de sonido (apagado de fábrica).
    - Medición de los clics a WhatsApp y de las descargas gratuitas.
    - Formularios .oro-form -> Brevo en segundo plano, con honeypot. */
 (function () {
@@ -24,6 +25,34 @@
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && panel.classList.contains('open')) { menu(false); btn.focus(); }
         });
+    }
+
+    // ---- Sonido opcional: apagado hasta que el visitante lo enciende. Recién ahí se bajan sonido.js y el audio ----
+    var son = document.getElementById('sonido'), Contexto = window.AudioContext || window.webkitAudioContext, ctx, suena = false;
+    var GESTOS = ['pointerup', 'touchend', 'keydown', 'click'];
+    function marcaSonido(v) {
+        suena = v;
+        son.setAttribute('aria-pressed', v);
+        son.setAttribute('aria-label', v ? 'Silenciar' : 'Activar sonido');
+    }
+    function mandaSonido() {                      // siempre dentro de un toque o una tecla: si no, el navegador no lo deja sonar
+        if (suena) { ctx = ctx || new Contexto(); ctx.resume(); }
+        if (ctx) import('/assets/js/sonido.js?v=1').then(function (m) { m.sonar(ctx, suena); }).catch(function () { marcaSonido(false); });
+    }
+    function primerToque(e) {                     // la última vez lo dejó encendido: empieza con su primer toque, clic o tecla
+        if (son.contains(e.target) || (navigator.userActivation && !navigator.userActivation.isActive)) return;
+        GESTOS.forEach(function (g) { document.removeEventListener(g, primerToque, true); });
+        if (suena) mandaSonido();
+    }
+    if (son && !Contexto) son.hidden = true;
+    else if (son) {
+        son.addEventListener('click', function () {
+            marcaSonido(!suena);
+            try { localStorage.setItem('qori-sonido', suena ? '1' : '0'); } catch (e) {}
+            mandaSonido();
+        });
+        try { if (localStorage.getItem('qori-sonido') === '1') marcaSonido(true); } catch (e) {}
+        if (suena) GESTOS.forEach(function (g) { document.addEventListener(g, primerToque, true); });
     }
 
     // ---- Clic en cualquier botón de WhatsApp: Meta, Google Analytics y TikTok ----

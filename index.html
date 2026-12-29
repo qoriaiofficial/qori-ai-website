@@ -9,13 +9,13 @@ js: [libro, modales, componentes, guia, inicio]
 guia: true
 modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 ---
-<!-- ============ RECORRIDO: portada + las 3 regiones sobre el mapa del Perú ============
+{% comment %} ============ RECORRIDO: portada + las 3 regiones sobre el mapa del Perú ============
      Abre la historia: cada parada cuenta su región (mismos textos de siempre). Aquí no van precios: los servicios
      llegan después de quiénes somos, qué hacemos y los recursos gratuitos.
      Todo el texto y los botones son HTML normal. El mapa es una capa: primero carga la
      imagen fija; el 3D (assets/js/mapa-3d.js) entra cuando la página ya responde. En teléfonos lentos,
      ahorro de datos o "reducir movimiento" se usan imágenes fijas con los mismos colores.
-     Cuánto se baja entre paradas: --lectura y --viaje en inicio.css (la primera sección empieza a unas 4 pantallas). -->
+     Cuánto se baja entre paradas: --lectura y --viaje en inicio.css (la primera sección empieza a unas 4 pantallas). {% endcomment %}
 <div id="recorrido" class="recorrido">
     <div class="escena" id="escena">
         <picture class="capa" data-foto="0">
@@ -23,13 +23,13 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
             <img src="/assets/img/mapa-escritorio.webp?v=3" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
         </picture>
         <canvas id="mapa" aria-hidden="true"></canvas>
-        <!-- Paisaje de cada región: aparece completo, sin recortar, al llegar y se funde con el terreno. -->
+        {% comment %} Paisaje de cada región: aparece completo, sin recortar, al llegar y se funde con el terreno. {% endcomment %}
         <div class="postal" data-postal="1" data-medidas="1672x941" data-alt="Caballitos de totora al amanecer en la costa norte del Perú" data-srcset="/assets/img/recorrido/region-costa-800.webp 800w, /assets/img/recorrido/region-costa-1100.webp 1100w, /assets/img/aprende/region-costa.webp 1672w"></div>
         <div class="postal" data-postal="2" data-medidas="1672x941" data-alt="Cóndor sobre andenes en los Andes" data-srcset="/assets/img/recorrido/region-sierra-800.webp 800w, /assets/img/recorrido/region-sierra-1100.webp 1100w, /assets/img/aprende/region-sierra.webp 1672w"></div>
         <div class="postal" data-postal="3" data-medidas="711x632" data-alt="Catarata y río en la selva peruana" data-srcset="/assets/img/aprende/region-selva.webp 711w"></div>
         <div class="pines" aria-hidden="true"><span data-pin="costa">Costa</span><span data-pin="sierra">Sierra</span><span data-pin="selva">Selva</span></div>
-        <!-- GUÍA QORIBOT: modelo 3D propio (assets/3d/qoribot.glb); mientras carga, o en modo fijo, su render de frente.
-             Se apaga en la cabecera de esta página: "guia: false". Frases: _data/guia.yml -->
+        {% comment %} GUÍA QORIBOT: modelo 3D propio (assets/3d/qoribot.glb); mientras carga, o en modo fijo, su render de frente.
+             Se apaga en la cabecera de esta página: "guia: false". Frases: _data/guia.yml {% endcomment %}
         {% if page.guia %}{% include guia-qoribot.html %}{% endif %}
     </div>
 
@@ -77,7 +77,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
     </section>
 </div>
 
-<!-- ============ FRANJA EL ORO DE LA SEMANA ============ -->
+{% comment %} ============ FRANJA EL ORO DE LA SEMANA ============ {% endcomment %}
 <section id="oro-banda" class="banda" aria-label="Newsletter El Oro de la Semana">
     <div class="caja-ancha">
         <p><b>El Oro de la Semana</b> · Lo más importante de la IA y la tecnología, cada viernes en tu correo. Gratis.</p>
@@ -86,8 +86,8 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
     {% if page.guia %}<div class="banda-guia" id="banda-guia">{% assign v = site.data.guia.vistas | first %}<div class="guia-cuerpo" aria-hidden="true"><img class="guia-vista" src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="" width="{{ v.ancho }}" height="{{ v.alto }}" loading="lazy" decoding="async"></div>{% include globo.html frases=site.data.guia.oro %}</div>{% endif %}
 </section>
 
-<!-- ============ EL MEDIO ============ Mismas tarjetas, bordes, iconos y botones de la portada anterior (la que sigue en /aprende/). -->
-<!-- QUIÉNES SOMOS -->
+{% comment %} ============ EL MEDIO ============ Mismas tarjetas, bordes, iconos y botones de la portada anterior (la que sigue en /aprende/). {% endcomment %}
+{% comment %} QUIÉNES SOMOS {% endcomment %}
 <section id="qoribot" class="medio relative min-h-screen flex items-center py-20 md:py-32 px-4 md:px-8 overflow-hidden">
         <div class="medio-luz" aria-hidden="true"></div>
         
@@ -140,13 +140,13 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
                 </div>
             </div>
             <div class="lg:col-span-7 relative flex justify-center">
-                <!-- Render de tres cuartos, aprobado por Prime. Con 3D, aquí está QoriBot en vivo (assets/js/guia.js). -->
+                {% comment %} Render de tres cuartos, aprobado por Prime. Con 3D, aquí está QoriBot en vivo (assets/js/guia.js). {% endcomment %}
                 <div class="presenta"><div class="guia-cuerpo"><img class="guia-vista" src="/assets/img/qoribot/tres-cuartos.webp" srcset="/assets/img/qoribot/tres-cuartos.webp 1x, /assets/img/qoribot/tres-cuartos@2x.webp 2x" alt="QoriBot, el guía de QORI AI" width="210" height="300" loading="lazy" decoding="async"></div></div>
             </div>
         </div>
     </section>
 
-<!-- ============ EL RETO + POR QUÉ QORI AI ============ -->
+{% comment %} ============ EL RETO + POR QUÉ QORI AI ============ {% endcomment %}
 <section id="why" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5">
         <div class="max-w-7xl mx-auto">
             <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center mb-12">
@@ -195,7 +195,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         </div>
     </section>
 
-<!-- ============ QUÉ HACEMOS: LABORATORIO DE IA ============ -->
+{% comment %} ============ QUÉ HACEMOS: LABORATORIO DE IA ============ {% endcomment %}
 <section id="herramientas" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-secondary">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-10 md:mb-20">
@@ -203,7 +203,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
                 <h2 class="text-3xl md:text-6xl font-['Playfair_Display'] font-normal tracking-tight text-white">Domina las herramientas del mañana</h2>
             </div>
             
-            <!-- Grid actualizado para 5 tarjetas -->
+            {% comment %} Grid actualizado para 5 tarjetas {% endcomment %}
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
                 <div class="glass-panel qm-card p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500">
                     <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">💬</div>
@@ -225,7 +225,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
                     <h3 class="text-base md:text-xl font-bold mb-2 text-white">Contenido</h3>
                     <p class="text-text-secondary text-xs md:text-sm">Canva, CapCut, Jasper. Copywriting, estrategia, marketing digital.</p>
                 </div>
-                <!-- Nueva 5ta Tarjeta -->
+                {% comment %} Nueva 5ta Tarjeta {% endcomment %}
                 <div class="glass-panel qm-card p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500">
                     <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">🖼️</div>
                     <h3 class="text-base md:text-xl font-bold mb-2 text-white">Imágenes</h3>
@@ -241,7 +241,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         </div>
     </section>
 
-<!-- ============ PANORAMA COMPLETO DE LA IA ============ El directorio, cerrado al entrar: _includes/panorama.html -->
+{% comment %} ============ PANORAMA COMPLETO DE LA IA ============ El directorio, cerrado al entrar: _includes/panorama.html {% endcomment %}
 <section id="panorama-ia" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
         <div class="max-w-4xl mx-auto">
             <div class="text-center mb-10 md:mb-16">
@@ -258,7 +258,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         </div>
     </section>
 
-<!-- ============ EL MÉTODO ============ -->
+{% comment %} ============ EL MÉTODO ============ {% endcomment %}
 <section id="method" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-secondary">
         <div class="max-w-7xl mx-auto">
             <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center mb-10 md:mb-20">
@@ -313,8 +313,8 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         </div>
     </section>
 
-<!-- ============ RECURSOS GRATUITOS + CURSOS ============ Mismos textos, archivos y enlaces de la portada anterior.
-     qori.js mide cada descarga (file_download en Google Analytics, Download en TikTok). -->
+{% comment %} ============ RECURSOS GRATUITOS + CURSOS ============ Mismos textos, archivos y enlaces de la portada anterior.
+     qori.js mide cada descarga (file_download en Google Analytics, Download en TikTok). {% endcomment %}
 <section id="recursos" class="medio medio-recursos border-t border-white/5" aria-labelledby="t-recursos">
     <div class="max-w-7xl mx-auto recursos">
         <div>
@@ -349,8 +349,8 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
     </div>
 </section>
 
-<!-- ============ EL ORO DE LA SEMANA ============ Mismo formulario de Brevo de siempre (lo maneja qori.js).
-     El ancla vacía mantiene vivo el enlace antiguo /#newsletter. -->
+{% comment %} ============ EL ORO DE LA SEMANA ============ Mismo formulario de Brevo de siempre (lo maneja qori.js).
+     El ancla vacía mantiene vivo el enlace antiguo /#newsletter. {% endcomment %}
 <section id="oro-de-la-semana" class="bloque" aria-labelledby="t-oro">
     <span id="newsletter" class="ancla"></span>
     <div class="caja-ancha oro">
@@ -365,10 +365,10 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
     </div>
 </section>
 
-<!-- ============ SERVICIOS ============ Llega cuando la visita ya sabe quiénes somos y qué hacemos.
+{% comment %} ============ SERVICIOS ============ Llega cuando la visita ya sabe quiénes somos y qué hacemos.
      Cada tarjeta lleva grabado el relieve real de su región.
      Cada botón abre WhatsApp con su mensaje; qori.js mide el clic (Meta, Google Analytics y TikTok).
-     Las anclas mantienen vivos /#servicios y el enlace antiguo /#planes. -->
+     Las anclas mantienen vivos /#servicios y el enlace antiguo /#planes. {% endcomment %}
 {% assign wa = site.whatsapp | split: "?" | first | append: "?text=Hola%2C%20vengo%20de%20la%20web%20de%20QORI%20AI%20y%20quiero%20cotizar%20" -%}
 <section id="servicios" class="bloque" aria-labelledby="t-servicios"><span id="planes" class="ancla"></span>
     <div class="caja-ancha">
@@ -401,7 +401,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
     </div>
 </section>
 
-<!-- ============ COMUNIDAD ============ -->
+{% comment %} ============ COMUNIDAD ============ {% endcomment %}
 <section id="comunidad" class="medio py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
         <div class="max-w-5xl mx-auto text-center">
             <h2 class="text-3xl md:text-6xl font-['Playfair_Display'] font-normal mb-6 md:mb-8 tracking-tight text-white">Únete a la Red</h2>
@@ -426,7 +426,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         </div>
     </section>
 
-<!-- ============ CIERRE ============ -->
+{% comment %} ============ CIERRE ============ {% endcomment %}
 <section id="cierre" class="cierre" aria-labelledby="t-cierre">
     <div class="curvas" aria-hidden="true"><i><s><b><u></u></b></s></i></div>
     <div class="caja-ancha">
@@ -437,5 +437,5 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
     </div>
 </section>
 
-<!-- QORIBOT ACOMPAÑA ============ Pequeño, a un lado, desde que termina el viaje hasta el cierre. Lo mueve assets/js/guia.js -->
+{% comment %} QORIBOT ACOMPAÑA ============ Pequeño, a un lado, desde que termina el viaje hasta el cierre. Lo mueve assets/js/guia.js {% endcomment %}
 {% if page.guia %}<div class="companero" id="companero" aria-hidden="true"><div class="guia-cuerpo">{% assign v = site.data.guia.vistas | first %}<img class="guia-vista" src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="" width="{{ v.ancho }}" height="{{ v.alto }}" loading="lazy" decoding="async"></div></div>{% endif %}

@@ -8,3 +8,8 @@
 - Datos del mapa: `assets/3d/FUENTES.md` (dominio público).
 - Tipografías: `assets/fonts/LICENCIAS.md` (SIL Open Font License 1.1).
 - three.js 0.188 (licencia MIT), con el lector de texturas Basis Universal (Apache 2.0) y meshoptimizer (MIT).
+
+## Sonido opcional (assets/audio)
+
+Música y efectos entregados por el equipo (Q) el 29 de diciembre de 2026, commit 7738d8a. Origen y licencia: **por confirmar con Prime**.
+En el sitio están en AAC (.m4a): de la música, de 3:00, se usa un lazo de 76.8 s (48 compases, del segundo 7.1 al 83.9); a los efectos se les quitó el silencio y se les igualó el volumen. Los MP3 originales quedan en ese commit.

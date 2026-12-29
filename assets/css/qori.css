@@ -60,7 +60,19 @@ main.interior { padding-top: calc(var(--nav-alto) + 40px); }
 .nav-wa { padding: 11px 18px; font-size: 14px; white-space: nowrap; gap: 8px; }
 .nav-wa .ico-wa { width: 17px; height: 17px; }
 #nav-toggle { display: none; }
+/* Sonido: aro dorado apagado, moneda de oro encendido. El nombre sale debajo con el ratón o el teclado. */
+#sonido { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(212, 175, 55, .55); color: var(--oro-luz); transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+#sonido[hidden], #sonido .si, #sonido[aria-pressed="true"] .no { display: none; }
+#sonido svg { width: 22px; height: 22px; }
+#sonido:hover { box-shadow: inset 0 0 0 1.5px var(--oro-luz); }
+#sonido[aria-pressed="true"] { background: var(--oro-luz); color: #0B0904; box-shadow: 0 0 16px rgba(244, 211, 94, .35); }
+#sonido[aria-pressed="true"] .si { display: block; }
+#sonido:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 4px; }
+#sonido::before { content: ''; position: absolute; inset: -4px; }
+@media (hover: hover) { #sonido::after { content: attr(aria-label); position: absolute; right: 0; top: calc(100% + 10px); padding: 6px 12px; border-radius: 8px; background: #0B0904; box-shadow: inset 0 0 0 1px rgba(212, 175, 55, .55); color: var(--oro-luz); font-size: 13px; line-height: 1.4; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease; } #sonido:hover::after, #sonido:focus-visible::after { opacity: 1; } }
 @media (min-width: 1160px) and (max-width: 1300px) { .nav-caja { gap: 20px; } .menu { gap: 17px; } .menu a { font-size: 13.5px; } }
+@media (min-width: 1160px) and (max-width: 1230px) { .nav-caja { gap: 16px; } .menu { gap: 12px; } }
+@media (max-width: 767px), (max-height: 540px) { #sonido { width: 38px; height: 38px; } #sonido svg { width: 19px; height: 19px; } }
 @media (max-width: 1159px) {
     .nav-caja { padding: 0 14px 0 18px; gap: 12px; }
     #nav-toggle { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; color: #FFFFFF; }
