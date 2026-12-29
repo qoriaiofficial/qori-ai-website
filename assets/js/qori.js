@@ -28,32 +28,119 @@
     }
 
     // ---- Sonido opcional: apagado hasta que el visitante lo enciende. Recién ahí se bajan sonido.js y el audio ----
-    var son = document.getElementById('sonido'), Contexto = window.AudioContext || window.webkitAudioContext, ctx, suena = false;
-    var GESTOS = ['pointerup', 'touchend', 'keydown', 'click'];
-    function marcaSonido(v) {
-        suena = v;
+    // El botón dice siempre la verdad: encendido solo si de veras suena. Si la última vez quedó encendido, al llegar (por un enlace,
+    // el logo, atrás o adelante) la música vuelve sola cuando el navegador lo permite; si no, con el primer toque, clic o tecla.
+    var son = document.getElementById('sonido'), Contexto = window.AudioContext || window.webkitAudioContext, ctx, quiere = false, espera = false;
+    var GESTOS = ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'];
+    function recuerda(v) {
+        try { if (v === undefined) return localStorage.getItem('qori-sonido') === '1'; localStorage.setItem('qori-sonido', v ? '1' : '0'); } catch (e) {}
+        return quiere;
+    }
+    function pinta(v) {
         son.setAttribute('aria-pressed', v);
         son.setAttribute('aria-label', v ? 'Silenciar' : 'Activar sonido');
     }
-    function mandaSonido() {                      // siempre dentro de un toque o una tecla: si no, el navegador no lo deja sonar
-        if (suena) { ctx = ctx || new Contexto(); ctx.resume(); }
-        if (ctx) import('/assets/js/sonido.js?v=3').then(function (m) { m.sonar(ctx, suena); }).catch(function () { marcaSonido(false); });
+    function revisa() {                           // ¿suena de verdad? Si debería y no, queda listo para el primer toque
+        if (document.hidden) return;
+        var va = quiere && !!ctx && ctx.state === 'running';
+        pinta(va);
+        if (espera !== (quiere && !va)) {
+            espera = !espera;
+            GESTOS.forEach(function (g) { document[espera ? 'addEventListener' : 'removeEventListener'](g, primerToque, true); });
+        }
     }
-    function primerToque(e) {                     // la última vez lo dejó encendido: empieza con su primer toque, clic o tecla
-        if (son.contains(e.target) || (navigator.userActivation && !navigator.userActivation.isActive)) return;
-        GESTOS.forEach(function (g) { document.removeEventListener(g, primerToque, true); });
-        if (suena) mandaSonido();
+    function mandaSonido() {
+        if (quiere && !ctx) { ctx = new Contexto(); ctx.onstatechange = revisa; }
+        if (!ctx) return;
+        if (quiere) ctx.resume().catch(function () {});
+        import('/assets/js/sonido.js?v=4').then(function (m) { m.sonar(ctx, quiere); }).catch(function () { quiere = false; revisa(); });
+    }
+    function primerToque(e) {
+        if (son.contains(e.target) || (navigator.userActivation && !navigator.userActivation.isActive)) return;      // el botón tiene su propio clic
+        mandaSonido();
+    }
+    function regresa() {                          // al llegar a la página: ¿deja el navegador que suene solo?
+        quiere = recuerda();
+        if (!quiere) { if (ctx) mandaSonido(); revisa(); return; }
+        if (!ctx) { ctx = new Contexto(); ctx.onstatechange = function () { if (ctx.state === 'running') { ctx.onstatechange = revisa; mandaSonido(); } revisa(); }; }
+        else mandaSonido();
+        ctx.resume().catch(function () {});
+        setTimeout(revisa, 400);
     }
     if (son && !Contexto) son.hidden = true;
     else if (son) {
         son.addEventListener('click', function () {
-            marcaSonido(!suena);
-            try { localStorage.setItem('qori-sonido', suena ? '1' : '0'); } catch (e) {}
-            mandaSonido();
+            quiere = son.getAttribute('aria-pressed') !== 'true';
+            recuerda(quiere); pinta(quiere); mandaSonido(); setTimeout(revisa, 600);
         });
-        try { if (localStorage.getItem('qori-sonido') === '1') marcaSonido(true); } catch (e) {}
-        if (suena) GESTOS.forEach(function (g) { document.addEventListener(g, primerToque, true); });
+        if (recuerda()) { if (document.readyState === 'complete') regresa(); else window.addEventListener('load', regresa); }
+        window.addEventListener('pageshow', function (e) { if (e.persisted) regresa(); });      // vuelve de la memoria del navegador, tal como estaba
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(revisa, 400); });
     }
+
+    // ---- Movimiento fino: rueda suave, grano de película y secciones que llegan con suavidad. Nada de esto con "reducir movimiento" o ahorro de datos ----
+    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches, ahorro = !!(navigator.connection && navigator.connection.saveData), raiz = document.documentElement;
+
+    // Rueda del mouse en computadora: cada paso frena de a poco. Teclado, barra, enlaces, trackpad y pantallas táctiles siguen siendo del navegador.
+    if (!quieto && window.matchMedia('(hover: hover) and (pointer: fine)').matches) (function () {
+        var meta = 0, y = 0, dejo = 0, id = 0, antes = 0;
+        function paso(t) {
+            id = 0;
+            if (Math.abs(window.scrollY - dejo) > 2) return;                       // la página la movió otra cosa (una tecla, un enlace, la barra): manda esa
+            y += (meta - y) * (1 - Math.exp(-Math.min((t - antes) / 1000, .05) * 11)); antes = t;
+            if (Math.abs(meta - y) < .6) y = meta;
+            window.scrollTo({ top: y, behavior: 'instant' }); dejo = window.scrollY;
+            if (y !== meta) id = requestAnimationFrame(paso);
+        }
+        function propio(e) {                                                       // algo que tiene su propio desplazamiento: una tarjeta, una ventana, un cuadro de texto
+            for (; e && e !== document.body && e.nodeType === 1; e = e.parentNode) if (e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)) return true;
+        }
+        window.addEventListener('wheel', function (e) {
+            var pasos = e.wheelDeltaY / 120;
+            if (e.defaultPrevented || !e.cancelable || e.ctrlKey || e.metaKey || e.shiftKey || !pasos || pasos % 1 || Math.abs(e.deltaX) > 0) return;      // un trackpad no da pasos enteros
+            if (document.body.style.overflow === 'hidden' || propio(e.target)) return;
+            e.preventDefault();
+            var fin = raiz.scrollHeight - window.innerHeight, sigue = id && Math.abs(window.scrollY - dejo) <= 2;
+            if (!sigue) { y = meta = dejo = window.scrollY; antes = performance.now(); }
+            meta = Math.max(0, Math.min(fin, meta + e.deltaY * (e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? window.innerHeight : 1)));
+            if (!id) id = requestAnimationFrame(paso);
+        }, { passive: false });
+        ['pointerdown', 'keydown', 'click'].forEach(function (t) { window.addEventListener(t, function () { if (id) cancelAnimationFrame(id); id = 0; }, { capture: true, passive: true }); });      // un clic o una tecla mandan siempre
+    })();
+
+    // Grano: dos capas detrás del contenido que cambian de lugar unas pocas veces por segundo (ver .grano en qori.css)
+    if (!quieto && !ahorro) window.addEventListener('load', function () {
+        (window.requestIdleCallback || setTimeout)(function () {
+            var capas = [document.body], mapa = document.getElementById('mapa');
+            capas = capas.map(function (b) { var g = document.createElement('div'); g.className = 'grano'; g.setAttribute('aria-hidden', 'true'); b.insertBefore(g, b.firstChild); return g; });
+            if (mapa) { var h = capas[0].cloneNode(); mapa.parentNode.insertBefore(h, mapa.nextSibling); capas.push(h); }
+            raiz.classList.add('con-grano');
+            setInterval(function () {
+                if (document.hidden) return;
+                var t = 'translate(' + Math.round(Math.random() * 180 - 90) + 'px,' + Math.round(Math.random() * 180 - 90) + 'px)';
+                capas.forEach(function (g) { g.style.transform = t; });
+            }, 125);
+        });
+    });
+
+    // Secciones: al entrar en pantalla suben y aparecen, una sola vez. No se esconde nada de antemano: sin este script, todo está igual a la vista.
+    if (!quieto && window.IntersectionObserver && raiz.animate) (function () {
+        var movida = document.querySelector('script[src*="qori-motion"]') && window.innerWidth > 760, L = [];      // Aprende en computadora ya trae las suyas
+        if (movida) return;
+        [].forEach.call(document.querySelectorAll('main > section, main > div > section, main > article > *, .pie-columnas'), function (s) {
+            if (s.id === 'cierre' || s.id === 'oro-banda' || s.id === 'top') return;
+            var hijos = s.matches('section') && s.parentNode.matches('main') ? [].filter.call(s.children, function (h) { return h.offsetHeight > 40 && !/absolute|fixed/.test(getComputedStyle(h).position); }) : [s];
+            L = L.concat(hijos);
+        });
+        var ojo = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (!e.isIntersecting) { e.target._fuera = true; return; }
+                ojo.unobserve(e.target);
+                if (e.target._fuera) e.target.animate([{ opacity: 0, transform: 'translateY(34px)' }, { opacity: 1, transform: 'none' }], { duration: 720, easing: 'cubic-bezier(.2, .65, .25, 1)' });      // lo que ya estaba a la vista al cargar no se toca
+            });
+        });
+        L.forEach(function (e) { ojo.observe(e); });
+    })();
 
     // ---- Clic en cualquier botón de WhatsApp: Meta, Google Analytics y TikTok ----
     document.addEventListener('click', function (e) {

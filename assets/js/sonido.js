@@ -8,14 +8,14 @@ const LAZO = [.25, 77.05];      // la música da la vuelta entre estos segundos;
 
 let ctx, musica, suena = false, reloj = 0, voz = null;
 const sonidos = {}, comienzo = {}, antes = {}, ahora = () => performance.now() / 1000;
-const trae = (n, priority) => fetch(new URL('../audio/' + n + '.m4a?v=2', import.meta.url), { priority }).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); })
+const trae = (n, priority) => fetch(new URL('../audio/' + n + '.m4a?v=3', import.meta.url), { priority }).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); })
   .then(b => new Promise((si, no) => ctx.decodeAudioData(b, si, no)));
 
 /* Enciende o apaga. El contexto de audio lo crea qori.js dentro del toque del visitante: si no, el teléfono no lo deja sonar. */
 export function sonar(contexto, v) {
   suena = v; clearTimeout(reloj);
   if (!ctx) { if (!v) return; ctx = contexto; arma(); }
-  if (v) { ctx.resume(); volumen(VOLUMEN.musica, 2); }
+  if (v) { ctx.resume().catch(() => {}); if (!document.hidden) volumen(VOLUMEN.musica, 2); }
   else { calla(); volumen(0, 1); reloj = setTimeout(() => ctx.suspend(), 1100); }
 }
 function volumen(v, s, desde) {
@@ -56,10 +56,9 @@ function arma() {
     if (suena) volumen(VOLUMEN.musica, 2, 0);
   }).catch(() => {});
 
-  // Con la pestaña oculta, silencio; al volver, sigue donde quedó. Si el teléfono cortó el audio (una llamada), el siguiente toque lo recupera.
+  // Con la pestaña oculta, silencio; al volver, sigue donde quedó. Si el teléfono cortó el audio (una llamada), el siguiente toque lo recupera (qori.js).
   const duerme = () => { if (!suena) return; if (document.hidden) { calla(); ctx.suspend(); } else { volumen(VOLUMEN.musica, 1, 0); ctx.resume(); } };
   document.addEventListener('visibilitychange', duerme); if (document.hidden) duerme();
-  ['pointerup', 'touchend', 'keydown'].forEach(q => document.addEventListener(q, () => { if (suena && !document.hidden && ctx.state !== 'running') ctx.resume(); }, { passive: true }));
   mira();
 }
 
