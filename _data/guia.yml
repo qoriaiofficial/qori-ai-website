@@ -1,25 +1,37 @@
 # Lo que dice QoriBot en la página de inicio (textos exactos de Prime). En cada parada, sus globos salen uno tras otro.
+# Cada uno se queda lo que toma leerlo: 1 segundo por cada 15 letras, 4 como mínimo (assets/js/guia.js).
 portada:
-  - "Soy QoriBot, guía de QORI AI."
-  - "El conocimiento es el oro del Perú."
-  - "Acompáñame a convertirlo en valor."
+  - "Soy QoriBot, guía de QORI AI. Traduzco la inteligencia artificial en soluciones prácticas para tu negocio."
+  - "En el Perú, el verdadero oro siempre fue el conocimiento: el que se aprende, se aplica y se comparte."
+  - "Acompáñame por la Costa, la Sierra y la Selva. En cada región hay una lección para tu negocio."
 costa:
-  - "La Costa vio nacer a Caral, hace 5,000 años."
-  - "Esa inspiración hoy impulsa tu contenido en redes."
+  - "La Costa vio nacer a Caral hace 5,000 años: la civilización más antigua de América."
+  - "Planificaron ciudades y rutas de comercio. Hoy esa misma visión ordena el contenido de tus redes."
 sierra:
-  - "La Sierra guarda la sabiduría de los incas."
-  - "Machu Picchu sigue en pie tras más de cinco siglos."
-  - "Así construimos tu web: con bases que perduran."
+  - "La Sierra guarda la sabiduría de los incas: una ingeniería que unió un imperio a lo largo de los Andes."
+  - "Machu Picchu sigue en pie tras más de cinco siglos: muros sin mortero, diseñados para resistir sismos."
+  - "Así construimos tu web: con una estructura sólida, pensada para durar y crecer con tu negocio."
 selva:
-  - "La Selva cubre más de la mitad del Perú."
-  - "Su vida enseña: una marca crece con constancia."
+  - "La Selva cubre más de la mitad del Perú y alberga una de las mayores biodiversidades del planeta."
+  - "Allí nada crece de golpe: todo crece con constancia. Así crece una marca, mes a mes."
 oro:
-  - "Cada viernes llega El Oro de la Semana."
-  - "Las 5 noticias de IA que importan, explicadas."
-  - "Gratis, en tu correo. Suscríbete aquí."
+  - "Cada viernes llega El Oro de la Semana: las 5 noticias de IA que de verdad importan."
+  - "Explicadas con claridad, sin tecnicismos, para que las apliques en tu trabajo o tu negocio."
+  - "Es gratis y llega directo a tu correo. Suscríbete aquí y mantente un paso adelante."
 cierre:
-  - "El conocimiento solo vale cuando se aplica."
-  - "Tu siguiente paso: escríbenos por WhatsApp."
+  - "El conocimiento solo vale cuando se aplica. Ese es el principio que guía todo lo que hacemos."
+  - "Cuéntanos qué necesita tu negocio. Tu siguiente paso: escríbenos por WhatsApp."
+
+# Con el sonido encendido, qué voz suena con la PRIMERA frase de cada parada.
+# Para cambiarla, basta poner otro número: el 2 es assets/audio/sfx-qoribot-2.m4a, y así.
+voces:
+  portada: 1
+  costa: 2
+  sierra: 3
+  selva: 4
+  oro: 2
+  cierre: 1
+
 # Imagen fija (render de frente): mientras llega el 3D y en modo sin movimiento. La @2x mide el doble.
 # En /assets/img/qoribot/ también están tres-cuartos, lado y espalda, recortadas y aprobadas; hoy no se usan.
 vistas:

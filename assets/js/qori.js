@@ -37,7 +37,7 @@
     }
     function mandaSonido() {                      // siempre dentro de un toque o una tecla: si no, el navegador no lo deja sonar
         if (suena) { ctx = ctx || new Contexto(); ctx.resume(); }
-        if (ctx) import('/assets/js/sonido.js?v=2').then(function (m) { m.sonar(ctx, suena); }).catch(function () { marcaSonido(false); });
+        if (ctx) import('/assets/js/sonido.js?v=3').then(function (m) { m.sonar(ctx, suena); }).catch(function () { marcaSonido(false); });
     }
     function primerToque(e) {                     // la última vez lo dejó encendido: empieza con su primer toque, clic o tecla
         if (son.contains(e.target) || (navigator.userActivation && !navigator.userActivation.isActive)) return;

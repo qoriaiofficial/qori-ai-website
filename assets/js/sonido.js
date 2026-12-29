@@ -1,8 +1,9 @@
-/* QORI AI · Sonido opcional: una música suave y cinco efectos.
+/* QORI AI · Sonido opcional: una música suave, cuatro efectos y las cuatro voces de QoriBot.
+   Qué voz le toca a cada parada se elige en _data/guia.yml ("voces").
    Este archivo y el audio se bajan recién cuando el visitante enciende el sonido (botón de la cabecera, ver qori.js).
    No cambia nada del sitio: solo mira lo que pasa en la página (se abre una tarjeta, arranca la cámara, habla QoriBot) y lo acompaña. */
 const VOLUMEN = { musica: .25, pin: .45, card: .4, region: .35, qoribot: .4, shimmer: .35 };
-const ESPERA = { pin: .25, card: .15, region: 1.5, qoribot: 1.5, shimmer: 1 };      // segundos mínimos entre dos iguales
+const ESPERA = { pin: .25, card: .15, region: 1.5, shimmer: 1, qoribot: 1.5 };      // segundos mínimos entre dos iguales
 const LAZO = [.25, 77.05];      // la música da la vuelta entre estos segundos; el archivo trae un poco más a cada lado para que no se note
 
 let ctx, musica, suena = false, reloj = 0, voz = null;
@@ -23,6 +24,8 @@ function volumen(v, s, desde) {
 }
 function calla(s = .06) { if (voz) { const t = ctx.currentTime; voz.g.gain.cancelScheduledValues(t); voz.g.gain.setTargetAtTime(0, t, s); voz.f.stop(t + s * 6); voz = null; } }
 
+const vozDe = g => 'qoribot-' + (g.dataset.voz || 1);
+
 /* Al descomprimir, cada navegador deja su propio silencio al inicio: aquí se busca dónde empieza de verdad, para saltarlo al tocar. */
 function arranque(b) {
   let pico = 0, desde = b.length;
@@ -32,21 +35,22 @@ function arranque(b) {
   return desde / b.sampleRate;
 }
 
-/* Un efecto a la vez: el nuevo apaga con suavidad al anterior. */
+/* Un efecto a la vez: el nuevo apaga con suavidad al anterior. Las cuatro voces (qoribot-1 a qoribot-4) comparten volumen y espera. */
 function toca(n) {
-  const t = ahora();
-  if (!suena || !sonidos[n] || document.hidden || ctx.state !== 'running' || t - (antes[n] ?? -9) < ESPERA[n]) return;
-  antes[n] = t; calla(n === 'qoribot' ? .2 : .06);      // el soplo del viaje se apaga despacio bajo la voz de QoriBot, sin corte
+  const t = ahora(), tipo = n.split('-')[0];
+  if (!suena || !sonidos[n] || document.hidden || ctx.state !== 'running' || t - (antes[tipo] ?? -9) < ESPERA[tipo]) return;
+  antes[tipo] = t; calla(tipo === 'qoribot' ? .2 : .06);      // el soplo del viaje se apaga despacio bajo la voz de QoriBot, sin corte
   const f = ctx.createBufferSource(), g = ctx.createGain(), esta = { f, g };
-  f.buffer = sonidos[n]; g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(VOLUMEN[n], ctx.currentTime + .002);
+  f.buffer = sonidos[n]; g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(VOLUMEN[tipo], ctx.currentTime + .002);
   f.connect(g); g.connect(ctx.destination); f.start(0, comienzo[n]); voz = esta;
   f.onended = () => { if (voz === esta) voz = null; };
 }
 
 function arma() {
   musica = ctx.createGain(); musica.gain.value = 0; musica.connect(ctx.destination);
-  // Los cinco efectos, primero y ya descomprimidos en memoria: al tocarlos no se baja ni se prepara nada.
-  Object.keys(ESPERA).forEach(n => trae('sfx-' + n, 'high').then(b => { comienzo[n] = arranque(b); sonidos[n] = b; }).catch(() => {}));
+  // Los efectos y las voces que usa esta página, primero y ya descomprimidos en memoria: al tocarlos no se baja ni se prepara nada.
+  const voces = [...document.querySelectorAll('.globo')].map(vozDe);
+  new Set(['pin', 'card', 'region', 'shimmer', ...voces]).forEach(n => trae('sfx-' + n, 'high').then(b => { comienzo[n] = arranque(b); sonidos[n] = b; }).catch(() => {}));
   trae('qori-musica-loop', 'low').then(b => {
     const f = ctx.createBufferSource(); f.buffer = b; f.loop = true; [f.loopStart, f.loopEnd] = LAZO; f.connect(musica); f.start(0, LAZO[0]);
     if (suena) volumen(VOLUMEN.musica, 2, 0);
@@ -91,7 +95,7 @@ function mira() {
   function habla(g) {
     if (!g.classList.contains('abierto')) { abiertos.delete(g); return; }
     if (abiertos.has(g)) return; abiertos.add(g); if (ahora() - (dicho.get(g) ?? -99) < 8) return;
-    dicho.set(g, ahora()); toca('qoribot');
+    dicho.set(g, ahora()); toca(vozDe(g));
   }
   const ojo = new MutationObserver(L => new Set(L.map(m => m.target)).forEach(e => { if (e === raiz) tarjeta(); else habla(e); }));
   [raiz, ...$('.globo')].forEach(e => ojo.observe(e, { attributes: true, attributeFilter: ['class'] }));

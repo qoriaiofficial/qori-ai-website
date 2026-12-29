@@ -21,11 +21,15 @@
 .fija .globo.puesto, .portada .globo.puesto { position: absolute; left: 0; top: 0; right: auto; bottom: auto; margin: 0; width: max-content; max-width: var(--ancho); translate: var(--gx) var(--gy); }
 @media (prefers-reduced-motion: no-preference) { .globo.puesto.mueve { transition: opacity .22s ease, transform .22s ease, translate .5s ease; } }
 /* En teléfonos muy bajos, un margen interior más justo si no cabe de otro modo */
-.fija .globo.justo, .portada .globo.justo { padding: 6px 12px; }
+.fija .globo.justo, .portada .globo.justo { padding: 6px 12px; line-height: 1.3; }
 .globo.puesto::after { left: calc(var(--punta) - 10px) !important; right: auto !important; top: 100% !important; width: 20px; height: 14px; margin: -1px 0 0 !important; clip-path: polygon(0 0, 100% 0, 50% 100%) !important; }
 .globo.puesto[data-punta="arriba"]::after { top: auto !important; bottom: 100%; margin: 0 0 -1px !important; clip-path: polygon(50% 0, 100% 100%, 0 100%) !important; }
-.globo.puesto[data-punta="izq"]::after, .globo.puesto[data-punta="der"]::after { left: 100% !important; top: calc(var(--punta) - 9px) !important; width: 14px; height: 18px; margin: 0 0 0 -1px !important; clip-path: polygon(0 0, 100% 60%, 0 100%) !important; }
-.globo.puesto[data-punta="izq"]::after { left: auto !important; right: 100% !important; margin: 0 -1px 0 0 !important; clip-path: polygon(100% 0, 0 60%, 100% 100%) !important; }
+.globo.puesto[data-punta^="izq"]::after, .globo.puesto[data-punta^="der"]::after { left: 100% !important; top: calc(var(--punta) - 9px) !important; width: 14px; height: 18px; margin: 0 0 0 -1px !important; clip-path: polygon(0 0, 100% 60%, 0 100%) !important; }
+.globo.puesto[data-punta^="izq"]::after { left: auto !important; right: 100% !important; margin: 0 -1px 0 0 !important; clip-path: polygon(100% 0, 0 60%, 100% 100%) !important; }
+/* Si el globo queda más abajo que su cara, la punta sube hacia ella */
+.globo.puesto[data-punta$="sube"]::after { width: 20px !important; height: 26px !important; margin-top: -10px !important; }
+.globo.puesto[data-punta="izq sube"]::after { clip-path: polygon(0 0, 100% 34%, 100% 100%) !important; }
+.globo.puesto[data-punta="der sube"]::after { clip-path: polygon(100% 0, 0 34%, 0 100%) !important; }
 .portada .globo { left: calc(max(24px, (100vw - 1180px) / 2 + 24px) + 464px); max-width: 236px; }
 .sin-movimiento .globo, .sin-movimiento .frase { transition: none; }
 
@@ -45,7 +49,8 @@
 .cierre-guia { position: absolute; left: max(24px, calc((100vw - 1180px) / 2 + 24px)); bottom: 0; width: clamp(150px, 14.5vw, 200px); text-align: left; }
 .cierre-guia .guia-cuerpo { position: relative; width: 100%; }
 .cierre-guia::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: -4px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .8), rgba(0, 0, 0, 0)); }
-.cierre-guia .globo { left: 0; bottom: calc(100% + 18px); width: max-content; max-width: min(220px, var(--ancho, 220px)); }
+.cierre-guia .globo { left: var(--cx, 0px); bottom: calc(100% + 18px); width: max-content; max-width: min(350px, var(--ancho, 350px)); }
+.cierre-guia .globo::after { left: calc(60px - var(--cx, 0px)); }
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) { .cierre { view-timeline-name: --cierre; } .cierre-guia { animation: entra ease-out both; animation-timeline: --cierre; animation-range: entry 35% entry 100%; } @keyframes entra { from { transform: translateX(-60vw); } to { transform: none; } } }
 }
@@ -56,6 +61,21 @@
     .cierre-guia .guia-cuerpo { width: clamp(84px, 22vw, 130px); flex: none; }
     .cierre-guia .globo { position: relative; left: auto; bottom: auto; margin: 0; transform-origin: 0 50%; }
     .cierre-guia .globo::after { left: auto; right: 100%; top: 50%; width: 14px; height: 18px; margin: -9px -1px 0 0; clip-path: polygon(100% 0, 0 60%, 100% 100%); }
+}
+@media (max-width: 767px) {                                                       /* en teléfono, el globo encima de él: así cabe en tres líneas */
+    .cierre-guia { flex-direction: column-reverse; gap: 20px; }
+    .cierre-guia .globo { transform-origin: 50% 100%; }
+    @media (max-height: 700px) { .cierre-guia { gap: 16px; margin-bottom: 18px; } .cierre-guia .guia-cuerpo { width: 66px; } }      /* pantallas bajas: globo, título y botón a la vez */
+    .cierre-guia .globo::after { left: calc(50% - 10px); right: auto; top: 100%; width: 20px; height: 14px; margin: -1px 0 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+}
+/* Muelle: en los teléfonos más chicos, si no hay sitio junto a él, su globo va en la franja negra de abajo, a la izquierda de WhatsApp */
+.fija .globo.muelle, .portada .globo.muelle { position: fixed; z-index: 46; left: 12px; right: auto; top: auto; bottom: calc(6px + env(safe-area-inset-bottom, 0px)); margin: 0; width: max-content; max-width: min(100vw - 94px, var(--ancho, 100vw)); padding: 7px 12px; font-size: 15px; line-height: 1.3; }
+.globo.muelle::after { display: none; }
+.fija:has(.globo.muelle.abierto) { z-index: 46; }
+@media (max-width: 767px) {
+    :root:has(.banda-guia .globo.abierto) { --franja: calc(var(--globo-oro, 98px) + 8px); }
+    :root:has(.globo.muelle.abierto) { --franja: var(--globo-muelle, 98px); }
+    :root:is(:has(.banda-guia .globo.abierto), :has(.globo.muelle.abierto)) .wa-franja { height: calc(max(92px, var(--franja) + 10px) + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--negro) calc(max(72px, var(--franja) + 2px) + env(safe-area-inset-bottom, 0px)), rgba(5, 5, 5, 0)); }
 }
 @media (max-height: 540px) and (min-aspect-ratio: 9/10) { .guia, .fija .globo, .portada .globo, .banda-guia { display: none; } }
 
@@ -82,11 +102,11 @@
 .banda-guia.a-la-vista { visibility: visible; }
 .banda-guia .guia-cuerpo { position: absolute; left: 0; bottom: 14px; width: 100%; }
 .banda-guia::before { content: ''; position: absolute; left: 4%; right: 4%; bottom: 8px; height: 12px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0)); }
-.banda-guia .globo { left: 126px; bottom: 20px; width: max-content; max-width: min(300px, var(--ancho, 300px)); }
+.banda-guia .globo { left: 126px; bottom: 12px; width: max-content; max-width: min(350px, var(--ancho, 350px)); }
 .banda-guia .globo::after { left: auto; right: 100%; top: 50%; width: 14px; height: 18px; margin: -9px -1px 0 0; clip-path: polygon(100% 0, 0 60%, 100% 100%); }
 @media (max-width: 767px) {
     .banda-guia { position: fixed; z-index: 46; left: 14px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: 60px; height: 84px; }
     .banda-guia .guia-cuerpo { bottom: 0; }
-    .banda-guia .globo { left: 82px; bottom: -3px; max-width: min(100vw - 180px, var(--ancho, 100vw)); padding: 10px 13px; font-size: 15px; line-height: 1.36; border-radius: 16px; }
+    .banda-guia .globo { left: 76px; bottom: -3px; max-width: min(100vw - 172px, var(--ancho, 100vw)); padding: 8px 12px; font-size: 15px; line-height: 1.3; border-radius: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .globo, .frase { transition: none; } }

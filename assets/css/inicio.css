@@ -218,7 +218,7 @@ html.sobre-pin { cursor: pointer; }
     .anda .lingote:is(:hover, :focus-within) .brillo b { animation: pasa 6s ease-in-out var(--turno, 0s) infinite backwards, pasa2 1.1s ease-in-out both; }
     .anda .lingote:is(:hover, :focus-within) .brillo u { animation: queda 6s ease-in-out var(--turno, 0s) infinite backwards, queda2 1.1s ease-in-out both; }
 }
-.oculta .anda :is(i, s, b, u), .oculta .anda :is(s, .lingote)::after { animation-play-state: paused !important; }
+.oculta .anda :is(b, u), .oculta .anda .lingote::after { animation-play-state: paused !important; }
 .lingote h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(27px, 2.3vw, 32px); line-height: 1.12; letter-spacing: -.012em; }
 .lingote-que { margin-bottom: 28px; font-size: 16.5px; line-height: 1.5; }
 .lingote .precio { color: #1A1204; font-weight: 500; margin: 18px 0; padding-bottom: 18px; width: 100%; border-bottom: 1px solid rgba(26, 18, 4, .35); }
@@ -250,25 +250,16 @@ html.sobre-pin { cursor: pointer; }
 
 /* Cierre */
 .cierre { position: relative; isolation: isolate; overflow: hidden; background: var(--negro); padding: clamp(110px, 14vw, 200px) 0; text-align: center; }
-/* Fondo vivo: el mapa de curvas deriva en un óvalo muy lento (28 s, sin corte) y una luz cruza las líneas. Misma técnica del lingote. */
-.curvas, .curvas :is(i, s) { position: absolute; inset: 0; }
-.curvas i { inset: -8%; }
-.curvas s::before, .curvas s::after { content: ''; position: absolute; inset: 0; background: #D4AF37; opacity: .5; }
-.curvas s::after { background: radial-gradient(circle at 17% 34%, #FFEFB5, #0000 13%), radial-gradient(circle at 84% 62%, #FFEFB5, #0000 15%), radial-gradient(circle at 70% 16%, #FFEFB5, #0000 9%); opacity: 0; }
-.curvas b, .curvas u { position: absolute; left: 0; top: 0; height: 100%; }
-.curvas b { width: 60%; transform: translateX(-140%) skewX(-22deg); -webkit-mask: linear-gradient(90deg, #0000 16%, #000 42% 58%, #0000 84%); mask: linear-gradient(90deg, #0000 16%, #000 42% 58%, #0000 84%); }
-.curvas u { width: 166.67%; transform-origin: 30% 50%; transform: skewX(22deg) translateX(84%); background: #FFEBA8; }
-.curvas u, .curvas s::before, .curvas s::after { -webkit-mask: url('/assets/img/curvas-cierre.svg') center / cover no-repeat; mask: url('/assets/img/curvas-cierre.svg') center / cover no-repeat; }
-.anda .curvas i { animation: va 14s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
-.anda .curvas s { animation: viene 14s cubic-bezier(.37, 0, .63, 1) -7s infinite alternate; }
-.anda .curvas s::after { animation: destella 5.5s ease-in-out infinite alternate; }
-.anda .curvas b { animation: cruza 11s ease-in-out infinite; }
-.anda .curvas u { animation: calma 11s ease-in-out infinite; }
-@keyframes va { from { transform: translateX(-3.4%); } to { transform: translateX(3.4%); } }
-@keyframes viene { from { transform: translateY(-4%); } to { transform: translateY(4%); } }
-@keyframes destella { 0%, 35% { opacity: 0; } 100% { opacity: .75; } }
-@keyframes cruza { 0% { transform: translateX(-140%) skewX(-22deg); } 80%, 100% { transform: translateX(210%) skewX(-22deg); } }
-@keyframes calma { 0% { transform: skewX(22deg) translateX(84%); } 80%, 100% { transform: skewX(22deg) translateX(-126%); } }
+/* Fondo: un latido. Las curvas (i) no se mueven. La luz (b y u) entra desde los bordes hacia el centro en dos pulsos seguidos,
+   lub-dub, y descansa: 62 latidos por minuto. Solo se ve sobre las líneas (s). Todo es transform y opacity, a la vista y con la pestaña abierta. */
+.curvas, .curvas :is(i, s, b, u) { position: absolute; inset: 0; }
+.curvas i, .curvas s { -webkit-mask: url('/assets/img/curvas-cierre.svg') center / cover no-repeat; mask: url('/assets/img/curvas-cierre.svg') center / cover no-repeat; }
+.curvas i { background: #D4AF37; opacity: .5; }
+.curvas :is(b, u) { background: radial-gradient(closest-side, #0000 30%, rgba(255, 236, 170, .65) 54%, #FFECAA 72%, rgba(255, 236, 170, .6) 88%, #0000 100%); opacity: 0; }
+.anda .curvas b { animation: lub .96s linear infinite; }
+.anda .curvas u { animation: dub .96s linear infinite; }
+@keyframes lub { 0% { transform: scale(1.8); opacity: 0; animation-timing-function: cubic-bezier(.25, .5, .5, 1); } 9% { opacity: 1; } 34% { opacity: 1; } 48%, 100% { transform: scale(.4); opacity: 0; } }
+@keyframes dub { 0%, 24% { transform: scale(1.8); opacity: 0; animation-timing-function: cubic-bezier(.25, .5, .5, 1); } 33% { opacity: .8; } 58% { opacity: .75; } 72%, 100% { transform: scale(.4); opacity: 0; } }
 .curvas { z-index: -1; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.15) 20%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.15) 20%, #000 60%, transparent 100%); }
 .cierre-logo { width: auto; height: 112px; margin: 0 auto 32px; }
 .cierre h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5.6vw, 78px); line-height: 1.08; letter-spacing: -.022em; color: #FFFFFF; font-variant-numeric: lining-nums; max-width: 15ch; margin: 0 auto 40px; text-wrap: balance; }
@@ -296,8 +287,8 @@ html.sobre-pin { cursor: pointer; }
     .lugar { margin-bottom: 6px; }
     .portada-texto { margin: 16px 0 24px; }
     .lingote { padding: 30px 24px 26px; }
+    .curvas { -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.17) 34%, #000 74%, transparent 108%); mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0,0,0,.17) 34%, #000 74%, transparent 108%); }      /* el título ocupa casi todo el ancho: la calma del centro, más grande */
     .lingote::after { box-shadow: 0 0 22px 0 rgba(244, 211, 94, .34); }      /* más liviano en teléfono */
-    .curvas s::after { display: none; }
     .lingote .precio { font-size: 16px; }
     .lingote .precio strong { font-size: 2.1em; }
     .oro .oro-btn, .banda .oro-btn { flex: 1 1 100%; }

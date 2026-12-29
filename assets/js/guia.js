@@ -20,7 +20,7 @@
     var banda = document.getElementById('banda-guia'), bandaFoto = banda && banda.querySelector('.guia-cuerpo'), franja = document.getElementById('oro-banda'), campo = franja && franja.querySelector('input[type=email]'), escena = document.getElementById('escena');
     var recursos = document.getElementById('recursos'), servicios = document.getElementById('servicios');
     var aparte = false, lejos = 0, callado = -1, paradaVista = 0, seVa = 0;      // en teléfono, mientras hay una tarjeta de pin abierta, sale caminando (lejos: de 0 a 1); al cerrarla vuelve, sin repetir su globo en esa parada (callado)
-    var sitio = [], ancho = 1, W = 1, H = 1, suelo = 34, vertical = false, bot = null, abierto = -1, visible = false;
+    var sitio = [], ancho = 1, W = 1, H = 1, suelo = 34, vertical = false, bot = null, abierto = -1, visible = false, altoOro = 0;
     var apoyo = paradas.map(function (p) { return p.querySelector('h1, .ficha'); }), textos = paradas.map(function (p) { return p.querySelector('.caja, .ficha'); });
 
     function medir() {
@@ -34,9 +34,17 @@
         var k = [W, H, !!(escena && escena.mapa), document.fonts ? document.fonts.status : ''].join();      // los globos solo se vuelven a acomodar si algo cambió
         if (k !== clave) {
             clave = k; lugares = []; if (abierto >= 0) acomoda(abierto);
-            [[vGlobo('.banda-guia'), W < 768 ? W - 180 : 300], [vGlobo('.cierre-guia'), 220]].forEach(function (q) { if (q[0]) cine(q[0], q[1]); });
+            var g = vGlobo('.banda-guia'); if (g) { altoOro = cine(g, W < 768 ? W - 172 : 350)[1]; raiz.style.setProperty('--globo-oro', altoOro + 'px'); }
+            g = vGlobo('.cierre-guia'); if (g) alCierre(g);
         }
         if (!bot) acompana();
+    }
+    // El del cierre: entre el borde de la pantalla y el título, sin tocarlo; la punta sigue saliendo de él. En pantallas angostas va a su lado o, en teléfono, encima.
+    function alCierre(g) {
+        g.style.setProperty('--cx', '0px'); if (vertical || W <= 1180) { cine(g, Math.min(350, W < 768 ? W - 48 : 350)); return; }
+        var r = document.createRange(); r.selectNodeContents(document.querySelector('#cierre h2'));
+        var tope = Math.min.apply(0, Array.prototype.map.call(r.getClientRects(), function (q) { return q.left; })) - 22, x = Math.max(24, (W - 1180) / 2 + 24), b = cine(g, Math.min(350, tope - 24))[0];
+        g.style.setProperty('--cx', Math.min(0, tope - b - x) + 'px');
     }
     function vGlobo(s) { return document.querySelector(s + ' .globo'); }
     function curva(x) { x = Math.min(Math.max(x, 0), 1); return x * x * (3 - 2 * x); }
@@ -74,7 +82,7 @@
         var L = g.querySelectorAll('.frase'), n = 0, reloj = 0, si = false;
         function pon(k) {
             n = k; clearTimeout(reloj); for (var i = 0; i < L.length; i++) L[i].classList.toggle('ve', i === k);
-            if (k < L.length - 1) reloj = setTimeout(sigue, 3000 + 1000 * Math.min(1, Math.max(0, (L[k].textContent.length - 28) / 23)));      // de 3 a 4 segundos, según lo larga que sea
+            if (k < L.length - 1) reloj = setTimeout(sigue, Math.max(4000, L[k].textContent.length / 15 * 1000));      // lo que toma leerla: 1 segundo cada 15 letras, 4 como mínimo
         }
         function sigue() { if (document.hidden || document.body.style.overflow === 'hidden') reloj = setTimeout(sigue, 700); else pon(n + 1); }      // con la pestaña oculta o una ventana encima, espera
         g.addEventListener('click', function () { if (si && n < L.length - 1) pon(n + 1); });
@@ -103,7 +111,7 @@
         var g = globos[i]; if (!g || lugares[i] || !W) return; lugares[i] = true;
         var o = g.parentElement.getBoundingClientRect(), M = escena.mapa && escena.mapa.zonas ? escena.mapa.zonas(i) : [], E = [], s = sitio[i], j;
         function caja(q, m) { if (q.width) E.push([q.left - o.left - m, q.top - o.top - m, q.right - o.left + m, q.bottom - o.top + m]); }
-        M.forEach(function (z) { if (z[4]) { E.push([z[0] - 34, z[1] - 32, z[2] + 34, z[3]]); } else E.push([z[0] - 3, z[1] - 3, z[2] + 3, z[3] + 3]); });      // z[4]: el nombre de una región
+        M.forEach(function (z) { if (z[4]) { E.push([z[0] - 34, z[1] - 32, z[2] + 34, z[3]]); } else E.push([z[0] - 7, z[1] - 7, z[2] + 7, z[3] + 7]); });      // z[4]: el nombre de una región
         // La ficha, en su sitio final aunque todavía esté subiendo
         var f = apoyo[i], cima = i ? f.offsetTop : f.getBoundingClientRect().top - o.top; if (i) E.push([f.offsetLeft - 10, cima - 10, f.offsetLeft + f.offsetWidth + 10, cima + f.offsetHeight + 10]);
         else textos[0].querySelectorAll('h1, p, a').forEach(function (e) { if (e.matches('a')) return caja(e.getBoundingClientRect(), 8); var r = document.createRange(); r.selectNodeContents(e); for (var k = 0, L = r.getClientRects(); k < L.length; k++) caja(L[k], 4); });
@@ -111,21 +119,28 @@
         if (!vertical) E.push([izq, 0, izq + 440, H]); if (w0 && W >= 1360) { var q = w0.getBoundingClientRect(); E.push([q.left - 10, q.top - 10, W, H]); }
         var pie = vertical ? cima + (i ? 0 : -12) : H - suelo, ax = s.x + ancho / 2, boca = pie - ancho * 1.02;
         E.push([s.x - ancho * .16, pie - ancho * 1.5, s.x + ancho * 1.16, pie]);                        // él, con los brazos abiertos
+        g.classList.remove('muelle', 'justo'); var letra = getComputedStyle(g), renglon = parseFloat(letra.lineHeight) || 23, relleno = parseFloat(letra.paddingTop) * 2, cuerpo = parseFloat(letra.fontSize);
         function libre(l, t, r, b) { for (j = 0; j < E.length; j++) if (l < E[j][2] && r > E[j][0] && t < E[j][3] && b > E[j][1]) return false; return true; }
         var mejor = null, menos = 1e9, ultimo = ''; g.classList.toggle('mueve', g.classList.contains('puesto') && g.classList.contains('abierto')); g.classList.add('puesto');      // si ya estaba a la vista, se desliza
         // Si no hay sitio con el margen interior de siempre (teléfonos muy bajos), se intenta con uno más justo. La letra no cambia.
-        for (var justo = 0; justo < 2 && !mejor; justo++) for (var w = Math.min(300, W - 24); w >= 112; w -= 12) {
-            g.classList.toggle('justo', !!justo); var med = cine(g, w), b = med[0], h = med[1]; if (b + 'x' + h === ultimo) continue; ultimo = b + 'x' + h;
+        for (var justo = 0; justo < 2 && !mejor; justo++) for (var w = Math.min(380, W - 16); w >= 180; w -= 12) {
+            g.classList.toggle('justo', !!justo); var med = cine(g, w), b = med[0], h = med[1]; if (b + 'x' + h === ultimo) continue; ultimo = b + 'x' + h; var lineas = Math.round((h - (justo ? 12 : relleno)) / (justo ? cuerpo * 1.3 : renglon));
             for (var y = techo; y + h <= piso; y += 5) for (var x = 8; x + b <= W - 8; x += 5) {
-                var dx = Math.max(x - ax, 0, ax - x - b), dy = Math.max(y - boca, 0, boca - y - h), c = Math.hypot(dx, dy) + h * .4; if (c >= menos) continue;
+                var dx = Math.max(x - ax, 0, ax - x - b), dy = Math.max(y - boca, 0, boca - y - h), c = Math.hypot(dx, dy) + h * .4 + Math.max(0, lineas - 3) * 100; if (c >= menos) continue;
                 // La punta del globo mira hacia él: por el costado si están a la misma altura; si no, por abajo o por arriba.
                 var lado = dx > 0 && dx >= dy, px = lado ? 0 : Math.min(Math.max(ax - x, 26), b - 26), py = lado ? Math.min(Math.max(boca - y, 18), h - 18) : 0, izqda = ax < x;
                 if (!libre(x, y, x + b, y + h) || (lado ? !libre(izqda ? x - 13 : x + b, y + py - 9, izqda ? x : x + b + 13, y + py + 9) : boca > y ? !libre(x + px - 10, y + h, x + px + 10, y + h + 13) : !libre(x + px - 10, y - 13, x + px + 10, y))) continue;
-                menos = c; mejor = [x, y, b, lado ? (izqda ? 'izq' : 'der') : boca > y ? 'abajo' : 'arriba', lado ? py : px, med[2], justo];
+                menos = c; mejor = [x, y, b, lado ? (izqda ? 'izq' : 'der') : boca > y ? 'abajo' : 'arriba', lado ? py : px, med[2], justo, lineas];
             }
         }
-        g.classList.toggle('puesto', !!mejor); if (!mejor) { lugares[i] = 'sin sitio'; return; }
-        g.classList.toggle('justo', !!mejor[6]); g.style.setProperty('--ancho', mejor[5] + 'px'); g.style.setProperty('--gx', mejor[0] + 'px'); g.style.setProperty('--gy', mejor[1] + 'px'); g.style.setProperty('--punta', mejor[4] + 'px'); g.dataset.punta = mejor[3]; lugares[i] = mejor;
+        // En teléfono, si junto a él no entra en tres líneas y abajo sí queda más corto: al muelle, la franja negra de abajo, a la izquierda de WhatsApp.
+        if (!mejor || W < 768 && mejor[7] > 3) {
+            var era = g.className; g.classList.remove('puesto', 'justo', 'mueve'); g.classList.add('muelle'); var m = cine(g, W - 94)[1];
+            if (!mejor || Math.round((m - 14) / 19.5) < mejor[7]) { raiz.style.setProperty('--globo-muelle', m + 'px'); lugares[i] = 'muelle'; return; }
+            g.className = era;
+        }
+        g.classList.add('puesto');
+        g.classList.toggle('justo', !!mejor[6]); g.style.setProperty('--ancho', mejor[5] + 'px'); g.style.setProperty('--gx', mejor[0] + 'px'); g.style.setProperty('--gy', mejor[1] + 'px'); g.style.setProperty('--punta', mejor[4] + 'px'); g.dataset.punta = mejor[3] + (/izq|der/.test(mejor[3]) && boca < mejor[1] - 8 ? ' sube' : ''); lugares[i] = mejor;
     }
 
     /* ---------- Dónde está después del viaje ---------- */
@@ -133,7 +148,7 @@
     function enZona() {                                                                               // la franja El Oro de la Semana está a la vista
         if (!banda || !campo || !banda.offsetWidth) return false;
         var t = barra ? barra.getBoundingClientRect().bottom : 0, m = casa === bandaFoto || banda.classList.contains('a-la-vista') ? 36 : 0, q = campo.getBoundingClientRect(), r = franja.getBoundingClientRect();
-        return W < 768 ? q.top > t + 8 - m && q.bottom < H - 104 + m : r.top > t - 24 - m && r.bottom + 128 < (W < 1360 ? H - 92 : H) + m;
+        return W < 768 ? q.top > t + 8 - m && q.bottom < H - Math.max(104, altoOro + 14) + m : r.top > t - 24 - m && r.bottom + 128 < (W < 1360 ? H - 92 : H) + m;
     }
     function parte(e) {                                                                               // cuánto se ve de su figura grande, de 0 a 1
         if (!e) return 0; var c = e.getBoundingClientRect(), t = barra ? barra.getBoundingClientRect().bottom : 0;
