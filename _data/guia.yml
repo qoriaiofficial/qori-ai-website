@@ -1,9 +1,25 @@
-# Frases del guía QoriBot en la página de inicio (textos exactos de Prime).
-portada: "¡Hola! Soy QoriBot. Te acompaño por el Perú."
-costa: "En la Costa nace la inspiración: tu negocio, listo en redes."
-sierra: "En la Sierra está la sabiduría: tu página web profesional."
-selva: "En la Selva todo cobra vida: tu marketing, mes a mes."
-cierre: "¿Empezamos? Escríbenos por WhatsApp."
+# Lo que dice QoriBot en la página de inicio (textos exactos de Prime). En cada parada, sus globos salen uno tras otro.
+portada:
+  - "Soy QoriBot, guía de QORI AI."
+  - "El conocimiento es el oro del Perú."
+  - "Acompáñame a convertirlo en valor."
+costa:
+  - "La Costa vio nacer a Caral, hace 5,000 años."
+  - "Esa inspiración hoy impulsa tu contenido en redes."
+sierra:
+  - "La Sierra guarda la sabiduría de los incas."
+  - "Machu Picchu sigue en pie tras más de cinco siglos."
+  - "Así construimos tu web: con bases que perduran."
+selva:
+  - "La Selva cubre más de la mitad del Perú."
+  - "Su vida enseña: una marca crece con constancia."
+oro:
+  - "Cada viernes llega El Oro de la Semana."
+  - "Las 5 noticias de IA que importan, explicadas."
+  - "Gratis, en tu correo. Suscríbete aquí."
+cierre:
+  - "El conocimiento solo vale cuando se aplica."
+  - "Tu siguiente paso: escríbenos por WhatsApp."
 # Imagen fija (render de frente): mientras llega el 3D y en modo sin movimiento. La @2x mide el doble.
 # En /assets/img/qoribot/ también están tres-cuartos, lado y espalda, recortadas y aprobadas; hoy no se usan.
 vistas:

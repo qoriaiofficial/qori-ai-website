@@ -11,7 +11,7 @@ import {
   Texture, LinearFilter, LinearMipmapLinearFilter
 } from './vendor/three-qori.min.js?v=3';
 import { PINES } from './pines.js';
-export { crearRotulo } from './ciudades.js?v=2';
+export { crearRotulo } from './ciudades.js?v=3';
 
 const ALTURA = 0.000135;         // unidades por metro (1 unidad = 1 grado): relieve exagerado unas 15 veces
 const LON0 = -75, LAT0 = -9.2, K = Math.cos(LAT0 * Math.PI / 180);
@@ -238,11 +238,30 @@ export async function crearMapa({ canvas, base = '/assets/3d/', permitirSoftware
     }).filter(c => c.a > 0 && c.x > 0 && c.x < W && c.y > 0 && c.y - c.h < H);
   }
 
+  /* Espacio que ocupan los pines con la parada k ya abierta, en px: [izquierda, arriba, derecha, abajo]. En la portada, todo lo que
+     recorren con la deriva de la cámara. Los globos de QoriBot se colocan fuera de aquí (guia.js). */
+  function zonas(k) {
+    if (canvas.clientWidth !== W || canvas.clientHeight !== H) tamano(renderer.getPixelRatio());
+    const c2 = camera.clone(), T = tomas[k], h = altoPin[k ? 1 : 0], D = T.d * factor, L = [];
+    const lista = LUGARES.filter(c => !k || c.r === k - 1).map(c => c.pos).concat(k ? [] : Object.values(PARADAS)), n = lista.length - (k ? 0 : 3);
+    for (const dg of k ? [0] : [-5.5, 0, 5.5]) for (const de of k ? [0] : [-1.6, 0, 1.6]) {
+      const e = (T.e + de) * Math.PI / 180, g = (T.g + dg) * Math.PI / 180; mira.set(...T.t);
+      c2.position.set(Math.sin(g) * Math.cos(e), Math.sin(e), Math.cos(g) * Math.cos(e)).multiplyScalar(D).add(mira); c2.lookAt(mira);
+      c2.setViewOffset(W, H, (.5 - enc[k][0]) * W, (.5 - enc[k][1]) * H, W, H); c2.updateMatrixWorld();
+      lista.forEach((pos, i) => {
+        v3.copy(pos).applyMatrix4(c2.matrixWorldInverse); const lejos = -v3.z / D; if (k && lejos > 1.95) return; v3.applyMatrix4(c2.projectionMatrix);
+        const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H, q = L[i] || (L[i] = [1e9, 1e9, -1e9, -1e9, i >= n]);
+        q[0] = Math.min(q[0], x - h * .36); q[1] = Math.min(q[1], y - h); q[2] = Math.max(q[2], x + h * .36); q[3] = Math.max(q[3], y + 2);
+      });
+    }
+    return L.filter(Boolean);
+  }
+
   tamano(1);
   if (renderer.extensions.has('KHR_parallel_shader_compile')) await renderer.compileAsync(scene, camera);
 
   return {
-    tamano, cuadro, etiquetas, ciudades, lugares: LUGARES, pedir() {},
+    tamano, cuadro, etiquetas, ciudades, zonas, lugares: LUGARES, pedir() {},
     marcar(i) { u.uSel.value = i < 0 ? -9 : i; },
     ir(n, ya) { meta = Math.min(Math.max(n, 0), 3); if (ya) p = meta; },
     progreso: () => p,

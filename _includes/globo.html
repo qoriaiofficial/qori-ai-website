@@ -1,0 +1,2 @@
+{%- comment -%} Globos de QoriBot en una parada: "frases" es una lista de _data/guia.yml. Se ven de a uno (assets/js/guia.js); el lector de pantalla los lee juntos, una sola vez. {%- endcomment -%}
+<div class="globo" aria-hidden="true">{% for f in include.frases %}<span class="frase">{{ f }}</span>{% endfor %}</div><p class="sr-only">{{ include.frases | join: " " }}</p>

@@ -10,7 +10,7 @@ export function crearRotulo({ mapa, escena }) {
   let elegida = -1, juntas = [], texto = '', tacto = false, px = 0, py = 0, bajo = null, ancho = 0, alto = 0;
 
   // Un pin tapado por una ficha, el menú, un botón, una ventana o QoriBot no responde.
-  const tapa = e => !e || !e.closest('#recorrido') || e.closest('a, button, .ficha');
+  const tapa = e => !e || !e.closest('#recorrido') || e.closest('a, button, .ficha, .globo');
   function libre(c) {
     if (c.a < .5 || tapa(document.elementFromPoint(c.x, c.y - c.h * .6))) return false;
     const y = c.y - c.h * .6; return !estorbos().some(r => c.x > r.left + 3 && c.x < r.right - 3 && y > r.top + 3 && y < r.bottom - 3);
@@ -68,7 +68,7 @@ export function crearRotulo({ mapa, escena }) {
     if (tarjeta.abierta() < 0) { alAbrir = donde; origen = i; } tarjeta.abrir(i, mapa.lugares[i], [R[(j + n - 1) % n], R[(j + 1) % n]]); elige(i);
     if (guia().aparta) guia().aparta(true); mapa.pedir();
   }
-  const fuera = e => tarjeta.abierta() >= 0 && !tarjeta.el.contains(e);
+  const fuera = e => tarjeta.abierta() >= 0 && !tarjeta.el.contains(e) && !e.closest('.globo');      // tocar el globo de QoriBot solo pasa al siguiente
   // Al seguir el viaje, la tarjeta se cierra igual que la ficha de su región.
   // Pasada la mitad del viaje ya cuenta la parada siguiente: los enlaces (/#costa) dejan la página justo en su borde.
   function estado(e) { const i = e.t > .5 ? e.i + 1 : e.i; leido = e.texto; if (donde !== i) { donde = i; sucio = true; } if (tarjeta.abierta() >= 0 && e.texto[alAbrir] < .6) tarjeta.cerrar(false); }
