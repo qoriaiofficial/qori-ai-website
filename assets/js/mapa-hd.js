@@ -72,7 +72,7 @@ const F1 = /* glsl */`
     }`;
 const F2 = /* glsl */`
     if (kf > 0.) {
-      float fbF = fwidth(frF), dF = smoothstep(.5 - fbF, .5 + fbF, frF); float base = mix(.45, textureLod(uLuzF, qf, 6.).r, .75 * (1. - uCerca)), tono = mix(.47, .45, uCerca) + (luzF - base) * mix(1.65, 1., uCerca) + (base - .45) * .35 + .07 * exp(-brillo * brillo * .06) - dot(vW.xz, vec2(.004, .004)) + smoothstep(.22, .55, alt) * .05 * (1. - uCerca);
+      float fbF = fwidth(frF), dF = smoothstep(.5 - fbF, .5 + fbF, frF); float base = mix(.45, textureLod(uLuzF, qf, 6.).r, .75 * (1. - uCerca)), tono = mix(.505, .45, uCerca) + (luzF - base) * mix(1.8, 1., uCerca) + (base - .45) * .35 + .07 * exp(-brillo * brillo * .06) - dot(vW.xz, vec2(.004, .004)) + smoothstep(.22, .55, alt) * .05 * (1. - uCerca);
       vec3 metalF = oroF(tono); metalF = mix(metalF, vec3(1., .965, .87) * mix(.42, 1.02, smoothstep(.05, .55, luzF)), nieveF * .92);
       vec3 noche = NOCHE + vec3(.100, .072, .022) * exp(-dot(lej, lej) * 2.4) + vec3(.66, .47, .13) * pow(cerca, 9.);
       dorado = mix(dorado, mix(noche, metalF, dF), kf); dentro = mix(dentro, dF, kf); alt = mix(alt, texture2D(uAlturasF, qf).r, kf);
@@ -82,7 +82,7 @@ const F3 = /* glsl */`
       float pF = abs(frF - .5) / max(fwidth(frF), 1e-4);      // frontera, fina y nítida a cualquier distancia
       c = mix(c, mix(vec3(1., .885, .53), vec3(.97, .80, .46), n), (1. - smoothstep(.6, mix(1.5, 1.8, n), pF)) * mix(.95, .28, n) * kf);
       // El Pacífico junto a la costa: un temblor oscuro con hilos de luz
-      float ola = nubes(vW.xz * vec2(9., 15.) + vec2(uTn * .10, -uTn * .06)), orilla = marF * costaF * costaF; vec2 g2 = vW.xz * vec2(30., 44.);
+      float ola = nubes(vW.xz * vec2(9., 15.) + vec2(uTn * .10, -uTn * .06)), orilla = marF * costaF * costaF * mix(smoothstep(.30, .62, cerca), 1., n); vec2 g2 = vW.xz * vec2(30., 44.);
       c += marF * kf * (vec3(.40, .285, .085) * mix(1., .55, n) * (smoothstep(.56, .84, ola) * orilla * .42 + rayo(g2) * orilla * .75) - vec3(.02, .035, .045) * smoothstep(.55, .25, ola) * orilla * n);
       // Los cinco ríos: hilos de oro encendido
       float corre = .86 + .14 * sin((vW.x * 2.1 - vW.z * 1.7) * 5. + uTn * .55 + ruido(vW.xz * 3.) * 6.), en = kf * mix(dentro, max(dentro, .8), n);

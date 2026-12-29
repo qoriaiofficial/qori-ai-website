@@ -1,12 +1,13 @@
 /* QORI AI: estilos compartidos de todas las páginas (base, menú, pie, botón de WhatsApp, newsletter). */
 /* Clash Display para los títulos y Satoshi para todo lo demás. Son los archivos oficiales de Fontshare, sin modificar (la licencia no deja recortarlos: assets/fonts/LICENCIAS.md).
-   Satoshi va un 4 % más grande: a igual tamaño, sus letras son más bajas que las de la tipografía anterior. */
+   Satoshi va un 4 % más grande (sus letras son más bajas que las de la tipografía anterior) y Clash Display un 8 % más chica (son más anchas):
+   así cada texto ocupa lo mismo que antes. */
 @font-face { font-family: 'Satoshi'; src: url('/assets/fonts/Satoshi-Variable.woff2') format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; size-adjust: 104%; }
-@font-face { font-family: 'Clash Display'; src: url('/assets/fonts/ClashDisplay-Variable.woff2') format('woff2'); font-weight: 200 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Clash Display'; src: url('/assets/fonts/ClashDisplay-Variable.woff2') format('woff2'); font-weight: 200 700; font-style: normal; font-display: swap; size-adjust: 92%; }
 
 /* Letras de reserva con las mismas medidas: el texto no salta cuando llega la tipografía. */
 @font-face { font-family: 'Satoshi reserva'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); ascent-override: 102.67%; descent-override: 24.4%; line-gap-override: 10.17%; size-adjust: 102.3%; }
-@font-face { font-family: 'Clash reserva'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); ascent-override: 84.54%; descent-override: 23.75%; line-gap-override: 8.55%; size-adjust: 105.28%; }
+@font-face { font-family: 'Clash reserva'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); ascent-override: 84.54%; descent-override: 23.75%; line-gap-override: 8.55%; size-adjust: 96.85%; }
 
 /* Base mínima, sin peso: cualquier otra regla le gana. */
 :where(*, *::before, *::after) { box-sizing: border-box; border: 0 solid; }
@@ -248,7 +249,7 @@ main.interior + .pie { margin-top: 72px; }
         }
 
 /* Títulos: Clash Display */
-.titular, .titular.tracking-tight { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; letter-spacing: -.01em; }
+.titular, .titular.tracking-tight { font-family: var(--titulos); word-spacing: .025em; font-weight: 500; letter-spacing: -.01em; }
 
 /* ===== Nuevo: artículos y newsletter ===== */
 .qori-prose { color: #D6D6D6; font-size: 1rem; line-height: 1.75; }

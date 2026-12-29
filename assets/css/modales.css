@@ -59,7 +59,7 @@
     margin-bottom: 4px;
 }
 .modal h2 {
-    font-family: var(--titulos); word-spacing: .06em;
+    font-family: var(--titulos); word-spacing: .025em;
     font-size: 38px;
     line-height: 1.2;
     font-weight: 500; letter-spacing: -.01em;
@@ -74,7 +74,7 @@
     margin: 0 0 28px;
 }
 .modal-content h3 {
-    font-family: var(--titulos); word-spacing: .06em;
+    font-family: var(--titulos); word-spacing: .025em;
     font-size: 20px;
     font-weight: 500;
     margin: 24px 0 8px;
@@ -104,7 +104,7 @@
     margin: 32px 0 10px;
 }
 .m-statement {
-    font-family: var(--titulos); word-spacing: .06em;
+    font-family: var(--titulos); word-spacing: .025em;
     font-weight: 500;
     font-size: 26px;
     line-height: 1.35;
@@ -121,7 +121,7 @@
 }
 .m-closing { text-align: center; margin-top: 50px; padding-top: 30px; border-top: 1px solid #D4AF372e; }
 .m-closing .m-statement { font-size: 24px; margin: 0 auto 24px; max-width: 480px; }
-.m-signature { font-family: var(--titulos); word-spacing: .06em; font-weight: 500; font-size: 19px; color: #F4D35E; margin: 0 0 8px; }
+.m-signature { font-family: var(--titulos); word-spacing: .025em; font-weight: 500; font-size: 19px; color: #F4D35E; margin: 0 0 8px; }
 .m-tagline { font-size: 11px; letter-spacing: 1.5px; color: #B8B8B8; }
 
 /* --- modal --- */
