@@ -48,7 +48,7 @@
         // Navegadores que todavía no mueven el fondo con la página por su cuenta: aquí, con la misma cuenta de inicio.css
         if (!CSS.supports('animation-timeline: view()')) {
             var L = document.querySelectorAll('.medio'), id = 0, mueve = function () {
-                id = 0; [].forEach.call(L, function (s) { if (!s.classList.contains('anda')) return; var r = s.getBoundingClientRect(), h = window.innerHeight; s.querySelector('.relieve div').style.transform = 'translateY(' + ((h - r.top) / (h + r.height) * 160 - 80).toFixed(1) + 'px)'; });
+                id = 0; [].forEach.call(L, function (s) { var r = s.getBoundingClientRect(), h = window.innerHeight; if (r.top < h + 400 && r.bottom > -400) s.querySelector('.relieve div').style.transform = 'translateY(' + ((h - r.top) / (h + r.height) * 160 - 80).toFixed(1) + 'px)'; });
             };
             window.addEventListener('scroll', function () { if (!id) id = requestAnimationFrame(mueve); }, { passive: true }); mueve();
         }
