@@ -109,6 +109,7 @@
         if (document.body.style.overflow === 'hidden') { antes = 0; return; }                     // hay una ventana abierta encima
         ys = quieto || Math.abs(y - ys) < .4 ? y : ys + (y - ys) * (1 - Math.exp(-dt * 7));
         ultimo = estado(ys);
+        if (window.QORI_VIAJE) window.QORI_VIAJE(mapa ? ultimo.p : ultimo.i + (ultimo.t > .5 ? 1 : 0));      // el sonido, si está encendido: sale en el mismo cuadro en que arranca la cámara
         var sigue = pintar(ultimo, Math.min(dt, .1)) || ys !== y;
         if (window.QORI_GUIA) window.QORI_GUIA.cuadro(ultimo, dt, quieto || ahorro);
         if (mapa && sigue) vigilar(dt);

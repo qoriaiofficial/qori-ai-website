@@ -1,13 +1,13 @@
 /* QORI AI · Sonido opcional: una música suave y cinco efectos.
    Este archivo y el audio se bajan recién cuando el visitante enciende el sonido (botón de la cabecera, ver qori.js).
-   No cambia nada del sitio: solo mira lo que pasa en la página (se abre una tarjeta, llega una región, habla QoriBot) y lo acompaña. */
+   No cambia nada del sitio: solo mira lo que pasa en la página (se abre una tarjeta, arranca la cámara, habla QoriBot) y lo acompaña. */
 const VOLUMEN = { musica: .25, pin: .45, card: .4, region: .35, qoribot: .4, shimmer: .35 };
 const ESPERA = { pin: .25, card: .15, region: 1.5, qoribot: 1.5, shimmer: 1 };      // segundos mínimos entre dos iguales
 const LAZO = [.25, 77.05];      // la música da la vuelta entre estos segundos; el archivo trae un poco más a cada lado para que no se note
 
-let ctx, musica, suena = false, reloj = 0, voz = null, ultimo = -9;
-const sonidos = {}, antes = {}, ahora = () => performance.now() / 1000;
-const trae = n => fetch(new URL('../audio/' + n + '.m4a?v=1', import.meta.url)).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); })
+let ctx, musica, suena = false, reloj = 0, voz = null;
+const sonidos = {}, comienzo = {}, antes = {}, ahora = () => performance.now() / 1000;
+const trae = (n, priority) => fetch(new URL('../audio/' + n + '.m4a?v=2', import.meta.url), { priority }).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); })
   .then(b => new Promise((si, no) => ctx.decodeAudioData(b, si, no)));
 
 /* Enciende o apaga. El contexto de audio lo crea qori.js dentro del toque del visitante: si no, el teléfono no lo deja sonar. */
@@ -21,22 +21,33 @@ function volumen(v, s, desde) {
   const g = musica.gain, t = ctx.currentTime, a = desde ?? g.value;
   g.cancelScheduledValues(t); g.setValueAtTime(a, t); g.linearRampToValueAtTime(v, t + s);
 }
-function calla() { if (voz) { voz.g.gain.setTargetAtTime(0, ctx.currentTime, .06); voz.f.stop(ctx.currentTime + .4); voz = null; } }
+function calla(s = .06) { if (voz) { const t = ctx.currentTime; voz.g.gain.cancelScheduledValues(t); voz.g.gain.setTargetAtTime(0, t, s); voz.f.stop(t + s * 6); voz = null; } }
+
+/* Al descomprimir, cada navegador deja su propio silencio al inicio: aquí se busca dónde empieza de verdad, para saltarlo al tocar. */
+function arranque(b) {
+  let pico = 0, desde = b.length;
+  const L = [...Array(b.numberOfChannels)].map((_, i) => b.getChannelData(i));
+  L.forEach(c => { for (let i = 0; i < c.length; i++) pico = Math.max(pico, Math.abs(c[i])); });
+  L.forEach(c => { let i = 0; while (i < desde && Math.abs(c[i]) < pico * .08) i++; desde = Math.min(desde, i); });
+  return desde / b.sampleRate;
+}
 
 /* Un efecto a la vez: el nuevo apaga con suavidad al anterior. */
 function toca(n) {
   const t = ahora();
   if (!suena || !sonidos[n] || document.hidden || ctx.state !== 'running' || t - (antes[n] ?? -9) < ESPERA[n]) return;
-  antes[n] = ultimo = t; calla();
+  antes[n] = t; calla(n === 'qoribot' ? .2 : .06);      // el soplo del viaje se apaga despacio bajo la voz de QoriBot, sin corte
   const f = ctx.createBufferSource(), g = ctx.createGain(), esta = { f, g };
-  f.buffer = sonidos[n]; g.gain.value = VOLUMEN[n]; f.connect(g); g.connect(ctx.destination); f.start(); voz = esta;
+  f.buffer = sonidos[n]; g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(VOLUMEN[n], ctx.currentTime + .002);
+  f.connect(g); g.connect(ctx.destination); f.start(0, comienzo[n]); voz = esta;
   f.onended = () => { if (voz === esta) voz = null; };
 }
 
 function arma() {
   musica = ctx.createGain(); musica.gain.value = 0; musica.connect(ctx.destination);
-  Object.keys(ESPERA).forEach(n => trae('sfx-' + n).then(b => { sonidos[n] = b; }).catch(() => {}));
-  trae('qori-musica-loop').then(b => {
+  // Los cinco efectos, primero y ya descomprimidos en memoria: al tocarlos no se baja ni se prepara nada.
+  Object.keys(ESPERA).forEach(n => trae('sfx-' + n, 'high').then(b => { comienzo[n] = arranque(b); sonidos[n] = b; }).catch(() => {}));
+  trae('qori-musica-loop', 'low').then(b => {
     const f = ctx.createBufferSource(); f.buffer = b; f.loop = true; [f.loopStart, f.loopEnd] = LAZO; f.connect(musica); f.start(0, LAZO[0]);
     if (suena) volumen(VOLUMEN.musica, 2, 0);
   }).catch(() => {});
@@ -58,17 +69,32 @@ function mira() {
   carta = titulo();
   document.addEventListener('click', e => { flecha = !!e.target.closest('.carta-antes, .carta-sigue'); setTimeout(() => { tarjeta(); flecha = false; }); }, true);
 
-  /* Viaje: al llegar a otra región, una sola vez por cambio. QoriBot: solo la primera frase de cada parada, cuando ya terminó de sonar lo demás. */
-  const lecturas = $('.portada .caja, .region .ficha'), donde = () => { const f = lecturas.find(x => !x.classList.contains('cerrado')); return f && f.closest('section').id; };
-  let region = donde(); const abiertos = new Set($('.globo.abierto')), dicho = new Map();
-  function viaje() { const r = donde(); if (!r || r === region) return; region = r; if (r !== 'top') toca('region'); }
+  /* Viaje: suena en el mismo cuadro en que la cámara arranca hacia otra región (inicio.js avisa por dónde va, de 0 = portada a 3 = Selva).
+     Una sola vez por cambio: arrepentirse y volver no lo repite. Con imágenes fijas, suena cuando cambia la imagen. */
+  let base = null, hacia = null, parada = 0;
+  const rumbo = n => { if (hacia === n) return; hacia = n; if (n) toca('region'); };
+  window.QORI_VIAJE = p => {
+    const n = Math.round(p), t = ahora();
+    if (Math.abs(p - n) < .002) {
+      if (base === null) base = n;
+      if (n !== base) { rumbo(n); base = n; hacia = null; parada = t; } else if (!parada) parada = t;
+      return;
+    }
+    if (base === null) { base = n; hacia = p > n ? n + 1 : n - 1; }      // se encendió a mitad de un viaje
+    if (parada && t - parada > 1.2) hacia = null; parada = 0;
+    if (Math.abs(p - base) > 1) base = p > base ? Math.floor(p) : Math.ceil(p);
+    rumbo(p > base ? Math.ceil(p) : Math.floor(p));
+  };
+
+  /* QoriBot: solo la primera frase de cada parada, apenas aparece su globo. */
+  const abiertos = new Set($('.globo.abierto')), dicho = new Map();
   function habla(g) {
     if (!g.classList.contains('abierto')) { abiertos.delete(g); return; }
     if (abiertos.has(g)) return; abiertos.add(g); if (ahora() - (dicho.get(g) ?? -99) < 8) return;
-    setTimeout(() => { if (abiertos.has(g)) { dicho.set(g, ahora()); toca('qoribot'); } }, Math.max(150, 1200 - (ahora() - ultimo) * 1000));
+    dicho.set(g, ahora()); toca('qoribot');
   }
-  const ojo = new MutationObserver(L => new Set(L.map(m => m.target)).forEach(e => { if (e === raiz) tarjeta(); else if (e.classList.contains('globo')) habla(e); else viaje(); }));
-  [raiz, ...lecturas, ...$('.globo')].forEach(e => ojo.observe(e, { attributes: true, attributeFilter: ['class'] }));
+  const ojo = new MutationObserver(L => new Set(L.map(m => m.target)).forEach(e => { if (e === raiz) tarjeta(); else habla(e); }));
+  [raiz, ...$('.globo')].forEach(e => ojo.observe(e, { attributes: true, attributeFilter: ['class'] }));
 
   /* Tarjetas de Servicios: al poner el ratón encima o llegar con el teclado; en teléfono, al tocarlas. Nunca por bajar la página:
      el ratón quieto no cuenta, aunque la tarjeta pase por debajo. */
