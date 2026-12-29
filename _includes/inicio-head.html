@@ -1,5 +1,21 @@
     <script>document.documentElement.classList.add('viaje');</script>
     <script>
+    // Telón de entrada: el logo se disuelve en la portada, solo al empezar la sesión. Cualquier toque, clic, tecla o rueda lo salta. Ver .telon en qori.css
+    (function (d) {
+        try {
+            var nav = (performance.getEntriesByType('navigation')[0] || {}).type, c = navigator.connection || {};
+            if (sessionStorage.getItem('qori-visita') || location.hash || nav === 'back_forward' || c.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        } catch (e) { return; }
+        var T = ['pointerdown', 'touchstart', 'keydown', 'wheel'], listo = false;
+        function quita() { if (listo) return; listo = true; d.classList.remove('telon-va', 'telon-ya', 'telon-fuera'); T.forEach(function (t) { removeEventListener(t, salta, true); }); }
+        function salta() { d.classList.add('telon-fuera'); setTimeout(quita, 140); }
+        T.forEach(function (t) { addEventListener(t, salta, { capture: true, passive: true }); });
+        d.classList.add('telon-va');
+        var tarde = setTimeout(quita, 900);
+        window.QORI_TELON = function (img) { (img.decode ? img.decode() : Promise.resolve()).then(function () { if (listo) return; clearTimeout(tarde); d.classList.add('telon-ya'); setTimeout(quita, 1040); }, quita); };
+    })(document.documentElement);
+    </script>
+    <script>
     // Direcciones antiguas de la portada (/#membresia, /#plus...): esas secciones viven ahora en /aprende/.
     (function () {
         var movidas = ' membresia plus pro priority ';

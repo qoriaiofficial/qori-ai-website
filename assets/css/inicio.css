@@ -1,5 +1,9 @@
 /* QORI AI: página de inicio (fase 1 del sitio 3D). */
 .inicio { background: var(--negro); }
+/* Con el grano de película puesto (qori.js), los fondos negros dejan verlo: el negro es el mismo, el de la página. */
+.con-grano body:has(.inicio) { background-image: none; }
+.con-grano :is(.inicio, .bloque, .cierre, .inicio > section.bg-bg-primary) { background-color: transparent; }
+.con-grano .medio.bg-bg-secondary { background: linear-gradient(180deg, transparent 0, rgba(255, 255, 255, .032) 150px, rgba(255, 255, 255, .032) calc(100% - 150px), transparent 100%); }
 .caja, .caja-ancha { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
 /* ===== Recorrido: la escena queda fija detrás y cada ficha se abre al llegar a su región ===== */

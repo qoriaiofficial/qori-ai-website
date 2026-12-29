@@ -45,11 +45,15 @@
     {% comment %} Escritorio con movimiento: el hero queda oculto hasta que arranca la intro (maximo 1 s) para evitar el destello {% endcomment %}
     <script>(function(){var mq=function(q){return window.matchMedia&&window.matchMedia(q).matches;};if(mq("(max-width: 760px)")||mq("(prefers-reduced-motion: reduce)"))return;var d=document.documentElement;d.classList.add("qm-pre");setTimeout(function(){d.classList.remove("qm-pre");},1000);})();</script>
 {%- endif %}
+    <script>try { sessionStorage.setItem('qori-visita', '1'); } catch (e) {}</script>
 </head>
 {%- comment -%} En la portada los enlaces a sus secciones son #ancla; en el resto, /#ancla. {%- endcomment -%}
 {%- assign ini = "/" -%}{%- if page.url == "/" -%}{%- assign ini = "" -%}{%- endif %}
 <body class="bg-bg-primary inca-pattern">
     <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=988754960777000&ev=PageView&noscript=1"></noscript>
+{%- if page.url == "/" %}
+    <div class="telon" aria-hidden="true"><div><img src="/assets/img/logo-qori-ia-350.webp" alt="" width="350" height="160" onload="window.QORI_TELON&&QORI_TELON(this)"><i></i></div></div>
+{%- endif %}
     <a class="saltar" href="#contenido">Ir al contenido</a>
 
     {% comment %} MENÚ (el mismo en todas las páginas) {% endcomment %}
