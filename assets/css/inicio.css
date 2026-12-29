@@ -36,7 +36,9 @@
 
 .portada { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--nav-alto) + 24px) 0 48px; }
 .portada .caja > h1 { max-width: 640px; }
-.portada h1 { font-family: var(--titulos); word-spacing: .025em; font-weight: 500; font-size: clamp(40px, 5.15vw, 74px); line-height: 1.06; letter-spacing: -.01em; text-wrap: balance; }
+@media (min-width: 1181px), (max-width: 429px) { .portada .caja > h1 { max-width: 7.6em; } }      /* siempre en tres líneas: así no pisa el mapa ni a QoriBot */
+.portada h1 { font-family: var(--titulos); word-spacing: .025em; font-weight: 500; font-size: clamp(40px, min(5.15vw, 10.2vh), 74px); line-height: 1.06; letter-spacing: -.01em; text-wrap: balance; }
+@media (min-width: 1181px) and (max-width: 1340px) { .portada h1 { font-size: clamp(40px, min(4.7vw, 10.2vh), 74px); } }
 .portada h1 em { color: var(--oro-luz); }
 .portada-texto { margin: 26px 0 34px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: #EDE6D6; }
 .portada .portada-texto { max-width: 440px; }
