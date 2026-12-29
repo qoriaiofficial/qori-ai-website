@@ -3,7 +3,7 @@
    Este archivo y el audio se bajan recién cuando el visitante enciende el sonido (botón de la cabecera, ver qori.js).
    No cambia nada del sitio: solo mira lo que pasa en la página (se abre una tarjeta, arranca la cámara, habla QoriBot) y lo acompaña. */
 const VOLUMEN = { musica: .25, pin: .45, card: .4, region: .35, qoribot: .4, shimmer: .35 };
-const ESPERA = { pin: .25, card: .15, region: 1.5, shimmer: 1, qoribot: 1.5 };      // segundos mínimos entre dos iguales
+const ESPERA = { pin: .25, card: .15, region: 1.5, shimmer: 1, qoribot: .4 };      // segundos mínimos entre dos iguales
 const LAZO = [.25, 77.05];      // la música da la vuelta entre estos segundos; el archivo trae un poco más a cada lado para que no se note
 
 let ctx, musica, suena = false, reloj = 0, voz = null;
@@ -90,11 +90,18 @@ function mira() {
     rumbo(p > base ? Math.ceil(p) : Math.floor(p));
   };
 
-  /* QoriBot: solo la primera frase de cada parada, apenas aparece su globo. */
+  /* QoriBot: solo la primera frase de cada parada, apenas aparece su globo, y solo donde el visitante se detiene:
+     si la página pasa de largo (un salto del menú, un deslizamiento muy rápido), ahí no habla. */
+  let alto = scrollY, cuando = 0, prisa = 0;
+  addEventListener('scroll', () => { const t = performance.now(), d = t - cuando; if (d < 4) return; prisa = d < 200 ? Math.abs(scrollY - alto) / d : 0; alto = scrollY; cuando = t; }, { passive: true });
+  const dePaso = g => {
+    if (performance.now() - cuando < 120 && prisa > 2.5) return true;
+    const p = g.closest('.parada'), q = p && p.getBoundingClientRect(); return !!p && (q.top > innerHeight / 2 || q.bottom < innerHeight / 2);
+  };
   const abiertos = new Set($('.globo.abierto')), dicho = new Map();
   function habla(g) {
     if (!g.classList.contains('abierto')) { abiertos.delete(g); return; }
-    if (abiertos.has(g)) return; abiertos.add(g); if (ahora() - (dicho.get(g) ?? -99) < 8) return;
+    if (abiertos.has(g)) return; abiertos.add(g); if (dePaso(g) || ahora() - (dicho.get(g) ?? -99) < 8) return;
     dicho.set(g, ahora()); toca(vozDe(g));
   }
   const ojo = new MutationObserver(L => new Set(L.map(m => m.target)).forEach(e => { if (e === raiz) tarjeta(); else habla(e); }));
