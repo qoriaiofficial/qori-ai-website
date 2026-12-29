@@ -127,23 +127,22 @@
     });
 
     // Secciones: al entrar en pantalla suben y aparecen, una sola vez. No se esconde nada de antemano: sin este script, todo está igual a la vista.
-    if (!quieto && window.IntersectionObserver && raiz.animate) (function () {
-        var movida = document.querySelector('script[src*="qori-motion"]') && window.innerWidth > 760, L = [];      // Aprende en computadora ya trae las suyas
-        if (movida) return;
-        [].forEach.call(document.querySelectorAll('main > section, main > div > section, main > article > *, .pie-columnas'), function (s) {
-            if (s.id === 'cierre' || s.id === 'oro-banda' || s.id === 'top') return;
-            var hijos = s.matches('section') && s.parentNode.matches('main') ? [].filter.call(s.children, function (h) { return h.offsetHeight > 40 && !/absolute|fixed/.test(getComputedStyle(h).position); }) : [s];
-            L = L.concat(hijos);
-        });
-        var ojo = new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-                if (!e.isIntersecting) { e.target._fuera = true; return; }
-                ojo.unobserve(e.target);
-                if (e.target._fuera) e.target.animate([{ opacity: 0, transform: 'translateY(34px)' }, { opacity: 1, transform: 'none' }], { duration: 720, easing: 'cubic-bezier(.2, .65, .25, 1)' });      // lo que ya estaba a la vista al cargar no se toca
+    // Se prepara con la página ya cargada y sin medir nada, para no demorar la carga.
+    if (!quieto && window.IntersectionObserver && raiz.animate) window.addEventListener('load', function () {
+        (window.requestIdleCallback || setTimeout)(function () {
+            if (document.querySelector('script[src*="qori-motion"]') && window.innerWidth > 760) return;      // Aprende en computadora ya trae las suyas
+            var ojo = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    if (!e.isIntersecting) { e.target._fuera = true; return; }
+                    ojo.unobserve(e.target);
+                    if (e.target._fuera) e.target.animate([{ opacity: 0, transform: 'translateY(34px)' }, { opacity: 1, transform: 'none' }], { duration: 720, easing: 'cubic-bezier(.2, .65, .25, 1)' });      // lo que ya estaba a la vista al cargar no se toca
+                });
+            });
+            [].forEach.call(document.querySelectorAll('main > section:not(#cierre):not(#oro-banda):not(#top) > *, main > div > section, main > article > *, .pie-columnas'), function (e) {
+                if (!/absolute|ancla|medio-luz/.test(e.getAttribute('class') || '')) ojo.observe(e);
             });
         });
-        L.forEach(function (e) { ojo.observe(e); });
-    })();
+    });
 
     // ---- Clic en cualquier botón de WhatsApp: Meta, Google Analytics y TikTok ----
     document.addEventListener('click', function (e) {

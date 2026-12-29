@@ -27,6 +27,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="alternate" type="application/rss+xml" title="Noticias QORI AI" href="{{ '/noticias/feed.xml' | absolute_url }}">
 
+{%- if page.precarga %}
+    <link rel="preload" as="image" href="{{ page.precarga }}-movil.webp" media="(max-width: 520px)" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ page.precarga }}.webp" media="(min-width: 521px)" fetchpriority="high">
+{%- endif %}
     <link rel="preload" href="/assets/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/qori.css?v={{ v }}">

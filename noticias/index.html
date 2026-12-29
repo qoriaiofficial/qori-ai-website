@@ -32,7 +32,7 @@ description: "Las noticias de IA que importan, explicadas en simple: qué pasó 
         {%- assign mes = post.date | date: "%-m" | minus: 1 %}
         <a href="{{ post.url | relative_url }}" class="glass-panel group rounded-2xl md:rounded-3xl overflow-hidden flex flex-col hover:border-gold-primary/40 transition">
             {%- if post.image %}
-            <img src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async" class="w-full aspect-[16/9] object-cover border-b border-white/5">
+            <img src="{{ post.image | relative_url }}" alt=""{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" class="w-full aspect-[16/9] object-cover border-b border-white/5">
             {%- endif %}
             <div class="p-5 md:p-6 flex flex-col flex-1">
                 {%- if post.etiqueta %}
