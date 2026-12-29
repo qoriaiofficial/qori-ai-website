@@ -139,7 +139,7 @@
                 });
             });
             [].forEach.call(document.querySelectorAll('main > section:not(#cierre):not(#oro-banda):not(#top):not(.medio) > *, main > div > section, main > article > *, .pie-columnas'), function (e) {
-                if (!/absolute|ancla|medio-luz/.test(e.getAttribute('class') || '')) ojo.observe(e);
+                if (!/absolute|ancla|medio-luz|relieve/.test(e.getAttribute('class') || '')) ojo.observe(e);
             });
         });
     });

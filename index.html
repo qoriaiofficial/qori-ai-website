@@ -37,7 +37,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         <div class="caja">
             <h1>Tu negocio, <em>listo para vender</em> en internet.</h1>
             <p class="portada-texto">Redes, videos y página web hechos con inteligencia artificial, desde el Perú.</p>
-            <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro btn-grande">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
+            <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro btn-grande btn-wa">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
         </div>
         {% if page.guia %}{% include globo.html frases=site.data.guia.portada voz=site.data.guia.voces.portada %}{% endif %}
     </section>
@@ -79,6 +79,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 
 {% comment %} ============ FRANJA EL ORO DE LA SEMANA ============ {% endcomment %}
 <section id="oro-banda" class="banda" aria-label="Newsletter El Oro de la Semana">
+    {% include relieve.html %}
     <div class="caja-ancha">
         <p><b>El Oro de la Semana</b> · Lo más importante de la IA y la tecnología, cada viernes en tu correo. Gratis.</p>
         {% include oro-form.html placement="inicio_banda" boton="Suscríbete" %}
@@ -358,6 +359,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 {% comment %} ============ EL ORO DE LA SEMANA ============ Mismo formulario de Brevo de siempre (lo maneja qori.js).
      El ancla vacía mantiene vivo el enlace antiguo /#newsletter. {% endcomment %}
 <section id="oro-de-la-semana" class="bloque" aria-labelledby="t-oro">
+    {% include relieve.html %}
     <span id="newsletter" class="ancla"></span>
     <div class="caja-ancha oro">
         <div>
@@ -377,6 +379,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
      Las anclas mantienen vivos /#servicios y el enlace antiguo /#planes. {% endcomment %}
 {% assign wa = site.whatsapp | split: "?" | first | append: "?text=Hola%2C%20vengo%20de%20la%20web%20de%20QORI%20AI%20y%20quiero%20cotizar%20" -%}
 <section id="servicios" class="bloque" aria-labelledby="t-servicios"><span id="planes" class="ancla"></span>
+    {% include relieve.html %}
     <div class="caja-ancha">
         <h2 id="t-servicios" class="titulo">Servicios</h2>
         <div class="lingotes">
@@ -384,21 +387,21 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
                 <h3>Lanzamiento QORI</h3>
                 <p class="precio">desde <strong>S/ 1,000</strong> al mes</p>
                 <p class="lingote-que">12 videos y 4 carruseles al mes, calendario de publicación y reporte mensual. Tu primera entrega llega 7&nbsp;días después de tu pago.</p>
-                <a href="{{ wa }}Lanzamiento%20QORI" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Lanzamiento QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
+                <a href="{{ wa }}Lanzamiento%20QORI" target="_blank" rel="noopener" class="btn-cotizar btn-wa" aria-label="Cotizar por WhatsApp: Lanzamiento QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
                 <i class="halo"></i><i class="brillo"><b><u></u></b></i>
             </article>
             <article class="lingote" style="--curvas: url('/assets/img/curvas-sierra.svg')">
                 <h3>Web QORI</h3>
                 <p class="precio">desde <strong class="junto">S/ 2,200</strong>, pago&nbsp;único</p>
                 <p class="lingote-que">Web de hasta 5 páginas para tu negocio.</p>
-                <a href="{{ wa }}Web%20QORI" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Web QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
+                <a href="{{ wa }}Web%20QORI" target="_blank" rel="noopener" class="btn-cotizar btn-wa" aria-label="Cotizar por WhatsApp: Web QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
                 <i class="halo"></i><i class="brillo"><b><u></u></b></i>
             </article>
             <article class="lingote" style="--curvas: url('/assets/img/curvas-selva.svg')">
                 <h3>Gestión de marketing</h3>
                 <p class="precio">desde <strong>S/ 2,500</strong> al mes</p>
                 <p class="lingote-que">Te contamos qué incluye para tu negocio por WhatsApp.</p>
-                <a href="{{ wa }}Gesti%C3%B3n%20de%20marketing" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Gestión de marketing">{% include ico-wa.html %}Cotizar por WhatsApp</a>
+                <a href="{{ wa }}Gesti%C3%B3n%20de%20marketing" target="_blank" rel="noopener" class="btn-cotizar btn-wa" aria-label="Cotizar por WhatsApp: Gestión de marketing">{% include ico-wa.html %}Cotizar por WhatsApp</a>
                 <i class="halo"></i><i class="brillo"><b><u></u></b></i>
             </article>
         </div>
@@ -440,7 +443,7 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         {% if page.guia %}<div class="cierre-guia">{% assign v = site.data.guia.vistas | first %}<div class="guia-cuerpo"><img class="guia-vista" src="/assets/img/qoribot/{{ v.nombre }}.webp" srcset="/assets/img/qoribot/{{ v.nombre }}.webp 1x, /assets/img/qoribot/{{ v.nombre }}@2x.webp 2x" alt="QoriBot, el guía de QORI AI" width="{{ v.ancho }}" height="{{ v.alto }}" loading="lazy" decoding="async"></div>{% include globo.html frases=site.data.guia.cierre voz=site.data.guia.voces.cierre %}</div>{% endif %}
         <picture><source srcset="/assets/img/logo-qori-ia-350.webp" media="(max-width: 767px)"><img src="/assets/img/logo-qori-ia-525.webp" alt="QORI AI" width="525" height="240" loading="lazy" decoding="async" class="cierre-logo logo-blend"></picture>
         <h2 id="t-cierre">¿Listo para empezar 2027 vendiendo más?</h2>
-        <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro btn-grande">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
+        <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro btn-grande btn-wa">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
     </div>
 </section>
 

@@ -143,7 +143,7 @@
     /* ---------- Brillo de los lingotes y curvas vivas del medio y del cierre: solo a la vista; con la pestaña oculta, en pausa ---------- */
     if (window.IntersectionObserver && !quieto && !ahorro) {
         var ojo = new IntersectionObserver(function (l) { l.forEach(function (e) { e.target.classList.toggle('anda', e.isIntersecting); }); });
-        $('.lingotes, .medio, .cierre').forEach(function (e) { ojo.observe(e); });
+        $('.lingotes, .relieve, .cierre').forEach(function (e) { ojo.observe(e); });
         document.addEventListener('visibilitychange', function () { document.documentElement.classList.toggle('oculta', document.hidden); });
     }
 

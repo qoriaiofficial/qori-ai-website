@@ -430,7 +430,8 @@ body::after {
 #modal-checkout .success-step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--co-gold-soft); border: 1px solid var(--co-gold-line); color: var(--co-gold); font-weight: 700; font-size: .9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 #modal-checkout .success-step h4 { font-size: .95rem; margin-bottom: .2rem; font-weight: 600; }
 #modal-checkout .success-step p { font-size: .82rem; color: var(--co-muted); margin: 0; line-height: 1.55; }
-#modal-checkout .co-community-btn { margin-top: .85rem; padding: .7rem 1.25rem; font-size: .85rem; }
+#modal-checkout .co-community-btn { margin-top: .85rem; padding: .7rem 1.25rem; font-size: .85rem; background: #25D366; color: #0B0B0B; box-shadow: 0 10px 28px -10px rgba(37, 211, 102, .5); }      /* abre WhatsApp: en su verde */
+#modal-checkout .co-community-btn:is(:hover, :focus-visible) { background: #1EBE5A; box-shadow: 0 14px 36px -10px rgba(37, 211, 102, .6); }
 #modal-checkout .co-community-btn[hidden], #modal-checkout .co-community-fallback[hidden] { display: none; }
 #modal-checkout .co-community-fallback { margin-top: .6rem !important; color: var(--co-gold) !important; }
 

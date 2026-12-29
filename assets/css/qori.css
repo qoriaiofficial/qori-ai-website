@@ -49,6 +49,9 @@ main.interior { padding-top: calc(var(--nav-alto) + 40px); }
     transition: background-color .2s ease;
 }
 .btn-oro:hover { background: #FFFFFF; }
+/* Todo botón que abre WhatsApp va en su verde, con letra e ícono casi negros (blanco sobre este verde no se lee bien). Solo el color: tamaño y forma son los de siempre. */
+.btn-wa, .carta-wa { background: #25D366; color: #0B0B0B; }
+:is(.btn-wa, .carta-wa):is(:hover, :focus-visible) { background: #1EBE5A; color: #0B0B0B; }
 .btn-oro:focus-visible, .nav a:focus-visible, .pie a:focus-visible, .wa-flotante:focus-visible, #nav-toggle:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 4px; }
 
 /* ===== Menú ===== */

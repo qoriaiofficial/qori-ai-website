@@ -47,8 +47,8 @@
         [].forEach.call(document.querySelectorAll('.medio'), function (s) { [].map.call(s.children, piezas).forEach(function (L) { L.forEach(function (e) { ojo.observe(e); }); }); });
         // Navegadores que todavía no mueven el fondo con la página por su cuenta: aquí, con la misma cuenta de inicio.css
         if (!CSS.supports('animation-timeline: view()')) {
-            var L = document.querySelectorAll('.medio'), id = 0, mueve = function () {
-                id = 0; [].forEach.call(L, function (s) { var r = s.getBoundingClientRect(), h = window.innerHeight; if (r.top < h + 400 && r.bottom > -400) s.querySelector('.relieve div').style.transform = 'translateY(' + ((h - r.top) / (h + r.height) * 160 - 80).toFixed(1) + 'px)'; });
+            var L = [].map.call(document.querySelectorAll('.relieve'), function (e) { return e.parentNode; }), id = 0, mueve = function () {
+                id = 0; L.forEach(function (s) { var r = s.getBoundingClientRect(), h = window.innerHeight; if (r.top < h + 400 && r.bottom > -400) s.querySelector('.relieve div').style.transform = 'translateY(' + ((h - r.top) / (h + r.height) * 160 - 80).toFixed(1) + 'px)'; });
             };
             window.addEventListener('scroll', function () { if (!id) id = requestAnimationFrame(mueve); }, { passive: true }); mueve();
         }

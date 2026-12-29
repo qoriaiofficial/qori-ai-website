@@ -141,18 +141,23 @@ html.sobre-pin { cursor: pointer; }
 /* La línea dorada que se dibuja en el borde de cada sección */
 .medio::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, #D4AF37 20%, #F4D35E 50%, #D4AF37 80%, transparent); opacity: .7; pointer-events: none; }
 
-/* Fondo vivo del medio: las curvas finas del cierre (el mismo archivo), casi apagadas y sin moverse nunca. Cada tanto una luz lenta las recorre
+/* Fondo vivo de las secciones: las curvas finas del cierre (el mismo archivo), casi apagadas y sin moverse nunca. Cada tanto una luz lenta las recorre
    de un lado al otro y descansa: la misma idea del latido, en calma. Al bajar, el fondo avanza un poco más despacio que el texto (profundidad).
    Cada <s> es una copia de las curvas; la segunda va en espejo, así calzan sin costura en las secciones altas. Lo enciende .anda (inicio.js): solo a la vista. */
-.medio { isolation: isolate; view-timeline: --medio block; }
-.relieve { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#0000, #000 140px calc(100% - 140px), #0000); mask: linear-gradient(#0000, #000 140px calc(100% - 140px), #0000); }
+.medio, .banda, .bloque, .pie { view-timeline: --medio block; }
+.medio, .bloque, .pie { position: relative; isolation: isolate; }
+.relieve { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#0000, #000 var(--orilla, 140px) calc(100% - var(--orilla, 140px)), #0000); mask: linear-gradient(#0000, #000 var(--orilla, 140px) calc(100% - var(--orilla, 140px)), #0000); }
 .relieve div { position: absolute; left: 50%; top: -90px; width: max(1600px, 100vw); margin-left: calc(max(1600px, 100vw) / -2 + var(--x, 0px)); }
 .relieve s { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; margin-top: -1px; background: rgba(212, 175, 55, .13); -webkit-mask: url('/assets/img/curvas-cierre.svg') center / 100% 100%; mask: url('/assets/img/curvas-cierre.svg') center / 100% 100%; }
 .relieve s:nth-child(2) { transform: scaleY(-1); }
 .relieve b { position: absolute; left: 0; top: 0; width: 46%; height: 100%; background: linear-gradient(90deg, #0000, rgba(255, 226, 140, .21) 50%, #0000); transform: translateX(-101%); }
 #why { --x: 260px; } #herramientas { --x: -300px; } #panorama-ia { --x: 120px; } #method { --x: -180px; } #recursos { --x: 340px; } #comunidad { --x: -60px; }
+#oro-banda { --x: -220px; --orilla: 0px; } #oro-de-la-semana { --x: -120px; --orilla: 60px; } #servicios { --x: 200px; --orilla: 60px; } .pie { --x: -340px; --orilla: 60px; }
+/* La franja del Oro no se aísla: en teléfono, QoriBot sale de ella y va por encima de todo. Sus curvas van sobre su propio fondo y debajo del formulario. */
+.banda .relieve { z-index: 0; }
+.banda .caja-ancha { position: relative; z-index: 0; }
 @media (prefers-reduced-motion: no-preference) {
-    .anda .relieve b { animation: recorre 10s cubic-bezier(.45, .1, .55, .9) .6s infinite backwards; }
+    .relieve.anda b { animation: recorre 10s cubic-bezier(.45, .1, .55, .9) .6s infinite backwards; }
     @supports (animation-timeline: view()) { :root:not(.sin-movimiento) .relieve div { animation: fondo linear both; animation-timeline: --medio; } }
 }
 @keyframes recorre { 0% { transform: translateX(-101%); } 62%, 100% { transform: translateX(219%); } }
@@ -255,9 +260,8 @@ html.sobre-pin { cursor: pointer; }
 .membresias a { display: inline-block; padding: 6px 0; color: var(--texto-2); }
 .membresias span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(212, 175, 55, .6); white-space: nowrap; }
 .membresias a:hover { color: #FFFFFF; }
-.btn-negro { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: auto; padding: 16px 20px; border-radius: 999px; background: #0B0904; color: var(--oro-luz); font-size: 15.5px; font-weight: 700; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
-.btn-negro:hover { background: #FFFFFF; color: #0B0904; }
-.btn-negro:focus-visible { outline: 3px solid #0B0904; outline-offset: 3px; }
+.btn-cotizar { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: auto; padding: 16px 20px; border-radius: 999px; font-size: 15.5px; font-weight: 700; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
+.btn-cotizar:focus-visible { outline: 3px solid #0B0904; outline-offset: 3px; }
 
 /* El Oro de la Semana */
 .oro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 48px; align-items: center; }

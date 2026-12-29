@@ -75,7 +75,7 @@
                 <a href="/aprende/"{% if page.url == "/aprende/" %} aria-current="page"{% endif %}>Aprende</a>
                 <a href="{{ ini }}#manifiesto">Manifiesto</a>
             </div>
-            <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro nav-wa">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
+            <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="btn-oro btn-wa nav-wa">{% include ico-wa.html %}Escríbenos por WhatsApp</a>
             <button id="sonido" type="button" aria-pressed="false" aria-label="Activar sonido">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="si" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/><path class="no" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/></svg>
             </button>
@@ -91,6 +91,9 @@
     </main>
 
     <footer class="pie">
+{%- if page.url == "/" %}
+        {% include relieve.html %}
+{%- endif %}
         <div class="pie-caja">
             {% comment %} AVISO OFICIAL DEL LIBRO DE RECLAMACIONES (Anexo III, DS 011-2011-PCM).
                  Fondo amarillo y texto negro son obligatorios, igual que la frase.
