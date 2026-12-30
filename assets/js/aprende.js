@@ -657,3 +657,11 @@ if (qLeadForm) {
         }).observe(document.getElementById('top'));
     }
 })();
+
+/* Fotos de las tres tarjetas de región: se piden cuando el visitante se acerca, no con la primera pantalla. */
+(function () {
+    var L = document.querySelectorAll('[data-fondo]'), pon = function (e) { e.style.backgroundImage = "url('" + e.dataset.fondo + "')"; };
+    if (!window.IntersectionObserver) return L.forEach(pon);
+    var ojo = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { ojo.unobserve(x.target); pon(x.target); } }); }, { rootMargin: '1000px 0px' });
+    L.forEach(function (e) { ojo.observe(e); });
+})();

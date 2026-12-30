@@ -1,7 +1,7 @@
 /* QORI AI: el viaje de la página de inicio (portada → Costa → Sierra → Selva).
    Todo sale de una sola cosa: cuánto se ha bajado en la página. Por eso al subir se deshace igual.
    Orden de carga: textos, botones e imagen fija primero. Cuando la página ya cargó y el navegador está
-   libre, se descarga el mapa 3D. Se quedan con imágenes fijas (mismos colores y contenido): teléfonos
+   libre, se descarga el mapa 3D. El mapa se queda en imágenes fijas (mismos colores y contenido) en teléfonos
    antiguos, ahorro de datos, conexión lenta, "reducir movimiento" y equipos sin tarjeta gráfica.
    Al final, solo en equipos capaces, llega el terreno en alta definición (mapa-hd.js) y reemplaza al primero sin salto.
    Para revisar cada versión:  /?mapa=hd  (fuerza el 3D en alta definición)   /?mapa=3d  (fuerza el 3D de siempre)   /?mapa=foto  (fuerza las imágenes fijas) */
@@ -101,8 +101,7 @@
     function apagar() {
         var m = mapa; mapa = escena.mapa = null; vista = -1; medir(); if (rotulo) { rotulo.quitar(); rotulo = null; } escena.classList.remove('viva'); pintar(ultimo, 0);
         setTimeout(function () { m.destruir(); lienzo.style.display = 'none'; }, 1200);
-        if (window.QORI_GUIA) window.QORI_GUIA.apagar();
-    }
+    }      // QoriBot sigue: si el mapa le pesa al equipo, él no tiene por qué quedarse quieto
 
     var ambiente = false;                       // la cámara está quieta: solo nubes y agua, a menos cuadros por segundo para no gastar batería
     function cuadro(ahora) {
@@ -115,7 +114,7 @@
         ultimo = estado(ys);
         if (window.QORI_VIAJE) window.QORI_VIAJE(mapa ? ultimo.p : ultimo.i + (ultimo.t > .5 ? 1 : 0));      // el sonido, si está encendido: sale en el mismo cuadro en que arranca la cámara
         var sigue = pintar(ultimo, Math.min(dt, .1)); ambiente = sigue === 'ambiente' && ys === y; sigue = sigue || ys !== y;
-        if (window.QORI_GUIA) window.QORI_GUIA.cuadro(ultimo, dt, quieto || ahorro);
+        if (window.QORI_GUIA) window.QORI_GUIA.cuadro(ultimo, dt, quieto);
         if (mapa && sigue && !ambiente) vigilar(dt);
         if (window.QORI_GUIA && window.QORI_GUIA.moviendo()) { sigue = true; ambiente = false; }                         // QoriBot se aparta de una tarjeta, o vuelve
         if (sigue && !document.hidden) seguir(); else antes = 0;                                  // en lectura, nada se mueve y no gasta batería
@@ -189,9 +188,16 @@
             (window.requestIdleCallback || setTimeout)(function () { if (mapa) mapa.fino().then(seguir, function () { /* queda el mapa de siempre */ }); });
         })();
     }
-    if (apto()) { porPreparar = porPreparar.filter(function (x) { return x !== tarjeta; }); document.addEventListener('qoribot', resuelto); }
-    if (apto()) cuandoLibre(function () {
-        if (!hayGrafica()) return resuelto();
+    /* QoriBot se mueve en todos los equipos, con mapa 3D o sin él. Imagen quieta: solo para quien pidió "reducir movimiento" (y en /?mapa=foto).
+       Sin tarjeta gráfica, sin WebGL o con ahorro de datos no se descarga su modelo: respira y se balancea su imagen (guia.css, .qori-suave). */
+    var chica = window.innerWidth < 760, mueve = forzar || !quieto && modo !== 'foto', en3d = forzar || mueve && !red.saveData && !/^(slow-2g|2g)$/.test(red.effectiveType || '') && !!window.WebGL2RenderingContext;
+    function qoribot() { if (window.QORI_GUIA) window.QORI_GUIA.vivo({ forzar: forzar, ligero: chica || navigator.deviceMemory <= 4 || navigator.hardwareConcurrency < 4 }); }
+    function suave() { if (mueve && window.QORI_GUIA) window.QORI_GUIA.suave(true); }
+    if (en3d) { porPreparar = porPreparar.filter(function (x) { return x !== tarjeta; }); document.addEventListener('qoribot', resuelto); }
+    if (mueve && (chica || !en3d)) cuandoLibre(suave);
+    if (en3d) cuandoLibre(function () {
+        if (!hayGrafica()) { suave(); return resuelto(); }
+        if (!apto()) return qoribot();
         import('/assets/js/mapa-3d.js?v=9').then(function (m) {
             crearRotulo = m.crearRotulo;
             return m.crearMapa({ canvas: lienzo, permitirSoftware: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
@@ -201,7 +207,7 @@
             lienzo.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (mapa) apagar(); });
             requestAnimationFrame(function () { escena.classList.add('viva'); seguir(); });
         }).catch(function () { /* se quedan las imágenes fijas */ }).then(function () {              // QoriBot llega después del mapa
-            if (!mapa) resuelto(); else if (window.QORI_GUIA) window.QORI_GUIA.vivo({ forzar: forzar, ligero: window.innerWidth < 760 || navigator.deviceMemory === 4 });
+            qoribot();
             if (mapa) alta();
         });
     });

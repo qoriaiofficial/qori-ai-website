@@ -19,7 +19,7 @@ layout: base
     </header>
 
     {%- if page.image %}
-    <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" width="1200" height="675"
+    <img src="{{ page.image | relative_url }}"{% include foto-noticia.html image=page.image sizes="(min-width: 768px) 704px, calc(100vw - 32px)" %} alt="{{ page.title | escape }}" width="1200" height="675"
          class="w-full h-auto rounded-2xl md:rounded-3xl border border-white/10 mb-10 md:mb-12" decoding="async">
     {%- endif %}
 

@@ -8,7 +8,8 @@
    Después del viaje acompaña hasta el final, siempre el mismo QoriBot (un solo modelo, un solo lienzo): grande en
    "Hola, soy QoriBot", pequeño a un lado de la pantalla en el resto, y otra vez grande en el cierre. Reacciona en tres
    momentos: en Recursos señala las descargas, en Servicios saluda y en el cierre entra caminando y señala WhatsApp.
-   Imagen fija, de frente: "reducir movimiento", ahorro de datos y teléfonos o equipos lentos. */
+   Imagen quieta: solo con "reducir movimiento". En un equipo lento baja su resolución y sus cuadros, pero no se detiene; si el sistema le
+   quita la tarjeta gráfica (Android lo hace al cambiar de aplicación), vuelve solo; y donde el 3D no puede, respira y se balancea su imagen. */
 (function () {
     'use strict';
     var guia = document.getElementById('qoribot-guia'); if (!guia) return;
@@ -74,7 +75,7 @@
         var a = llego && se && !(vertical && callado === i) && !(i === 3 && pasada()) ? i : -1; if (a !== abierto) { abierto = a; charla = .35; turno = 0; if (a >= 0) acomoda(a); }
         voces.forEach(function (v, n) { v(n === a); });
         latir();
-    }, vivo: vivo, apagar: apagar, aparta: function (v) { aparte = v; if (v) callado = paradaVista; }, moviendo: function () { return lejos !== seVa; } };
+    }, vivo: vivo, suave: suave, aparta: function (v) { aparte = v; if (v) callado = paradaVista; }, moviendo: function () { return lejos !== seVa; } };
 
     /* ---------- Lo que dice: una frase por globo, de a una; se queda en la última. Al salir de la parada se detiene y al volver empieza de nuevo ---------- */
     function voz(g) {
@@ -181,30 +182,38 @@
 
     /* ---------- QoriBot en 3D ---------- */
     var lienzo, casa = null, cambia = true, antesX = 0, id = 0, antes = 0, puntero = null, toque = 0, charla = 0, turno = 0, encima = false, saludo = -9, reloj = 0, forzar = false, ligero = false, dpr = 1, escala = 100, alto = 1, largo = 1;
-    var PIE = .16, suma = 0, n = 0, avisos = 0, encendido = false;
+    var PIE = .16, suma = 0, n = 0, avisos = 0, encendido = false, pulso = 1 / 60, previo = 0, cada = 30, intentos = 0, cayo = 0;      // pulso: lo que tarda la pantalla entre cuadro y cuadro · cada: cuadros por segundo a los que se dibuja cuando ahorra
     var corre = 0, yendose = false, zona = '', aviso = 0, movio = 0;      // corre: px que le faltan para llegar a su sitio (entra y sale caminando)
 
     function vivo(op) {
         if (encendido || !window.IntersectionObserver) return; encendido = true; forzar = op.forzar; ligero = op.ligero;
-        lienzo = document.createElement('canvas'); lienzo.className = 'guia-3d'; lienzo.setAttribute('aria-hidden', 'true');
+        var l = lienzo = document.createElement('canvas'); lienzo.className = 'guia-3d'; lienzo.setAttribute('aria-hidden', 'true');
         import('/assets/js/qoribot-3d.js?v=4').then(function (m) { return m.crearQoriBot({ lienzo: lienzo, ligero: ligero }); }).then(function (b) {
-            bot = b; dpr = Math.min(window.devicePixelRatio || 1, 2); window.QORI_GUIA.bot = b;
-            lienzo.addEventListener('webglcontextlost', function (e) { e.preventDefault(); apagar(); });
+            bot = b; dpr = dpr0 || Math.min(window.devicePixelRatio || 1, 2); window.QORI_GUIA.bot = b; suave(false);
+            l.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (bot === b) { apagar(); vuelve(op); } });
             raiz.classList.add('qoribot-vivo'); [lado, banda].forEach(function (e) { if (e) e.classList.remove('a-la-vista'); }); oculta(null);
+            if (!oye) { oye = true;
             if (window.matchMedia('(hover: hover)').matches) document.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') { puntero = { x: e.clientX, y: e.clientY }; movio = performance.now(); latir(); } }, { passive: true });
             var dedo = function (e) { var t = e.touches && e.touches[0]; if (t) { puntero = { x: t.clientX, y: t.clientY }; toque = performance.now() / 1000; latir(); } };
             document.addEventListener('touchstart', dedo, { passive: true }); document.addEventListener('touchmove', dedo, { passive: true });
             document.documentElement.addEventListener('pointerleave', function () { puntero = null; });
             document.addEventListener('visibilitychange', latir); window.addEventListener('scroll', latir, { passive: true });
+            }
             document.dispatchEvent(new CustomEvent('qoribot')); window.dispatchEvent(new Event('scroll')); latir();
-        }).catch(function () { apagar(); });
+        }).catch(function () { apagar(); vuelve(op); });
     }
-    function apagar() {                                                                                 // vuelve a la imagen fija
+    var dpr0 = 0, oye = false;
+    function suave(v) { raiz.classList.toggle('qori-suave', v && !bot); }                               // su imagen respira y se balancea: mientras llega el 3D, o donde no puede
+    function vuelve(op) {                                                                             // se le cayó el 3D (o no bajó): lo intenta otra vez, cada vez con más calma, con la página a la vista
+        if (performance.now() - cayo > 6e4) intentos = 0; cayo = performance.now(); if (++intentos > 5) return;
+        setTimeout(function otra() { if (document.hidden) document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); setTimeout(otra, 300); } }); else { encendido = false; vivo(op); } }, 900 * intentos * intentos);
+    }
+    function apagar() {                                                                                 // vuelve a su imagen, que sigue respirando
         if (presenta) presenta.closest('section').classList.add('lista');
         var b = bot; bot = window.QORI_GUIA.bot = null; if (casa) casa.classList.remove('con-3d'); casa = null; raiz.classList.remove('qoribot-vivo');
         [presenta, cierre, lado, banda].forEach(function (e) { if (e) { e.style.transform = ''; e.style.visibility = ''; } }); if (id) cancelAnimationFrame(id); id = 0;
         if (lienzo && lienzo.parentNode) lienzo.parentNode.removeChild(lienzo);
-        if (b) b.destruir(); window.dispatchEvent(new Event('scroll')); acompana();
+        if (b) b.destruir(); suave(true); window.dispatchEvent(new Event('scroll')); acompana();
     }
     function caja(a) { return a === cierreFoto ? cierre : a === presentaFoto ? presenta : a === ladoFoto ? lado : a === bandaFoto ? banda : null; }      // lo que se mueve al entrar o salir
     function oculta(a) { [presentaFoto, cierreFoto, ladoFoto, bandaFoto].forEach(function (e) { var c = e && caja(e); if (c) c.style.visibility = e === a ? 'visible' : 'hidden'; }); raiz.classList.toggle('con-companero', !!a && (a === ladoFoto || a === bandaFoto && W < 768)); }
@@ -222,10 +231,11 @@
         lienzo.style.width = largo + 'px'; lienzo.style.height = alto + 'px'; lienzo.style.left = (casa.offsetWidth - largo) / 2 + 'px'; lienzo.style.bottom = -Math.round(escala * PIE) + 'px';
         bot.tamano(largo, alto, escala, dpr, Math.round(escala * PIE)); antesX = casa.getBoundingClientRect().left;
     }
-    function latir() { if (bot && !id && !document.hidden) { antes = 0; id = requestAnimationFrame(cuadro); } }
+    function latir() { if (bot && !id && !document.hidden) { antes = previo = 0; id = requestAnimationFrame(cuadro); } }
 
     function cuadro(ahora) {
         id = 0; if (!bot) return; atiende();
+        var late = previo ? (ahora - previo) / 1000 : 0; previo = ahora; if (late > 0 && late < .4) { pulso += (late - pulso) * .1; vigilar(late); if (!bot) return; }
         var d = destino(), a = casa;
         if (document.hidden) return;                                                                  // pestaña oculta: no gasta batería
         if (document.body.style.overflow === 'hidden') { setTimeout(latir, 400); return; }             // hay una ventana abierta encima
@@ -238,10 +248,10 @@
         if (!a) return;
         if (cambia) ajustar();
         if (!antes) antesX = a.getBoundingClientRect().left;
-        // Quieto y sin nadie moviendo el puntero, basta la mitad de los cuadros
-        if (dt && dt < .030 && (ligero || chico(a) && ahora - movio > 1500) && !bot.andando() && !corre) { id = requestAnimationFrame(cuadro); return; }
+        // Quieto y sin nadie moviendo el puntero, basta con unos 30 cuadros por segundo: dibuja en el cuadro de la pantalla más cercano a ese ritmo
+        if (dt && (cada < 30 || (ligero || chico(a) && ahora - movio > 1500) && !bot.andando() && !corre) && dt + pulso / 2 < 1 / cada) { id = requestAnimationFrame(cuadro); return; }
         if (a !== guia && (corre || yendose)) {                                                       // camina a su paso hasta su sitio, o hasta salir
-            var meta = yendose ? fuera(a) : 0, paso = escala * (yendose ? 2.6 : 1.8) * Math.min(dt, .05), falta = meta - corre;
+            var meta = yendose ? fuera(a) : 0, paso = escala * (yendose ? 2.6 : 1.8) * Math.min(dt, .1), falta = meta - corre;
             corre = Math.abs(falta) <= paso ? meta : corre + (falta > 0 ? paso : -paso); caja(a).style.transform = corre ? 'translateX(' + corre.toFixed(1) + 'px)' : '';
         }
         antes = ahora; reloj = ahora / 1000; if (dt > .5) dt = .05;
@@ -270,20 +280,21 @@
         } else if (abierto >= 0 && !bot.haciendo() && !bot.andando()) {                                // gesticula mientras su globo está abierto
             if ((charla -= dt) <= 0) { bot.gesto(abierto === 0 && !turno ? 'saluda' : 'habla'); if (!turno++ && !abierto) saludo = reloj; charla = turno < 2 ? .4 : 2.6; }
         } else if (abierto < 0 && bot.haciendo() && bot.haciendo() !== 'saluda') bot.gesto('');
-        bot.cuadro(Math.min(dt, .05), { avance: avance, mira: m, boton: b, alza: chico(a) ? 1.32 : 0 });
+        bot.cuadro(Math.min(dt, .1), { avance: avance, mira: m, boton: b, alza: chico(a) ? 1.32 : 0 });
         if (!a.classList.contains('con-3d')) a.classList.add('con-3d');
-        if (dt) vigilar(dt); id = requestAnimationFrame(cuadro);
+        id = requestAnimationFrame(cuadro);
     }
     function medio(e) { if (!e) return false; var q = e.getBoundingClientRect(); return q.top < H * .62 && q.bottom > H * .42; }
     function descarga(c, pie) {                                                                      // el botón de descarga más cercano al centro de la pantalla, en px del lienzo
         var mejor = null, dm = 1e9; recursos.querySelectorAll('a[href*="/Downloads/"]').forEach(function (e) { var q = e.getBoundingClientRect(), y = q.top + q.height / 2, k = Math.abs(y - H * .5); if (y > 80 && y < H - 110 && k < dm) { dm = k; mejor = q; } });
         return mejor && { x: mejor.left + mejor.width / 2 - (c.left + c.width / 2 - largo / 2), y: mejor.top + mejor.height / 2 - (pie + escala * PIE - alto) };
     }
-    // Si el equipo no lo mueve con fluidez: primero menos resolución; si no alcanza, imagen fija.
-    function vigilar(dt) {
-        if (forzar || dt > .4) return; if (++n <= 12) return; suma += dt; if (n < 60) return;
-        var medio = suma / 48; suma = 0; n = 0; if (medio < .046) return;
-        if (dpr > 1) { dpr = 1; cambia = true; } else if (++avisos > 1) apagar();
+    // Si la pantalla no va fluida: menos resolución y luego menos cuadros. Mide lo que tarda la pantalla, no los cuadros que él se salta para ahorrar batería.
+    // Solo si aun así el equipo casi no responde (menos de 7 cuadros por segundo, varias veces seguidas) deja el 3D, y su imagen sigue moviéndose.
+    function vigilar(late) {
+        if (forzar || ++n <= 12) return; suma += late; if (n < 60) return;
+        var medio = suma / 48; suma = 0; n = 0; if (medio < .046) { avisos = 0; return; }
+        if (dpr > 1) { dpr = dpr0 = Math.max(1, dpr * .7); cambia = true; } else if (dpr > .75) { dpr = dpr0 = .75; cambia = true; } else if (cada > 15) cada = cada > 20 ? 20 : 15; else if (medio > .15 && ++avisos > 3) apagar();
     }
     window.addEventListener('resize', medir); window.addEventListener('load', medir); if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
 })();

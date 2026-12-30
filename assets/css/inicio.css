@@ -260,8 +260,9 @@ html.sobre-pin { cursor: pointer; }
 .membresias a { display: inline-block; padding: 6px 0; color: var(--texto-2); }
 .membresias span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(212, 175, 55, .6); white-space: nowrap; }
 .membresias a:hover { color: #FFFFFF; }
-.btn-cotizar { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: auto; padding: 16px 20px; border-radius: 999px; font-size: 15.5px; font-weight: 700; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
-.btn-cotizar:focus-visible { outline: 3px solid #0B0904; outline-offset: 3px; }
+.btn-negro { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: auto; padding: 16px 20px; border-radius: 999px; background: #0B0904; color: var(--oro-luz); font-size: 15.5px; font-weight: 700; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
+.btn-negro:hover { background: #FFFFFF; color: #0B0904; }
+.btn-negro:focus-visible { outline: 3px solid #0B0904; outline-offset: 3px; }
 
 /* El Oro de la Semana */
 .oro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 48px; align-items: center; }

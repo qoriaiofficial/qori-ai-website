@@ -1,0 +1,6 @@
+{%- comment -%} srcset de una foto de Noticias: su versión liviana (tools/fotos/fotos.py) si existe; si no, nada, y se usa la original. Recibe image y sizes. {%- endcomment -%}
+{%- assign f_nombre = include.image | split: "/" | last | split: "." | first -%}
+{%- assign f_ruta = "/assets/img/noticias/" | append: f_nombre -%}
+{%- assign f_prueba = f_ruta | append: "-1050.webp" -%}
+{%- assign f_hay = site.static_files | where: "path", f_prueba | first -%}
+{%- if f_hay %} srcset="{{ f_ruta }}-1050.webp 1050w, {{ include.image }} 1400w" sizes="{{ include.sizes }}"{% endif -%}

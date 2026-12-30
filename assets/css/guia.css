@@ -5,6 +5,11 @@
 .guia::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: -7px; height: 20px; border-radius: 50%; background: radial-gradient(closest-side, rgba(8, 6, 3, .62), rgba(8, 6, 3, 0)); }
 .guia-cuerpo { position: relative; transform-origin: 50% 100%; }
 .guia-vista { display: block; width: 100%; height: auto; }
+/* Mientras llega el 3D al teléfono, o donde no puede: su imagen respira y se balancea, con los pies quietos en el suelo */
+@media (prefers-reduced-motion: no-preference) {
+    .qori-suave .guia-vista { transform-origin: 50% 97%; animation: respira-qori 5.2s ease-in-out infinite; }
+    @keyframes respira-qori { 0%, 100% { transform: rotate(-1.6deg) scale(1, 1); } 25% { transform: rotate(0deg) scale(1.006, 1.018); } 50% { transform: rotate(1.6deg) scale(1, 1); } 75% { transform: rotate(0deg) scale(1.006, 1.018); } }
+}
 /* En 3D: el lienzo es más grande que la figura para que quepan los brazos; los pies quedan en la misma línea. */
 .escena .guia-3d, .guia-3d { position: absolute; inset: auto; display: block; max-width: none; opacity: 1; transition: none; pointer-events: none; }
 .con-3d .guia-vista, .con-3d::before, .cierre-guia:has(.con-3d)::before { visibility: hidden; }

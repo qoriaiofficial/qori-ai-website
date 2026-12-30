@@ -1,6 +1,22 @@
 # Archivo de "El Oro de la Semana" en /newsletter/ (la más reciente primero).
 # Cada noticia enlaza a su post de /noticias/ (slug = nombre del archivo en _posts sin la fecha).
 # No se incluye la parte "Desde QORI AI" (ofertas) de cada correo.
+- numero: 4
+  fecha: 2027-01-01
+  asunto: "El Oro de la Semana #4 · Interbank apagó sus canales ante un ataque con IA: ¿tu negocio está listo?"
+  noticias:
+    - titulo: "Un ataque con IA obligó a Interbank a apagar sus canales"
+      slug: un-ataque-con-ia-obligo-a-interbank-a-apagar-sus-canales
+    - titulo: "Las empresas peruanas saben qué quieren hacer con la IA, pero no cómo"
+      slug: las-empresas-peruanas-saben-que-quieren-hacer-con-la-ia-pero-no-como
+    - titulo: "Anthropic lanzó Claude Opus 5.6 y Claude Sonnet 5.6"
+      slug: anthropic-lanzo-claude-opus-5-6-y-claude-sonnet-5-6
+    - titulo: "Los bancos ponen reglas a los agentes de IA"
+      slug: los-bancos-ponen-reglas-a-los-agentes-de-ia
+    - titulo: "Qué viene en 2027 para las empresas peruanas"
+      slug: que-viene-en-2027-para-las-empresas-peruanas
+  consejo: 'Protege tu negocio en 2027 en 4 pasos: 1. Activa la verificación en dos pasos en tu WhatsApp Business, tu correo y tu banca. 2. Nunca compartas claves ni códigos con una IA, un bot o un desconocido. 3. Si alguien te pide un pago o un cambio de cuenta "urgente", confírmalo llamando a un número que ya conoces. 4. Ten listo un mensaje para avisar a tus clientes si tu web o tus canales fallan.'
+
 - numero: 3
   fecha: 2026-12-18
   asunto: "La IA ya recomienda marcas en el Perú: ¿aparece la tuya?"

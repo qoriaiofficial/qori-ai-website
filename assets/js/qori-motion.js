@@ -1,26 +1,12 @@
 /* QORI AI motion layer (only on /aprende/, the former homepage). Adds movement only: no layout, copy or image changes.
    Needs gsap.min.js + ScrollTrigger.min.js (3.12.5) loaded before this file.
    Respects prefers-reduced-motion: the page stays exactly as it is today.
-   Desktop: full layer. Phones (<=760px): a light title intro only. */
+   Desktop only: base.html loads it (with GSAP) above 760px. Phones get the light title intro written in base.html. */
 (function () {
   if (!window.gsap || !window.ScrollTrigger) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ---------- PHONES (<=760px): light intro only, no letter splitting, no scroll effects ---------- */
-  if (window.matchMedia && matchMedia('(max-width: 760px)').matches) {
-    var mh = document.getElementById('top');
-    if (!mh) return;
-    var ml = mh.querySelector('.landscape');
-    if (ml) ml.classList.add('qm-kenburns');
-    var mc = function (sel) { return mh.querySelectorAll(sel); };
-    var mt = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.8 } });
-    [mc('.scene-meta > *'), mc('.hero-copy h1'), mc('.hero-copy p'), mc('.hero-copy a'), mc('.hero-footnote')].forEach(function (els, i) {
-      Array.prototype.forEach.call(els, function (e) { e.classList.add('qm-anim'); });
-      mt.from(els, { y: 18, opacity: 0, stagger: 0.08, onComplete: function () { this.targets().forEach(function (e) { gsap.set(e, { clearProps: 'opacity,transform' }); e.classList.remove('qm-anim'); }); } }, 0.15 + i * 0.12);
-    });
-    return;
-  }
   document.documentElement.classList.add('qm-on');
 
   /* Fix: Tailwind's "transition" class animates opacity/transform in CSS. That fights GSAP:
