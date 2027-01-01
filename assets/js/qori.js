@@ -152,10 +152,10 @@
         if (window.ttq) window.ttq.track('Contact');
     });
 
-    // ---- file_download: los recursos gratuitos alojados en /Downloads/ ----
+    // ---- file_download: los recursos gratuitos, en /Downloads/ y los PDF en /assets/uploads/ ----
     // Mismos parámetros que la medición mejorada de GA4, para que los informes sean consistentes.
     document.addEventListener('click', function (e) {
-        var a = e.target.closest('a[href*="qoriaiofficial.github.io/Downloads/"]');
+        var a = e.target.closest('a[href*="qoriaiofficial.github.io/Downloads/"], a[href*="assets/uploads/"][href$=".pdf"]');
         if (!a) return;
         var file = decodeURIComponent(new URL(a.href).pathname.split('/').pop());
         if (typeof window.gtag === 'function') window.gtag('event', 'file_download', {
