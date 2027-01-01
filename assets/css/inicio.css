@@ -234,7 +234,7 @@ html.sobre-pin { cursor: pointer; }
 .anda .lingote::after { animation: respira 3.4s ease-in-out infinite alternate; }
 .anda .brillo b { animation: pasa 6s ease-in-out var(--turno, 0s) infinite backwards; }
 .anda .brillo u { animation: queda 6s ease-in-out var(--turno, 0s) infinite backwards; }
-.lingote:nth-child(2) { --turno: 1.6s; } .lingote:nth-child(3) { --turno: 3.2s; }
+.lingote:nth-child(2) { --turno: 1.6s; } .lingote:nth-child(3) { --turno: 3.2s; } .lingote:nth-child(4) { --turno: 4.4s; }
 @keyframes respira { from { opacity: .4; } to { opacity: 1; } }
 @keyframes pasa { 0% { transform: translateX(-160%) skewX(-18deg); } 25%, 100% { transform: translateX(245%) skewX(-18deg); } }
 @keyframes queda { 0% { transform: skewX(18deg) translateX(88%); } 25%, 100% { transform: skewX(18deg) translateX(-134.75%); } }
@@ -249,11 +249,14 @@ html.sobre-pin { cursor: pointer; }
 }
 .oculta .anda :is(b, u), .oculta .anda .lingote::after { animation-play-state: paused !important; }
 .lingote h3 { font-family: var(--titulos); word-spacing: .025em; font-weight: 500; font-size: clamp(27px, 2.3vw, 32px); line-height: 1.12; letter-spacing: -.01em; }
-.lingote-que { margin-bottom: 28px; font-size: 16.5px; line-height: 1.5; }
+.lingote-que { margin-bottom: 28px; font-size: 16.5px; line-height: 1.45; }
+.lingote-que li { position: relative; padding-left: 18px; }
+.lingote-que li + li { margin-top: 9px; }
+.lingote-que li::before { content: ''; position: absolute; left: 1px; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: #1A1204; }
 .lingote .precio { color: #1A1204; font-weight: 500; margin: 18px 0; padding-bottom: 18px; width: 100%; border-bottom: 1px solid rgba(26, 18, 4, .35); }
 .lingote .precio strong { color: #120C02; font-size: 2.3em; }
-.lingote .precio .junto { margin-right: 0; }
-.lingotes-nota { margin-top: 28px; font-size: 17px; line-height: 1.5; color: #DDD8CC; }
+.lingote .precio strong { margin-left: 0; }
+.lingotes-nota { margin-top: 28px; font-size: 15px; line-height: 1.5; color: #DDD8CC; }
 .membresias { margin-top: 10px; font-size: 15px; line-height: 1.5; }
 .membresias a { display: inline-block; padding: 6px 0; color: var(--texto-2); }
 .membresias span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(212, 175, 55, .6); white-space: nowrap; }
@@ -261,6 +264,15 @@ html.sobre-pin { cursor: pointer; }
 .btn-negro { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: auto; padding: 16px 20px; border-radius: 999px; background: #0B0904; color: var(--oro-luz); font-size: 15.5px; font-weight: 700; line-height: 1.2; transition: background-color .2s ease, color .2s ease; }
 .btn-negro:hover { background: #FFFFFF; color: #0B0904; }
 .btn-negro:focus-visible { outline: 3px solid #0B0904; outline-offset: 3px; }
+/* Web QORI: pago único, una tarjeta a todo el ancho bajo los tres planes mensuales */
+@media (min-width: 1001px) {
+    .lingote-ancha { grid-column: 1 / -1; display: grid; grid-template: auto auto / minmax(0, 1fr) auto minmax(0, 304px); column-gap: 40px; align-items: center; align-content: center; padding: 34px 30px; }
+    .lingote-ancha .lingote-que { margin: 10px 0 0; }
+    .lingote-ancha .lingote-que li { padding-left: 0; } .lingote-ancha .lingote-que li::before { display: none; }
+    .lingote-ancha .precio { grid-area: 1 / 2 / 3 / 3; width: auto; margin: 0; padding: 0; border: 0; text-align: right; }
+    .lingote-ancha .precio strong { display: block; margin: 0 0 4px; }
+    .lingote-ancha .btn-negro { grid-area: 1 / 3 / 3 / 4; margin: 0; }
+}
 
 /* El Oro de la Semana */
 .oro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 48px; align-items: center; }

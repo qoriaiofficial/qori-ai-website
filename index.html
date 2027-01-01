@@ -1,7 +1,7 @@
 ---
 layout: base
 title: Redes, videos y página web hechos con IA, desde el Perú
-description: "Redes, videos y página web hechos con inteligencia artificial, desde el Perú. Lanzamiento desde S/ 1,000 al mes, web desde S/ 2,200. Escríbenos por WhatsApp."
+description: "Redes, videos y página web hechos con inteligencia artificial, desde el Perú. Lanzamiento S/ 990 al mes, web S/ 1,890. Escríbenos por WhatsApp."
 clase_main: inicio
 tailwind_antes: true
 css: [componentes, modales, inicio, guia]
@@ -391,7 +391,8 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
 </section>
 
 {% comment %} ============ SERVICIOS ============ Llega cuando la visita ya sabe quiénes somos y qué hacemos.
-     Cada tarjeta lleva grabado el relieve real de su región.
+     Precios 2027, aprobados por Prime el 31 de diciembre de 2026: si cambian, cambiar también la descripción de esta página
+     (arriba) y los datos para buscadores (_includes/inicio-head.html). Cada tarjeta lleva grabado un relieve real del Perú.
      Cada botón abre WhatsApp con su mensaje; qori.js mide el clic (Meta, Google Analytics y TikTok).
      Las anclas mantienen vivos /#servicios y el enlace antiguo /#planes. {% endcomment %}
 {% assign wa = site.whatsapp | split: "?" | first | append: "?text=Hola%2C%20vengo%20de%20la%20web%20de%20QORI%20AI%20y%20quiero%20cotizar%20" -%}
@@ -402,27 +403,50 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         <div class="lingotes">
             <article class="lingote" style="--curvas: url('/assets/img/curvas-costa.svg')">
                 <h3>Lanzamiento QORI</h3>
-                <p class="precio">desde <strong>S/ 1,000</strong> al mes</p>
-                <p class="lingote-que">12 videos y 4 carruseles al mes, calendario de publicación y reporte mensual. Tu primera entrega llega 7&nbsp;días después de tu pago.</p>
+                <p class="precio"><strong>S/ 990</strong> al mes</p>
+                <ul class="lingote-que">
+                    <li>2 videos y 4 flyers o carruseles por semana</li>
+                    <li>Calendario de publicación y reporte mensual</li>
+                    <li>Tu primera entrega llega 7&nbsp;días después de tu pago</li>
+                    <li>Menos de S/&nbsp;40 por publicación</li>
+                </ul>
                 <a href="{{ wa }}Lanzamiento%20QORI" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Lanzamiento QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
                 <i class="halo"></i><i class="brillo"><b><u></u></b></i>
             </article>
             <article class="lingote" style="--curvas: url('/assets/img/curvas-sierra.svg')">
-                <h3>Web QORI</h3>
-                <p class="precio">desde <strong class="junto">S/ 2,200</strong>, pago&nbsp;único</p>
-                <p class="lingote-que">Web de hasta 5 páginas para tu negocio.</p>
-                <a href="{{ wa }}Web%20QORI" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Web QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
+                <h3>Crecimiento QORI</h3>
+                <p class="precio"><strong>S/ 1,590</strong> al mes</p>
+                <ul class="lingote-que">
+                    <li>4 videos y 4 flyers o carruseles por semana</li>
+                    <li>Estrategia mensual</li>
+                    <li>Creamos u optimizamos tu Instagram y TikTok</li>
+                </ul>
+                <a href="{{ wa }}Crecimiento%20QORI" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Crecimiento QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
                 <i class="halo"></i><i class="brillo"><b><u></u></b></i>
             </article>
             <article class="lingote" style="--curvas: url('/assets/img/curvas-selva.svg')">
                 <h3>Gestión de marketing</h3>
-                <p class="precio">desde <strong>S/ 2,500</strong> al mes</p>
-                <p class="lingote-que">Te contamos qué incluye para tu negocio por WhatsApp.</p>
+                <p class="precio"><strong>S/ 2,190</strong> al mes</p>
+                <ul class="lingote-que">
+                    <li>Publicamos todos los días: 4 videos y 5 flyers o carruseles por semana</li>
+                    <li>Contenido desde cero, sin que tengas que grabar</li>
+                    <li>Campañas que llevan clientes a tu WhatsApp</li>
+                    <li>Anuncios, si los quieres (presupuesto de anuncios aparte)</li>
+                </ul>
                 <a href="{{ wa }}Gesti%C3%B3n%20de%20marketing" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Gestión de marketing">{% include ico-wa.html %}Cotizar por WhatsApp</a>
                 <i class="halo"></i><i class="brillo"><b><u></u></b></i>
             </article>
+            <article class="lingote lingote-ancha" style="--curvas: url('/assets/img/curvas-cierre.svg')">
+                <h3>Web QORI</h3>
+                <p class="precio"><strong>S/ 1,890</strong> pago&nbsp;único, o 2 pagos de S/&nbsp;950</p>
+                <ul class="lingote-que">
+                    <li>Tu web de hasta 5 páginas, pensada para tu negocio</li>
+                </ul>
+                <a href="{{ wa }}Web%20QORI" target="_blank" rel="noopener" class="btn-negro" aria-label="Cotizar por WhatsApp: Web QORI">{% include ico-wa.html %}Cotizar por WhatsApp</a>
+                <i class="halo"></i><i class="brillo"><b><u></u></b></i>
+            </article>
         </div>
-        <p class="lingotes-nota">El precio final depende de tu negocio: te cotizamos por WhatsApp.</p>
+        <p class="lingotes-nota">Sin plazo mínimo: pagas mes a mes.</p>
         <p class="membresias"><a href="/aprende/#membresia">¿Buscas las membresías QORI&nbsp;PLUS y QORI&nbsp;PRO? <span>Míralas aquí</span></a></p>
     </div>
 </section>
