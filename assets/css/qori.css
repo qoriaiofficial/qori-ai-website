@@ -1,8 +1,140 @@
-/* Estilos compartidos de las páginas Jekyll (Noticias, Newsletter).
-   Las reglas de marca están copiadas tal cual del <style> de index.html. */
-        html { scroll-padding-top: 80px; }
+/* QORI AI: estilos compartidos de todas las páginas (base, menú, pie, botón de WhatsApp, newsletter). */
+/* Clash Display para los títulos y Satoshi para todo lo demás. Son los archivos oficiales de Fontshare, sin modificar (la licencia no deja recortarlos: assets/fonts/LICENCIAS.md).
+   Satoshi va un 4 % más grande (sus letras son más bajas que las de la tipografía anterior) y Clash Display un 8 % más chica (son más anchas):
+   así cada texto ocupa lo mismo que antes. */
+@font-face { font-family: 'Satoshi'; src: url('/assets/fonts/Satoshi-Variable.woff2') format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; size-adjust: 104%; }
+@font-face { font-family: 'Clash Display'; src: url('/assets/fonts/ClashDisplay-Variable.woff2') format('woff2'); font-weight: 200 700; font-style: normal; font-display: swap; size-adjust: 92%; }
+
+/* Letras de reserva con las mismas medidas: el texto no salta cuando llega la tipografía. */
+@font-face { font-family: 'Satoshi reserva'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); ascent-override: 102.67%; descent-override: 24.4%; line-gap-override: 10.17%; size-adjust: 102.3%; }
+@font-face { font-family: 'Clash reserva'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); ascent-override: 84.54%; descent-override: 23.75%; line-gap-override: 8.55%; size-adjust: 96.85%; }
+
+/* Base mínima, sin peso: cualquier otra regla le gana. */
+:where(*, *::before, *::after) { box-sizing: border-box; border: 0 solid; }
+:where(html) { line-height: 1.5; -webkit-text-size-adjust: 100%; font-synthesis: none; }
+:where(em, i, cite, address) { font-style: normal; }      /* sin cursivas falsas: lo destacado se marca con color o con peso */
+:where(body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset) { margin: 0; }
+:where(ul, ol) { list-style: none; padding: 0; }
+:where(img, svg, video, canvas) { display: block; }
+:where(a) { color: inherit; text-decoration: none; }
+:where(button, input, select, textarea) { font: inherit; color: inherit; margin: 0; padding: 0; background: none; }
+:where(button) { cursor: pointer; }
+
+:root {
+    --negro: #050505; --carbon: #0D0D0D;
+    --oro: #D4AF37; --oro-luz: #F4D35E;
+    --texto: #FFFFFF; --texto-2: #B8B8B8;
+    --linea: rgba(212, 175, 55, .22);
+    --nav-alto: 96px;
+    --titulos: 'Clash Display', 'Clash reserva', Arial, sans-serif;
+    --letra: 'Satoshi', 'Satoshi reserva', Arial, sans-serif;
+}
+@media (max-width: 767px), (max-height: 540px) { :root { --nav-alto: 64px; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.saltar { position: fixed; left: 12px; top: -60px; z-index: 120; background: var(--oro-luz); color: var(--negro); padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+.saltar:focus { top: 12px; }
+main.interior { padding-top: calc(var(--nav-alto) + 40px); }
+@media (min-width: 768px) { main.interior { padding-top: calc(var(--nav-alto) + 56px); } }
+/* El botón flotante nunca pisa contenido: en escritorio se le reserva el margen derecho. */
+@media (min-width: 1360px) and (max-width: 1500px) { main .max-w-7xl { max-width: 1160px; } }
+
+/* ===== Botones ===== */
+.ico-wa { width: 20px; height: 20px; flex: none; }
+.btn-oro {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 26px; border-radius: 999px;
+    background: var(--oro-luz); color: #0B0904;
+    font-size: 16px; font-weight: 700; line-height: 1.2; text-align: center;
+    transition: background-color .2s ease;
+}
+.btn-oro:hover { background: #FFFFFF; }
+/* En verde de WhatsApp: el botón de la portada, el del cierre y el de las tarjetas de ciudad. Letra e ícono casi negros (blanco sobre este verde no se lee bien). El del menú y los de Servicios conservan su color. */
+.btn-wa, .carta-wa { background: #25D366; color: #0B0B0B; }
+:is(.btn-wa, .carta-wa):is(:hover, :focus-visible) { background: #1EBE5A; color: #0B0B0B; }
+.btn-oro:focus-visible, .nav a:focus-visible, .pie a:focus-visible, .wa-flotante:focus-visible, #nav-toggle:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 4px; }
+
+/* ===== Menú ===== */
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; background: #050505; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.nav-caja { height: var(--nav-alto); max-width: 1320px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
+.marca { display: block; flex: none; margin-right: auto; }
+.marca img { width: auto; height: 80px; }      /* mismas medidas que en la portada anterior: 80 px en escritorio, 48 px en teléfono */
+@media (max-width: 767px), (max-height: 540px) { .marca img { height: 48px; } }
+.menu { display: flex; align-items: center; gap: 24px; }
+.menu a { font-size: 14px; color: #CFCFCF; white-space: nowrap; transition: color .2s ease; }
+.menu a:hover { color: #FFFFFF; }
+.menu a[aria-current="page"] { color: var(--oro-luz); }
+.nav-wa { padding: 11px 18px; font-size: 14px; white-space: nowrap; gap: 8px; }
+.nav-wa .ico-wa { width: 17px; height: 17px; }
+#nav-toggle { display: none; }
+/* Sonido: aro dorado apagado, moneda de oro encendido. El nombre sale debajo con el ratón o el teclado. */
+#sonido { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(212, 175, 55, .55); color: var(--oro-luz); transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+#sonido[hidden], #sonido .si, #sonido[aria-pressed="true"] .no { display: none; }
+#sonido svg { width: 22px; height: 22px; }
+#sonido:hover { box-shadow: inset 0 0 0 1.5px var(--oro-luz); }
+#sonido[aria-pressed="true"] { background: var(--oro-luz); color: #0B0904; box-shadow: 0 0 16px rgba(244, 211, 94, .35); }
+#sonido[aria-pressed="true"] .si { display: block; }
+#sonido:focus-visible { outline: 2px solid var(--oro-luz); outline-offset: 4px; }
+#sonido::before { content: ''; position: absolute; inset: -4px; }
+@media (hover: hover) { #sonido::after { content: attr(aria-label); position: absolute; right: 0; top: calc(100% + 10px); padding: 6px 12px; border-radius: 8px; background: #0B0904; box-shadow: inset 0 0 0 1px rgba(212, 175, 55, .55); color: var(--oro-luz); font-size: 13px; line-height: 1.4; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease; } #sonido:hover::after, #sonido:focus-visible::after { opacity: 1; } }
+@media (min-width: 1160px) and (max-width: 1300px) { .nav-caja { gap: 20px; } .menu { gap: 17px; } .menu a { font-size: 13.5px; } }
+@media (min-width: 1160px) and (max-width: 1230px) { .nav-caja { gap: 16px; } .menu { gap: 12px; } }
+@media (max-width: 767px), (max-height: 540px) { #sonido { width: 38px; height: 38px; } #sonido svg { width: 19px; height: 19px; } }
+@media (max-width: 1159px) {
+    .nav-caja { padding: 0 14px 0 18px; gap: 12px; }
+    #nav-toggle { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; color: #FFFFFF; }
+    #nav-toggle .nav-icon-close, #nav-toggle.open .nav-icon-open { display: none; }
+    #nav-toggle.open .nav-icon-close { display: block; }
+    .menu {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        padding: 8px 20px 24px; background: #0A0906; border-bottom: 1px solid var(--linea);
+        max-height: calc(100vh - var(--nav-alto)); overflow-y: auto;
+    }
+    .menu.open { display: flex; }
+    .menu a { padding: 15px 4px; font-size: 17px; color: #FFFFFF; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+    .menu a:last-child { border-bottom: 0; }
+}
+/* En teléfono el botón verde flotante ya está siempre a la vista: el del menú sobra. */
+@media (max-width: 640px) { .nav-wa { display: none; } }
+
+/* ===== Botón flotante de WhatsApp ===== */
+.wa-flotante {
+    position: fixed; z-index: 46; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #25D366; color: #FFFFFF; box-shadow: 0 6px 22px rgba(0, 0, 0, .55);
+    transition: background-color .2s ease;
+}
+.wa-flotante:hover { background: #1EBE5A; }
+.wa-flotante .ico-wa { width: 34px; height: 34px; }
+/* Franja: por debajo de 1360 px no hay margen libre a la derecha, así que el contenido se funde en
+   negro antes de llegar al botón. El botón nunca queda encima de un texto o de otro botón. */
+.wa-franja { display: none; }
+@media (max-width: 1359px) {
+    .wa-franja {
+        display: block; position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; pointer-events: none;
+        height: calc(92px + env(safe-area-inset-bottom, 0px));
+        background: linear-gradient(to top, var(--negro) calc(72px + env(safe-area-inset-bottom, 0px)), rgba(5, 5, 5, 0));
+    }
+    .wa-flotante { width: 56px; height: 56px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+    .wa-flotante .ico-wa { width: 32px; height: 32px; }
+}
+
+/* ===== Pie ===== */
+.pie { background: #000000; border-top: 1px solid rgba(255, 255, 255, .06); padding: 48px 0 56px; }
+main.interior + .pie { margin-top: 72px; }
+.pie-caja { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.pie-columnas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 44px; }
+.pie-columnas h2 { font-size: 14px; font-weight: 700; color: var(--oro-luz); margin-bottom: 8px; }
+.pie-columnas a { display: block; padding: 7px 0; font-size: 14px; color: var(--texto-2); transition: color .2s ease; }
+.pie-columnas a:hover { color: #FFFFFF; }
+@media (max-width: 1359px) { .pie { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 760px) { .pie-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } .pie-columnas a { padding: 9px 0; } }
+
+        html { scroll-padding-top: calc(var(--nav-alto) + 8px); }
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: var(--letra);
             background-color: #050505;
             color: #FFFFFF;
             overflow-x: hidden;
@@ -32,47 +164,6 @@
                         0 22px 60px -20px rgba(244, 211, 94, 0.35),
                         0 0 40px rgba(244, 211, 94, 0.2);
         }
-
-        #mobile-nav {
-            display: none;
-            position: fixed;
-            top: 65px;
-            right: 16px;
-            width: 220px;
-            z-index: 49;
-            background: rgba(13, 13, 13, 0.96);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(212, 175, 55, 0.28);
-            border-radius: 6px;
-            padding: 8px;
-            box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.8);
-        }
-        #mobile-nav.open { display: flex; flex-direction: column; }
-        #mobile-nav a {
-            display: block;
-            padding: 13px 14px;
-            font-size: 13px;
-            font-weight: 500;
-            color: #B8B8B8;
-            text-decoration: none;
-            border-radius: 4px;
-            transition: color .25s ease, background .25s ease;
-        }
-        #mobile-nav a:hover,
-        #mobile-nav a:focus-visible {
-            color: #FFFFFF;
-            background: rgba(212, 175, 55, 0.10);
-        }
-        #nav-toggle .nav-icon-close { display: none; }
-        #nav-toggle.open .nav-icon-open { display: none; }
-        #nav-toggle.open .nav-icon-close { display: block; }
-        /* Red de seguridad: si se cruza el breakpoint con el menu
-           abierto, el panel no puede quedarse visible en escritorio. */
-        @media (min-width: 1024px) {
-            #mobile-nav { display: none !important; }
-        }
-
 
         .lr-aviso {
             display: flex;
@@ -109,15 +200,38 @@
             .lr-aviso-legal { font-size: 8.5px; }
         }
 
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 40;
-            pointer-events: none;
-            opacity: .028;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.8' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
-        }
+/* Grano de película: apenas se nota y va DETRÁS del contenido, nunca sobre textos ni botones. Lo pone y lo mueve qori.js
+   (sin "reducir movimiento" ni ahorro de datos). Una capa detrás de toda la página y otra entre el mapa de la portada y sus letreros. */
+.grano { position: fixed; inset: -96px; z-index: -1; pointer-events: none; opacity: .055; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.8' d='M0 0h180v180H0z'/%3E%3C/svg%3E") 0 0 / 180px 180px; }
+.escena .grano { position: absolute; z-index: auto; opacity: .04; }
+
+/* Telón de entrada (solo la portada, una vez por sesión): el logo oficial en oro sobre negro se disuelve en la portada en un segundo.
+   Lo enciende el script de inicio-head.html. No espera a nada ni hace esperar a nada: si el logo tarda, no se muestra. */
+.telon { display: none; }
+.telon-va .telon { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; background: #050505; }
+.telon::before { content: ''; grid-area: 1 / 1; width: clamp(420px, 56vw, 760px); aspect-ratio: 1.9; background: radial-gradient(closest-side, rgba(244, 211, 94, .17), rgba(212, 175, 55, .06) 45%, transparent); opacity: 0; }
+.telon > div { grid-area: 1 / 1; position: relative; overflow: hidden; width: clamp(200px, 25vw, 340px); aspect-ratio: 350 / 160; opacity: 0; mix-blend-mode: screen; }      /* como en el menú: el negro del archivo no se ve */
+.telon img { width: 100%; height: 100%; filter: brightness(1.1); }
+.telon i { position: absolute; inset: 2px 0; background: linear-gradient(100deg, transparent 36%, rgba(255, 246, 214, .9) 50%, transparent 64%); mix-blend-mode: overlay; transform: translateX(-100%); }      /* un reflejo que solo enciende el oro */
+.telon-ya .telon { animation: telon .46s cubic-bezier(.5, 0, .3, 1) .56s both; }
+.telon-ya .telon::before, .telon-ya .telon > div { animation: telon-logo 1.02s linear both; }
+.telon-ya .telon i { animation: telon-luz .52s cubic-bezier(.4, 0, .4, 1) .14s both; }
+.telon-fuera .telon { animation: telon .14s linear both; }
+@keyframes telon { to { opacity: 0; } }
+@keyframes telon-logo { 0% { opacity: 0; transform: scale(.94); animation-timing-function: cubic-bezier(.2, .7, .3, 1); } 28% { opacity: 1; transform: none; } 56% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); } 100% { opacity: 0; transform: scale(1.16); } }
+@keyframes telon-luz { to { transform: translateX(100%); } }
+
+/* Paso suave de una página a otra: el menú y el botón de WhatsApp se quedan quietos y el contenido se funde. Los navegadores que no lo conocen cambian de página como siempre. */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: menu; }
+.wa-flotante { view-transition-name: whatsapp; }
+::view-transition-group(menu), ::view-transition-group(whatsapp) { z-index: 2; }
+::view-transition-old(root) { animation: pag-sale .2s ease both; }
+::view-transition-new(root) { animation: pag-llega .36s cubic-bezier(.2, .6, .3, 1) both; }
+@keyframes pag-sale { to { opacity: 0; } }
+@keyframes pag-llega { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
 
 
         .logo-blend {
@@ -137,6 +251,9 @@
             color: #050505;
         }
 
+/* Títulos: Clash Display */
+.titular, .titular.tracking-tight { font-family: var(--titulos); word-spacing: .025em; font-weight: 500; letter-spacing: -.01em; }
+
 /* ===== Nuevo: artículos y newsletter ===== */
 .qori-prose { color: #D6D6D6; font-size: 1rem; line-height: 1.75; }
 .qori-prose p { margin: 0 0 1em; }
@@ -146,6 +263,7 @@
 .qori-prose ol { list-style: decimal; }
 .qori-prose li { margin: .35em 0; }
 .qori-prose strong { color: #FFFFFF; }
+.qori-prose em { color: #FFFFFF; font-weight: 500; }
 .qori-prose h2, .qori-prose h3 { color: #FFFFFF; font-weight: 700; margin: 1.4em 0 .5em; }
 @media (min-width: 768px) { .qori-prose { font-size: 1.0625rem; } }
 
@@ -168,7 +286,7 @@
 
 /* Formularios del newsletter en fondo oscuro */
 .oro-input { background: #0D0D0D; color: #FFFFFF; border: 1px solid rgba(255,255,255,.1); }
-.oro-input::placeholder { color: #6B7280; }
+.oro-input::placeholder { color: #8A92A0; }      /* contraste AA */
 .oro-input:focus { outline: none; border-color: #F4D35E; }
 .oro-btn { background: #F4D35E; color: #050505; }
 .oro-btn:hover { background: #FFFFFF; }

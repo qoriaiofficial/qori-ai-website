@@ -11,7 +11,7 @@ description: "Las noticias de IA que importan, explicadas en simple: qué pasó 
         <div class="md:flex md:items-center md:gap-10">
             <div class="md:flex-1 mb-5 md:mb-0">
                 <span class="text-[11px] font-bold tracking-[.18em] uppercase">Newsletter</span>
-                <h2 class="text-2xl md:text-4xl font-['Playfair_Display'] font-normal mt-1 mb-1">El Oro de la Semana</h2>
+                <h2 class="text-2xl md:text-4xl titular mt-1 mb-1">El Oro de la Semana</h2>
                 <p class="text-sm md:text-base font-medium">Cada viernes, solo lo que vale oro. <a href="/newsletter/" class="underline underline-offset-4">Ver qué incluye</a></p>
             </div>
             <div class="md:flex-1">
@@ -22,7 +22,7 @@ description: "Las noticias de IA que importan, explicadas en simple: qué pasó 
 
     <header class="mb-10 md:mb-14">
         <span class="eyebrow-gold">Noticias</span>
-        <h1 class="text-3xl md:text-6xl font-['Playfair_Display'] font-normal tracking-tight text-white mt-3 mb-4">Noticias de Inteligencia Artificial</h1>
+        <h1 class="text-3xl md:text-6xl titular tracking-tight text-white mt-3 mb-4">Noticias de Inteligencia Artificial</h1>
         <p class="text-text-secondary text-sm md:text-lg max-w-2xl">Lo que pasó en el mundo de la IA y qué significa para tu negocio, explicado en simple.</p>
     </header>
 
@@ -32,7 +32,7 @@ description: "Las noticias de IA que importan, explicadas en simple: qué pasó 
         {%- assign mes = post.date | date: "%-m" | minus: 1 %}
         <a href="{{ post.url | relative_url }}" class="glass-panel group rounded-2xl md:rounded-3xl overflow-hidden flex flex-col hover:border-gold-primary/40 transition">
             {%- if post.image %}
-            <img src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async" class="w-full aspect-[16/9] object-cover border-b border-white/5">
+            <img src="{{ post.image | relative_url }}"{% include foto-noticia.html image=post.image sizes="(min-width: 1024px) 363px, (min-width: 640px) 46vw, calc(100vw - 34px)" %} alt=""{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" class="w-full aspect-[16/9] object-cover border-b border-white/5">
             {%- endif %}
             <div class="p-5 md:p-6 flex flex-col flex-1">
                 {%- if post.etiqueta %}

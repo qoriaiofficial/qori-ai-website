@@ -1,0 +1,699 @@
+---
+layout: base
+title: Aprende inteligencia artificial
+description: "QORI AI: el ecosistema de Inteligencia Artificial del Perú. Aprende, automatiza y crea el futuro con QoriBot: recursos gratuitos, método, cursos y comunidad."
+clase_main: ancho
+css: [aprende-todo]
+js: [componentes, aprende, modales]
+modales: [terminos, reembolsos, checkout, priority]
+motion: true
+precarga: /assets/img/hero-poster-v2
+---
+<!-- La portada que tuvo el sitio hasta diciembre de 2026, completa. Los enlaces antiguos (/#why, /#qoribot,
+     /#method, /#recursos, /#comunidad, /#membresia...) llegan aquí: ver el script al inicio de index.html. -->
+    <!-- En teléfono, las secciones de abajo se preparan de a una, con la primera pantalla ya lista (como en la portada). Con #ancla, al recargar o al volver atrás: todas de una vez. -->
+    <script>(function () {
+        var r = document.documentElement, n = (performance.getEntriesByType('navigation')[0] || {}).type, libre = window.requestIdleCallback || function (f) { setTimeout(f, 60); };
+        if (location.hash || n === 'reload' || n === 'back_forward' || !window.matchMedia('(max-width: 760px)').matches) return;
+        r.classList.add('de-a-una');
+        document.addEventListener('click', function (e) { if (e.target.closest('a[href*="#"], button')) r.classList.remove('de-a-una'); }, true);
+        window.addEventListener('load', function () {
+            var L = [].slice.call(document.querySelectorAll('main > section'));
+            (function sigue() { var x = L.shift(); if (!x) return r.classList.remove('de-a-una'); x.classList.add('lista'); libre(sigue, { timeout: 600 }); })();
+        });
+    })();</script>
+    <!-- SECTION 1: CINEMATIC HERO (INTI Worlds Layout) -->
+    <section id="top" class="inti-scope relative min-h-screen flex flex-col overflow-hidden pt-20">
+        <div class="landscapes" aria-hidden="true">
+            <div class="landscape active" style="background-image: url('/assets/img/hero-poster-v2.jpg');"></div>
+            <!-- Sin src en el HTML: el script al final solo carga el video en escritorio con movimiento
+                 permitido y buena conexion. En movil, movimiento reducido o conexion lenta queda la imagen fija. -->
+            <video class="hero-video" autoplay muted loop playsinline preload="none" data-poster="/assets/img/hero-poster-v2.jpg" aria-hidden="true" tabindex="-1">
+                <source data-src="/assets/video/hero-loop-v2.webm" type="video/webm">
+                <source data-src="/assets/video/hero-loop-v2.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="scene-shade"></div>
+        <div class="grain"></div>
+        
+        <div class="main flex-1 flex flex-col min-h-[660px] relative z-10 px-[4.5%] py-8">
+            <div class="scene-meta flex items-center justify-between">
+                <span class="eyebrow flex items-center gap-2.5 text-[9px] tracking-[2.1px] font-medium">
+                    <span class="live-dot w-1.5 h-1.5 bg-[#D4AF37] rounded-full"></span> EL ECOSISTEMA DE IA DEL PERÚ
+                </span>
+                <span class="coordinates flex gap-2.5 items-center text-[9px] tracking-[1.2px] text-[#B8B8B8af]">12.04° S / 77.03° W</span>
+            </div>
+            
+            <section class="hero flex flex-1 min-h-[407px] relative items-center py-8 pb-10">
+                <div class="hero-copy relative pb-1.5">
+                    <h1 class="titular leading-[1.115] mb-6 text-[clamp(50px,5.1vw,82px)]">El Oro del<br/><em class="text-[#F4D35E]">Conocimiento.</em></h1>
+                    <p class="text-[13px] leading-[1.9] text-[#B8B8B8cf] tracking-[0.1px] mb-7 max-w-[400px]">La inteligencia artificial ya está cambiando cómo trabajamos. En QORI AI te la explicamos en simple y en español: herramientas, guías y lo más importante de la semana para automatizar tareas, crear contenido y tomar mejores decisiones. Para emprendedores, profesionales y empresas del Perú.</p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="#oro-banda" onclick="event.preventDefault(); document.getElementById('oro-banda').scrollIntoView({ behavior: 'smooth' });" class="inline-flex items-center justify-center w-full sm:w-auto !border !border-solid !border-[#F4D35E] !text-[12px] !font-[650] py-[17px] px-[23px] rounded-[3px] transition !bg-[#F4D35E] !text-[#050505] hover:!bg-white hover:!border-white">Empieza gratis</a>
+                        <a href="#membresia" onclick="event.preventDefault(); document.getElementById('membresia').scrollIntoView({ behavior: 'smooth' });" class="inline-flex items-center justify-center w-full sm:w-auto !border !border-solid !border-[#F4D35E] !text-[12px] !font-[650] py-[17px] px-[23px] rounded-[3px] transition !bg-transparent !text-[#F4D35E] hover:!bg-[#F4D35E] hover:!text-[#050505]">Ver planes</a>
+                    </div>
+                    <div class="hero-footnote flex items-center gap-2.5 mt-6 text-[8px] tracking-[1.8px] text-[#B8B8B89c]">
+                        <span class="tiny-diamond w-1 h-1 bg-[#D4AF37] rotate-45"></span> TRES REGIONES. UN SOLO PAÍS.
+                    </div>
+                </div>
+                <div class="region-caption absolute bottom-10 right-2 w-[30%]">
+                    <span class="caption-rule block w-7 h-px bg-[#F4D35E] mb-3"></span>
+                    <span class="text-[8px] tracking-[2.5px] text-[#D4AF37]">EL FUTURO DEL PERÚ</span>
+                    <h2 class="titular text-[22px] my-2 mb-3">Se escribe hoy.</h2>
+                    <div class="caption-dots flex gap-1.5">
+                        <button class="w-4 h-3 relative"><span class="absolute left-0 right-0 h-0.5 bg-white/50 top-2"></span></button>
+                        <button class="w-4 h-3 relative"><span class="absolute left-0 right-0 h-0.5 bg-white/50 top-2"></span></button>
+                        <button class="w-4 h-3 relative selected"><span class="absolute left-0 right-0 h-0.5 bg-[#F4D35E] top-2"></span></button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Banda El Oro de la Semana: mismo formulario de Brevo que #oro-de-la-semana
+         (misma lista, doble opt-in, honeypot). Lo maneja /assets/js/qori.js. -->
+    <section id="oro-banda" aria-label="Newsletter El Oro de la Semana" class="bg-black border-y border-gold-primary/70 px-4 md:px-8 py-5 md:py-6">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+            <p class="text-sm md:text-base text-text-secondary text-center lg:text-left lg:flex-1"><span class="titular font-semibold text-gold-highlight tracking-wide">El Oro de la Semana</span> · Lo más importante de la IA y la tecnología, cada viernes en tu correo. Gratis.</p>
+            <form class="oro-form flex flex-col sm:flex-row sm:flex-wrap gap-3 w-full lg:w-auto lg:flex-1 lg:max-w-md" method="post" data-endpoint="https://d9968807.sibforms.com/serve/MUIFAHTD7AOP46mdHNhl5pkmffieZVgMOpLhPbPvAR1pTQGS9W2hP9GyUc_5UoT5xntNUrHr-gYPlfuMEq3KTzhL3WPoaKP7EgcJ0zutoJg0iNeRS2YO2mjK6bz_CmzbVVJ6pyJh7sfQr-KBZBixkRaP9bcT152sBqn2hM6SCR0DCxq-Ir246SgLwnEG8bKyj0pcPTiGJS9UZOLaew==" data-placement="inicio_banda">
+                <label class="sr-only" for="oro-email-banda">Tu correo</label>
+                <input id="oro-email-banda" type="email" name="EMAIL" required autocomplete="email" placeholder="Ingresa tu correo" class="flex-1 min-w-0 bg-bg-secondary border border-white/10 px-5 py-3 rounded-full text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-highlight transition">
+                <button type="submit" class="bg-gold-highlight text-black px-6 py-3 rounded-full font-semibold text-sm hover:bg-white transition whitespace-nowrap text-center">Suscríbete</button>
+                <input type="text" name="email_address_check" value="" class="input--hidden">
+                <p class="oro-msg empty:hidden w-full text-center lg:text-left text-xs md:text-sm" role="status"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- SECTION 2: MEET QORIBOT -->
+    <section id="qoribot" class="relative flex items-center py-20 md:py-32 px-4 md:px-8 overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-ai-blue/5 blur-[150px] rounded-full"></div>
+        
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 md:gap-12 items-center relative z-10 w-full">
+            <div class="lg:col-span-5 reveal">
+                <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-4 block">Tu Guía Oficial</span>
+                <h2 class="text-4xl md:text-7xl titular tracking-tight mb-2 md:mb-4 text-white">Hola, soy <br>QoriBot.</h2>
+                <p class="text-lg md:text-xl text-gold-highlight font-medium mb-4 md:mb-6">Tu guía en el mundo de la Inteligencia Artificial.</p>
+
+                <h3 class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2">Mi Misión</h3>
+                <p class="text-text-secondary text-sm md:text-base font-light leading-relaxed">
+                    Hacer que la Inteligencia Artificial sea fácil, útil y accesible para todos los peruanos. No importa si eres estudiante, profesional, emprendedor o simplemente tienes curiosidad. Aquí aprenderás paso a paso a utilizar la IA para trabajar mejor, crear más y prepararte para el futuro.
+                </p>
+            </div>
+            <div class="lg:col-span-7 reveal">
+                <div class="space-y-4 md:space-y-6 mb-6 md:mb-8">
+                    <div class="glass-panel p-4 md:p-6 rounded-2xl">
+                        <h3 class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-3">¿Qué aprenderás conmigo?</h3>
+                        <ul class="grid grid-cols-2 gap-y-2 gap-x-4 text-text-secondary text-xs md:text-sm font-light">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Inteligencia Artificial</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Automatización</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Creación de contenido</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Productividad</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Negocios</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold-highlight rounded-full"></span> Habilidades del futuro</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel p-4 md:p-6 rounded-2xl">
+                        <h3 class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-3">El Método Qori</h3>
+                        <div class="flex flex-wrap gap-x-4 gap-y-2 text-text-secondary text-xs md:text-sm font-light">
+                            <span>Aprender.</span>
+                            <span>Practica.</span>
+                            <span>Aplica.</span>
+                            <span>Comparte.</span>
+                            <span>Crecer.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 md:gap-4 items-center">
+                    <div class="glass-panel px-4 md:px-6 py-2 md:py-3 rounded-full text-xs md:text-sm flex items-center gap-2 text-auto-green">
+                        <span class="w-2 h-2 bg-auto-green rounded-full"></span> Sistema Activo
+                    </div>
+                    <a href="#qoribot" class="btn-secondary text-xs md:text-sm font-semibold px-4 md:px-6 py-2 md:py-3 rounded-full">
+                        Conoce a QoriBot
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: WHY PERU NEEDS AI -->
+    <section id="why" class="py-20 md:py-32 px-4 md:px-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center mb-12 reveal">
+                <h2 class="text-3xl md:text-6xl titular tracking-tight leading-tight text-white">
+                    El Perú está cambiando. <br><span class="text-ai-blue">¿Estás listo?</span>
+                </h2>
+                <div>
+                    <p class="text-sm md:text-lg text-text-secondary font-light mb-6 md:mb-8">
+                        La Inteligencia Artificial ya está transformando la forma en que aprendemos, trabajamos y emprendemos. <br><br>
+                        QORI AI nace para que ningún peruano se quede atrás. <br><br>
+                        Nuestro objetivo es acercar la IA a estudiantes, profesionales, emprendedores y creadores mediante herramientas prácticas, contenido claro y una comunidad preparada para el futuro.
+                    </p>
+                    <a href="#why" class="btn-secondary inline-block text-xs md:text-base px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold">
+                        Descubre por qué
+                    </a>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-8 md:mt-12">
+                <div class="glass-panel p-4 md:p-8 rounded-2xl md:rounded-3xl reveal">
+                    <h3 class="text-lg md:text-4xl font-black text-gold-primary mb-2">Automatiza</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Muchas tareas repetitivas ya pueden automatizarse con Inteligencia Artificial.</p>
+                </div>
+                <div class="glass-panel p-4 md:p-8 rounded-2xl md:rounded-3xl reveal">
+                    <h3 class="text-xl md:text-4xl font-black text-gold-primary mb-2">Rinde más</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Las herramientas adecuadas te ayudan a ahorrar tiempo y a producir más.</p>
+                </div>
+                <div class="glass-panel p-4 md:p-8 rounded-2xl md:rounded-3xl reveal">
+                    <h3 class="text-2xl md:text-4xl font-black text-gold-primary mb-2">Millones</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Cada vez más personas necesitarán habilidades en IA para destacar en el mundo laboral.</p>
+                </div>
+                <div class="glass-panel p-4 md:p-8 rounded-2xl md:rounded-3xl reveal">
+                    <h3 class="text-3xl md:text-5xl font-black text-gold-primary mb-2">∞</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Las oportunidades para aprender, crear y emprender son ilimitadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE PERU ECOSYSTEM -->
+    <section id="peru" class="py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-10 md:mb-20 reveal">
+                <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-4 block">Nuestro Ecosistema</span>
+                <h2 class="text-3xl md:text-7xl titular tracking-tight mb-2 md:mb-4 text-white">Elige tu mundo</h2>
+                <p class="text-text-secondary max-w-2xl mx-auto text-sm md:text-lg">
+                    La diversidad del Perú conectada a través de la Inteligencia Artificial.
+                </p>
+            </div>
+            
+            <!-- SELECTOR DE REGIONES (layout INTI Worlds; navega a los módulos de abajo) -->
+            <div class="qori-picker mb-8 md:mb-12 reveal">
+                <div class="region-cards">
+                    <a href="#costa" class="region-card region-costa" data-fondo="/assets/img/recorrido/region-costa-800.webp">
+                        <div class="card-shade" aria-hidden="true"></div>
+                        <div class="card-top"><span>Región 01</span></div>
+                        <div class="card-bottom">
+                            <div>
+                                <h3>COSTA</h3>
+                                <span>COSTA DEL PACÍFICO</span>
+                            </div>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                        </div>
+                    </a>
+                    <a href="#sierra" class="region-card region-sierra" data-fondo="/assets/img/recorrido/region-sierra-800.webp">
+                        <div class="card-shade" aria-hidden="true"></div>
+                        <div class="card-top"><span>Región 02</span></div>
+                        <div class="card-bottom">
+                            <div>
+                                <h3>SIERRA</h3>
+                                <span>SIERRA ANDINA</span>
+                            </div>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                        </div>
+                    </a>
+                    <a href="#selva" class="region-card region-selva" data-fondo="/assets/img/aprende/region-selva.webp">
+                        <div class="card-shade" aria-hidden="true"></div>
+                        <div class="card-top"><span>Región 03</span></div>
+                        <div class="card-bottom">
+                            <div>
+                                <h3>SELVA</h3>
+                                <span>SELVA AMAZÓNICA</span>
+                            </div>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="flex flex-col gap-8 md:gap-12 reveal">
+                
+                <!-- COSTA MODULE -->
+                <div id="costa" class="flex flex-col gap-6">
+                    <div class="eco-banner group relative">
+                        <img src="/assets/img/aprende/region-costa.webp" srcset="/assets/img/aprende/region-costa-800.webp 800w, /assets/img/aprende/region-costa.webp 1672w" sizes="(min-width: 768px) 1100px, calc(100vw - 34px)" style="aspect-ratio: 1672 / 941" width="1672" height="941" loading="lazy" decoding="async" alt="Caballitos de totora al amanecer en la costa norte del Perú">
+                    </div>
+                    <div class="glass-panel p-6 md:p-12 rounded-3xl">
+                        <div class="flex flex-col md:flex-row gap-6 md:gap-12">
+                            <div class="md:w-2/5">
+                                <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-3 block">Región 01 · COSTA DEL PACÍFICO</span>
+                                <h2 class="text-3xl md:text-6xl titular tracking-tight text-white mb-2 md:mb-4">COSTA</h2>
+                                <p class="text-base md:text-xl text-gold-highlight font-medium mb-6 md:mb-8 leading-tight">Donde la creatividad, la tecnología y los negocios se encuentran.</p>
+                                <a href="#herramientas" class="btn-secondary inline-block text-xs md:text-base px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold">
+                                    Explorar Costa
+                                </a>
+                            </div>
+                            <div class="md:w-3/5">
+                                <p class="text-text-secondary text-sm md:text-lg font-light mb-6 md:mb-8 leading-relaxed">
+                                    Las ciudades costeras impulsan gran parte de la economía del Perú. <br><br>
+                                    Aquí aprenderás a utilizar la Inteligencia Artificial para crear contenido, desarrollar tu marca personal, automatizar tareas, aumentar tu productividad y generar nuevas oportunidades profesionales. <br><br>
+                                    <span class="text-white font-medium">Porque el futuro pertenece a quienes saben crear.</span>
+                                </p>
+                                
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">Automatización</h4>
+                                        <p class="text-text-secondary text-xs font-light">Optimiza tareas repetitivas.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">Creación de Contenido</h4>
+                                        <p class="text-text-secondary text-xs font-light">Texto, imágenes, video y audio con IA.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">Marketing Digital</h4>
+                                        <p class="text-text-secondary text-xs font-light">Redes sociales, publicidad y crecimiento.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">Productividad</h4>
+                                        <p class="text-text-secondary text-xs font-light">Trabaja más rápido con mejores herramientas.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5 sm:col-span-2 lg:col-span-1">
+                                        <h4 class="text-white font-bold text-sm mb-1">Análisis de Datos</h4>
+                                        <p class="text-text-secondary text-xs font-light">Convierte información en decisiones.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex flex-wrap gap-x-4 gap-y-2 text-text-secondary text-xs font-light border-t border-white/5 pt-6 uppercase tracking-wider">
+                                    <span>• IA para Creadores</span>
+                                    <span>• Marca Personal</span>
+                                    <span>• Marketing Digital</span>
+                                    <span>• Productividad</span>
+                                    <span>• Negocios Digitales</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIERRA MODULE -->
+                <div id="sierra" class="flex flex-col gap-6">
+                    <div class="eco-banner group relative">
+                        <img src="/assets/img/aprende/region-sierra.webp" srcset="/assets/img/aprende/region-sierra-800.webp 800w, /assets/img/aprende/region-sierra.webp 1672w" sizes="(min-width: 768px) 1100px, calc(100vw - 34px)" style="aspect-ratio: 1672 / 941" width="1672" height="941" loading="lazy" decoding="async" alt="Cóndor sobre andenes en los Andes">
+                    </div>
+                    <div class="glass-panel p-6 md:p-12 rounded-3xl">
+                        <div class="flex flex-col md:flex-row gap-6 md:gap-12">
+                            <div class="md:w-2/5">
+                                <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-3 block">Región 02 · SIERRA ANDINA</span>
+                                <h2 class="text-3xl md:text-6xl titular tracking-tight text-white mb-2 md:mb-4">SIERRA</h2>
+                                <p class="text-base md:text-xl text-gold-highlight font-medium mb-6 md:mb-8 leading-tight">Donde el conocimiento, la educación y la innovación abren nuevos caminos.</p>
+                                <a href="#method" class="btn-secondary inline-block text-xs md:text-base px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold">
+                                    Explorar Sierra
+                                </a>
+                            </div>
+                            <div class="md:w-3/5">
+                                <p class="text-text-secondary text-sm md:text-lg font-light mb-6 md:mb-8 leading-relaxed">
+                                    Desde nuestras montañas nace el deseo de aprender, superarse y construir un mejor futuro. <br><br>
+                                    En Sierra descubrirás cómo la Inteligencia Artificial puede ayudarte a estudiar mejor, investigar con mayor profundidad, desarrollar nuevas habilidades y prepararte para los trabajos del mañana. <br><br>
+                                    <span class="text-white font-medium">Porque el conocimiento sigue siendo la mayor ventaja.</span>
+                                </p>
+                                
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">Aprendizaje Inteligente</h4>
+                                        <p class="text-text-secondary text-xs font-light">Aprende IA paso a paso.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">Educación con IA</h4>
+                                        <p class="text-text-secondary text-xs font-light">Estudia con mayor eficiencia.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">Investigación</h4>
+                                        <p class="text-text-secondary text-xs font-light">Analiza, resume y comprende mejor.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">Productividad Académica</h4>
+                                        <p class="text-text-secondary text-xs font-light">Organiza tu trabajo y tu tiempo.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5 sm:col-span-2 lg:col-span-1">
+                                        <h4 class="text-white font-bold text-sm mb-1">Pensamiento Crítico</h4>
+                                        <p class="text-text-secondary text-xs font-light">Aprende a usar la IA con criterio.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex flex-wrap gap-x-4 gap-y-2 text-text-secondary text-xs font-light border-t border-white/5 pt-6 uppercase tracking-wider">
+                                    <span>• IA para Estudiantes</span>
+                                    <span>• Aprendizaje Continuo</span>
+                                    <span>• Investigación</span>
+                                    <span>• Productividad</span>
+                                    <span>• Desarrollo Profesional</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SELVA MODULE -->
+                <div id="selva" class="flex flex-col gap-6">
+                    <div class="eco-banner eco-selva group relative">
+                        <img src="/assets/img/aprende/region-selva.webp" width="711" height="632" loading="lazy" decoding="async" alt="Catarata y río en la selva peruana">
+                    </div>
+                    <div class="glass-panel p-6 md:p-12 rounded-3xl">
+                        <div class="flex flex-col md:flex-row gap-6 md:gap-12">
+                            <div class="md:w-2/5">
+                                <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-3 block">Región 03 · SELVA AMAZÓNICA</span>
+                                <h2 class="text-3xl md:text-6xl titular tracking-tight text-white mb-2 md:mb-4">SELVA</h2>
+                                <p class="text-base md:text-xl text-gold-highlight font-medium mb-6 md:mb-8 leading-tight">Donde la innovación, la tecnología y el impacto construyen el futuro.</p>
+                                <a href="#recursos" class="btn-secondary inline-block text-xs md:text-base px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold">
+                                    Explorar Selva
+                                </a>
+                            </div>
+                            <div class="md:w-3/5">
+                                <p class="text-text-secondary text-sm md:text-lg font-light mb-6 md:mb-8 leading-relaxed">
+                                    La selva representa el potencial por descubrir. <br><br>
+                                    Aquí aprenderás a utilizar la Inteligencia Artificial para automatizar procesos, desarrollar soluciones, crear proyectos innovadores y transformar ideas en oportunidades. <br><br>
+                                    <span class="text-white font-medium">Porque el futuro pertenece a quienes se atreven a innovar.</span>
+                                </p>
+                                
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">Automatización Inteligente</h4>
+                                        <p class="text-text-secondary text-xs font-light">Ahorra tiempo y trabaja mejor.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">IA para Emprender</h4>
+                                        <p class="text-text-secondary text-xs font-light">Convierte ideas en proyectos reales.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">Agentes de IA</h4>
+                                        <p class="text-text-secondary text-xs font-light">Automatiza tareas y procesos.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5">
+                                        <h4 class="text-white font-bold text-sm mb-1">Innovación</h4>
+                                        <p class="text-text-secondary text-xs font-light">Descubre las tecnologías del mañana.</p>
+                                    </div>
+                                    <div class="bg-bg-primary p-4 rounded-2xl border border-white/5 sm:col-span-2 lg:col-span-1">
+                                        <h4 class="text-white font-bold text-sm mb-1">Impacto Positivo</h4>
+                                        <p class="text-text-secondary text-xs font-light">Utiliza la IA para mejorar tu comunidad.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex flex-wrap gap-x-4 gap-y-2 text-text-secondary text-xs font-light border-t border-white/5 pt-6 uppercase tracking-wider">
+                                    <span>• IA para Emprendedores</span>
+                                    <span>• Automatización</span>
+                                    <span>• Agentes de IA</span>
+                                    <span>• Innovación</span>
+                                    <span>• Tecnología para el Futuro</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: AI LABORATORY (PREVIEW CARDS) -->
+    <section id="herramientas" class="py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-secondary">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-10 md:mb-20 reveal">
+                <span class="text-xs md:text-sm uppercase tracking-widest text-ai-blue mb-2 md:mb-4 block">Laboratorio de IA</span>
+                <h2 class="text-3xl md:text-6xl titular tracking-tight text-white">Domina las herramientas del mañana</h2>
+            </div>
+            
+            <!-- Grid actualizado para 5 tarjetas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+                <div class="glass-panel p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500 reveal">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">💬</div>
+                    <h3 class="text-base md:text-xl font-bold mb-2 text-white">LLMs</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">ChatGPT, Claude, Gemini, DeepSeek, Qwen. Domina la comunicación con la IA.</p>
+                </div>
+                <div class="glass-panel p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500 reveal">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">🎬</div>
+                    <h3 class="text-base md:text-xl font-bold mb-2 text-white">Video IA</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Sora, Runway, Kling, Veo, Wan. Producción cinematográfica en minutos.</p>
+                </div>
+                <div class="glass-panel p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500 reveal">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">⚡</div>
+                    <h3 class="text-base md:text-xl font-bold mb-2 text-white">Automatización</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Make, Zapier, n8n, APIs. Conecta sistemas y delega lo repetitivo.</p>
+                </div>
+                <div class="glass-panel p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500 reveal">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">🎨</div>
+                    <h3 class="text-base md:text-xl font-bold mb-2 text-white">Contenido</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Canva, CapCut, Jasper. Copywriting, estrategia, marketing digital multiplicado x10.</p>
+                </div>
+                <!-- Nueva 5ta Tarjeta -->
+                <div class="glass-panel p-4 md:p-8 rounded-2xl md:rounded-3xl hover:glow-blue transition-all duration-500 reveal">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-bg-primary border border-white/10 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-xl md:text-2xl">🖼️</div>
+                    <h3 class="text-base md:text-xl font-bold mb-2 text-white">Imágenes</h3>
+                    <p class="text-text-secondary text-xs md:text-sm">Midjourney, Nano Banana, GPT Image. Genera visuales en segundos.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-10 md:mt-16 reveal">
+                <a href="#panorama-ia" class="btn-secondary inline-block text-xs md:text-base px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold">
+                    Ver Herramientas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5.5: PANORAMA COMPLETO DE IA (ACORDEÓN) -->
+    <section id="panorama-ia" class="py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10 md:mb-16 reveal">
+                <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-4 block">Directorio Curado</span>
+                <h2 class="text-3xl md:text-6xl titular tracking-tight text-white mb-4">Panorama Completo de la IA</h2>
+                <p class="text-text-secondary max-w-2xl mx-auto text-sm md:text-lg">
+                    Explora el panorama completo de la IA — actualizado, sin filtro de un solo país, para que elijas la herramienta correcta para lo que necesitas.
+                </p>
+            </div>
+
+            {% include panorama.html %}
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: THE QORI METHOD -->
+    <section id="method" class="py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-secondary">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center mb-10 md:mb-20">
+                <div class="reveal">
+                    <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-4 block">Framework Propietario</span>
+                    <h2 class="text-3xl md:text-6xl titular tracking-tight text-white">El Método QORI AI</h2>
+                </div>
+                <p class="text-sm md:text-lg text-text-secondary font-light reveal">
+                    La Inteligencia Artificial no se domina memorizando prompts. Se domina desarrollando una forma de pensar. <br><br>
+                    El Método QORI AI es un sistema práctico de seis pasos diseñado para ayudarte a aprender, aplicar y aprovechar la IA en tu vida personal y profesional.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+                <div class="glass-panel p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">01</span>
+                    <h4 class="text-sm md:text-base font-bold text-white mb-2">Aprende</h4>
+                    <p class="text-text-secondary text-xs font-light">Comprende los fundamentos de la IA y desarrolla una base sólida.</p>
+                </div>
+                <div class="glass-panel p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">02</span>
+                    <h4 class="text-sm md:text-base font-bold text-white mb-2">Practica</h4>
+                    <p class="text-text-secondary text-xs font-light">Convierte el conocimiento en habilidad mediante ejercicios reales.</p>
+                </div>
+                <div class="glass-panel p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">03</span>
+                    <h4 class="text-sm md:text-base font-bold text-white mb-2">Automatiza</h4>
+                    <p class="text-text-secondary text-xs font-light">Utiliza la IA para ahorrar tiempo y simplificar tareas repetitivas.</p>
+                </div>
+                <div class="glass-panel p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">04</span>
+                    <h4 class="text-sm md:text-base font-bold text-white mb-2">Crea</h4>
+                    <p class="text-text-secondary text-xs font-light">Transforma tus ideas en contenido, proyectos y soluciones.</p>
+                </div>
+                <div class="glass-panel p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">05</span>
+                    <h4 class="text-sm md:text-base font-bold text-white mb-2">Escala</h4>
+                    <p class="text-text-secondary text-xs font-light">Multiplica tu productividad y amplía el impacto de tu trabajo.</p>
+                </div>
+                <div class="glass-panel p-4 md:p-6 rounded-xl md:rounded-2xl text-center reveal hover:border-gold-highlight/30 transition">
+                    <span class="text-gold-primary text-2xl md:text-3xl font-black block mb-2">06</span>
+                    <h4 class="text-sm md:text-base font-bold text-white mb-2">Enseña</h4>
+                    <p class="text-text-secondary text-xs font-light">Comparte tu conocimiento y ayuda a otros a crecer contigo.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-10 md:mt-16 reveal">
+                <a href="#recursos" class="btn-secondary inline-block text-xs md:text-base px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold">
+                    Comenzar Método
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7 & 8: RESOURCES & COURSES -->
+    <section id="recursos" class="py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 md:gap-16">
+            <div class="reveal">
+                <h2 class="text-3xl md:text-4xl titular mb-4 md:mb-6 text-white">Recursos Gratuitos</h2>
+                <div class="glass-panel rounded-2xl md:rounded-3xl p-6 md:p-8">
+                    <ul class="space-y-4 md:space-y-6">
+                        <li class="flex justify-between items-center border-b border-white/5 pb-4">
+                            <div>
+                                <h4 class="font-bold text-base md:text-lg text-white">Biblioteca de Prompts</h4>
+                                <p class="text-xs md:text-sm text-text-secondary">Descarga gratis nuestro eBook con 100 prompts de IA listos para copiar, pegar y ahorrar horas de trabajo. Más de 40 páginas con herramientas prácticas organizadas en 4 categorías.</p>
+                            </div>
+                            <a href="https://qoriaiofficial.github.io/Downloads/100%20Prompts%20v1%20FINAL.pdf" class="text-xs md:text-sm bg-gold-highlight text-black px-3 py-1.5 md:px-4 md:py-2 rounded-full hover:bg-white transition whitespace-nowrap">Descargar Gratis</a>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-4 pt-4">
+                            <div>
+                                <h4 class="font-bold text-base md:text-lg text-white">Playbook Amazon Afiliados</h4>
+                                <p class="text-xs md:text-sm text-text-secondary">Aprende paso a paso cómo construir un negocio de marketing de afiliados con Amazon Associates. Más de 120 páginas con estrategias, plantillas, checklists y un plan operativo para comenzar desde cero.</p>
+                            </div>
+                            <a href="https://qoriaiofficial.github.io/Downloads/Playbook%20Amazon%20Afiliados%20v2%20pdf.pdf" class="text-xs md:text-sm bg-gold-highlight text-black px-3 py-1.5 md:px-4 md:py-2 rounded-full hover:bg-white transition whitespace-nowrap">Descargar Gratis</a>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-4 pt-4">
+                            <div>
+                                <h4 class="font-bold text-base md:text-lg text-white">Wallpaper para Móvil (QORI AI)</h4>
+                                <p class="text-xs md:text-sm text-text-secondary">Lleva a QoriBot contigo a todas partes con este fondo de pantalla exclusivo.</p>
+                            </div>
+                            <a href="https://qoriaiofficial.github.io/Downloads/Explorador%20dorado%20ante%20la%20ciudad%20sumergida...png" download class="text-xs md:text-sm bg-gold-highlight text-black px-3 py-1.5 md:px-4 md:py-2 rounded-full hover:bg-white transition whitespace-nowrap">Descargar Gratis</a>
+                        </li>
+                        <li class="flex justify-between items-center pt-4">
+                            <div>
+                                <h4 class="font-bold text-base md:text-lg text-white">Wallpaper para Escritorio (QORI AI)</h4>
+                                <p class="text-xs md:text-sm text-text-secondary">Dale un toque premium a tu computadora con el fondo oficial de QORI AI.</p>
+                            </div>
+                            <a href="https://qoriaiofficial.github.io/Downloads/Qoribot%20en%20la%20ciudad%20sumergida.png" download class="text-xs md:text-sm bg-gold-highlight text-black px-3 py-1.5 md:px-4 md:py-2 rounded-full hover:bg-white transition whitespace-nowrap">Descargar Gratis</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div id="cursos" class="reveal">
+                <h2 class="text-3xl md:text-4xl titular mb-4 md:mb-6 text-white">Cursos Premium</h2>
+                <div class="glass-panel rounded-2xl md:rounded-3xl p-6 md:p-8 h-full flex flex-col justify-center border-ai-blue/10">
+                    <h3 class="text-xl md:text-2xl font-bold mb-2 text-white">IA para Principiantes</h3>
+                    <p class="text-text-secondary text-sm md:text-base mb-4 md:mb-6">De cero a tu primera automatización en 4 semanas.</p>
+                    <a href="https://qoriaiofficial.github.io/Downloads/qori_metodo_curso_gratuito_1.pdf" download="QORI_Metodo_Curso_Gratuito.pdf" class="text-xs md:text-sm bg-gold-highlight text-black px-4 py-2 md:px-6 md:py-3 rounded-full font-semibold w-fit hover:bg-white transition">
+                        Ver Programa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: MEMBERSHIP / SALES -->
+    <!-- EL ORO DE LA SEMANA: newsletter semanal (misma lista de Brevo).
+         El formulario lo maneja /assets/js/qori.js; no lleva action de sibforms
+         para que el script del formulario de cierre (#newsletter) siga
+         encontrando el suyo con form[action*="sibforms.com"]. -->
+    <section id="oro-de-la-semana" class="py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="text-gold-highlight text-xs md:text-sm font-bold uppercase tracking-widest">Newsletter semanal</span>
+            <h2 class="text-3xl md:text-6xl titular tracking-tight text-white mt-3 mb-4 md:mb-6">El Oro de la Semana</h2>
+            <p class="text-text-secondary text-sm md:text-lg mb-8 md:mb-10">Cada viernes, solo lo que vale oro.</p>
+            <form class="oro-form flex flex-col sm:flex-row sm:flex-wrap gap-3 max-w-lg mx-auto w-full" method="post" data-endpoint="https://d9968807.sibforms.com/serve/MUIFAHTD7AOP46mdHNhl5pkmffieZVgMOpLhPbPvAR1pTQGS9W2hP9GyUc_5UoT5xntNUrHr-gYPlfuMEq3KTzhL3WPoaKP7EgcJ0zutoJg0iNeRS2YO2mjK6bz_CmzbVVJ6pyJh7sfQr-KBZBixkRaP9bcT152sBqn2hM6SCR0DCxq-Ir246SgLwnEG8bKyj0pcPTiGJS9UZOLaew==" data-placement="inicio">
+                <label class="sr-only" for="oro-email-inicio">Tu correo</label>
+                <input id="oro-email-inicio" type="email" name="EMAIL" required autocomplete="email" placeholder="Ingresa tu correo" class="flex-1 bg-bg-secondary border border-white/10 px-4 md:px-6 py-3 md:py-4 rounded-full text-sm md:text-white placeholder-gray-500 focus:outline-none focus:border-gold-highlight transition">
+                <button type="submit" class="bg-gold-highlight text-black px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-sm md:text-base hover:bg-white transition glow-gold whitespace-nowrap text-center">
+                    Suscribirme
+                </button>
+                <input type="text" name="email_address_check" value="" class="input--hidden">
+                <p class="oro-msg empty:hidden w-full text-center text-xs md:text-sm" role="status"></p>
+            </form>
+            <a href="/newsletter/" class="inline-block mt-6 md:mt-8 text-xs md:text-sm text-text-secondary hover:text-gold-highlight underline underline-offset-4 transition">Qué incluye y ediciones anteriores</a>
+        </div>
+    </section>
+
+    <section id="membresia" class="py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-secondary">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-10 md:mb-20 reveal">
+                <span class="text-xs md:text-sm uppercase tracking-widest text-gold-primary mb-2 md:mb-4 block">Planes y Membresía</span>
+                <h2 class="text-3xl md:text-6xl titular tracking-tight text-white">Únete a QORI AI</h2>
+                <p class="text-text-secondary max-w-2xl mx-auto text-sm md:text-lg mt-4 md:mt-6 font-light">
+                    Diseñado para cada etapa de tu camino. Comienza gratis y escala hacia un dominio total de la Inteligencia Artificial.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 reveal">
+                <!-- Card 1: Free -->
+                <div class="glass-panel p-6 md:p-8 rounded-2xl md:rounded-3xl flex flex-col h-full">
+                    <span class="text-auto-green text-xs md:text-sm font-bold uppercase tracking-widest mb-3 md:mb-4">🟢 QORI FREE</span>
+                    <h3 class="text-2xl md:text-3xl font-black text-white mb-3 md:mb-4">GRATIS</h3>
+                    <p class="text-text-secondary text-xs md:text-sm font-light mb-6 md:mb-8 flex-grow">Newsletter, recursos gratuitos, tutoriales, prompts y comunidad.</p>
+                    <a href="#newsletter" class="block text-center text-xs md:text-sm bg-white/10 border border-white/20 text-white px-4 py-2.5 md:px-6 md:py-3 rounded-full font-semibold hover:bg-white/20 transition">Comenzar Gratis</a>
+                </div>
+
+                <!-- Card 2: Plus -->
+                <div class="glass-panel p-6 md:p-8 rounded-2xl md:rounded-3xl flex flex-col h-full border-gold-highlight/30 glow-gold">
+                    <span class="text-gold-highlight text-xs md:text-sm font-bold uppercase tracking-widest mb-3 md:mb-4">🟡 QORI PLUS</span>
+                    <h3 class="text-2xl md:text-3xl font-black text-white mb-3 md:mb-4">Premium</h3>
+                    <p class="text-text-secondary text-xs md:text-sm font-light mb-6 md:mb-8 flex-grow">Cursos completos, automatización, IA para negocios, biblioteca premium de prompts y talleres.</p>
+                    <a href="javascript:void(0)" onclick="openCheckout('plus')" class="block text-center text-xs md:text-sm bg-gold-highlight text-black px-4 py-2.5 md:px-6 md:py-3 rounded-full font-semibold hover:bg-white transition">Conocer Plus</a>
+                </div>
+
+                <!-- Card 3: Pro -->
+                <div class="glass-panel p-6 md:p-8 rounded-2xl md:rounded-3xl flex flex-col h-full">
+                    <span class="text-ai-blue text-xs md:text-sm font-bold uppercase tracking-widest mb-3 md:mb-4">🔵 QORI PRO</span>
+                    <h3 class="text-2xl md:text-3xl font-black text-white mb-3 md:mb-4">Premium</h3>
+                    <ul class="text-text-secondary text-xs md:text-sm font-light mb-6 md:mb-8 flex-grow space-y-2 list-none">
+                        <li>• Soporte prioritario por WhatsApp en horario extendido (8:00 a.m. – 10:00 p.m., hora de Lima)</li>
+                        <li>• Espacios de retroalimentación para tus proyectos</li>
+                        <li>• Sesión grupal mensual en vivo (Q&A)</li>
+                    </ul>
+                    <a href="javascript:void(0)" onclick="openCheckout('pro')" class="block text-center text-xs md:text-sm bg-white/10 border border-white/20 text-white px-4 py-2.5 md:px-6 md:py-3 rounded-full font-semibold hover:bg-white/20 transition">Conocer Pro</a>
+                </div>
+
+                <!-- Card 4: Priority -->
+                <div class="glass-panel p-6 md:p-8 rounded-2xl md:rounded-3xl flex flex-col h-full">
+                    <span class="text-red-500 text-xs md:text-sm font-bold uppercase tracking-widest mb-3 md:mb-4">⚡ QORI PRIORITY</span>
+                    <h3 class="text-2xl md:text-3xl font-black text-white mb-3 md:mb-4">Add-on</h3>
+                    <p class="text-text-secondary text-xs md:text-sm font-light mb-6 md:mb-8 flex-grow">Servicio de revisión acelerada para proyectos, automatizaciones y estrategias con atención prioritaria.</p>
+                    <a href="javascript:void(0)" onclick="openPriority()" class="block text-center text-xs md:text-sm bg-white/10 border border-white/20 text-white px-4 py-2.5 md:px-6 md:py-3 rounded-full font-semibold hover:bg-white/20 transition">Solicitar Priority</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: COMMUNITY -->
+    <section id="comunidad" class="py-20 md:py-32 px-4 md:px-8 border-t border-white/5 bg-bg-primary">
+        <div class="max-w-5xl mx-auto text-center reveal">
+            <h2 class="text-3xl md:text-6xl titular mb-6 md:mb-8 tracking-tight text-white">Únete a la Red</h2>
+            <p class="text-text-secondary text-sm md:text-lg mb-8 md:mb-12 max-w-2xl mx-auto">Sé parte de la primera comunidad QORI AI. Conecta, aprende y crece junto a peruanos que quieren dominar la Inteligencia Artificial.</p>
+            <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-8 md:mb-12">
+                <a href="{{ site.whatsapp }}" target="_blank" rel="noopener" class="glass-panel px-4 md:px-8 py-3 md:py-4 rounded-full hover:bg-white/5 transition flex items-center gap-2 md:gap-3 text-white text-xs md:text-sm">
+                    <span class="text-auto-green">💬</span> WhatsApp
+                </a>
+                <a href="https://www.instagram.com/universo_qori_ia/" target="_blank" class="glass-panel px-4 md:px-8 py-3 md:py-4 rounded-full hover:bg-white/5 transition flex items-center gap-2 md:gap-3 text-white text-xs md:text-sm">
+                    <span>📸</span> Instagram
+                </a>
+                <a href="https://www.youtube.com/channel/UCmLTrqBjfyN7VgADJFnLiog" target="_blank" class="glass-panel px-4 md:px-8 py-3 md:py-4 rounded-full hover:bg-white/5 transition flex items-center gap-2 md:gap-3 text-white text-xs md:text-sm">
+                    <span>▶️</span> YouTube
+                </a>
+                <a href="https://www.tiktok.com/@universo_qori_ia" target="_blank" class="glass-panel px-4 md:px-8 py-3 md:py-4 rounded-full hover:bg-white/5 transition flex items-center gap-2 md:gap-3 text-white text-xs md:text-sm">
+                    <span>🎵</span> TikTok
+                </a>
+            </div>
+            <a href="#newsletter" class="inline-block text-xs md:text-lg bg-gold-highlight text-black px-6 md:px-10 py-3 md:py-4 rounded-full font-semibold hover:bg-white transition glow-gold">
+                Unirme Ahora
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION 11: MASSIVE CLOSING & NEWSLETTER -->
+    <section id="newsletter" class="relative min-h-screen flex flex-col justify-center items-center text-center overflow-hidden py-20 md:py-32 bg-black">
+        <div class="absolute inset-0 z-0">
+            <img src="/assets/img/aprende/fondo-amanecer-peru.webp" width="1822" height="863" loading="lazy" decoding="async" alt="Amanecer en Perú" class="cierre-fondo w-full h-full object-cover">
+            <div class="cierre-velo absolute inset-0"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-4 md:px-6 reveal flex flex-col items-center w-full">
+            <img src="/assets/img/logo-qori-ia-525.webp" alt="QORI AI" width="525" height="240" loading="lazy" class="h-16 md:h-24 lg:h-28 w-auto mb-6 md:mb-10 logo-blend">
+            <h2 class="text-3xl md:text-7xl titular tracking-tight mb-4 md:mb-6 leading-none text-white">
+                El futuro del Perú <br>se escribe hoy.
+            </h2>
+            <p class="text-sm md:text-xl text-text-secondary font-light mb-8 md:mb-10 max-w-2xl mx-auto">
+                QORI AI es tu pluma. La Inteligencia Artificial es tu tinta. Empieza a construir.
+            </p>
+            
+            <form action="https://d9968807.sibforms.com/serve/MUIFAHTD7AOP46mdHNhl5pkmffieZVgMOpLhPbPvAR1pTQGS9W2hP9GyUc_5UoT5xntNUrHr-gYPlfuMEq3KTzhL3WPoaKP7EgcJ0zutoJg0iNeRS2YO2mjK6bz_CmzbVVJ6pyJh7sfQr-KBZBixkRaP9bcT152sBqn2hM6SCR0DCxq-Ir246SgLwnEG8bKyj0pcPTiGJS9UZOLaew==" method="POST" class="flex flex-col sm:flex-row sm:flex-wrap gap-3 max-w-lg mx-auto w-full">
+                <input type="email" name="EMAIL" required placeholder="Ingresa tu correo" class="flex-1 bg-bg-secondary border border-white/10 px-4 md:px-6 py-3 md:py-4 rounded-full text-sm md:text-white placeholder-gray-500 focus:outline-none focus:border-gold-highlight transition">
+                <button type="submit" class="bg-gold-highlight text-black px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-sm md:text-base hover:bg-white transition glow-gold whitespace-nowrap text-center">
+                    Suscribirme
+                </button>
+                <input type="text" name="email_address_check" value="" class="input--hidden">
+                <p id="newsletter-msg" role="status" class="empty:hidden w-full text-center text-xs md:text-sm"></p>
+            </form>
+        </div>
+    </section>

@@ -1,4 +1,4 @@
-/* QORI AI motion layer: homepage only */
+/* QORI AI motion layer: only on /aprende/, the former homepage */
 #qm-progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:60;background:linear-gradient(90deg,#8a6a2a,#F4D35E);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .qm-on nav{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .qm-on nav.qm-hide{transform:translateY(-105%)}

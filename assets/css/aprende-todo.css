@@ -1,0 +1,6 @@
+---
+---
+/* Las tres hojas de /aprende/ en un solo pedido, en su orden de siempre. Se arma sola al publicar: edita modales.css, componentes.css o aprende.css, no esta. */
+{% include_relative modales.css %}
+{% include_relative componentes.css %}
+{% include_relative aprende.css %}
