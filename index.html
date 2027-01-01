@@ -331,14 +331,27 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
         </div>
     </section>
 
-{% comment %} ============ RECURSOS GRATUITOS + CURSOS ============ Mismos textos, archivos y enlaces de la portada anterior.
-     qori.js mide cada descarga (file_download en Google Analytics, Download en TikTok). {% endcomment %}
+{% comment %} ============ RECURSOS GRATUITOS ============ Los PDF de 2027 están en /assets/uploads/; los demás, en el repo Downloads.
+     El ancla vacía mantiene vivo el enlace antiguo /#cursos. qori.js mide cada descarga (file_download en Google Analytics, Download en TikTok). {% endcomment %}
 <section id="recursos" class="medio medio-recursos border-t border-white/5" aria-labelledby="t-recursos">
     {% include relieve.html %}
+    <span id="cursos" class="ancla"></span>
     <div class="max-w-7xl mx-auto recursos">
         <div>
             <h2 id="t-recursos" class="titulo">Recursos Gratuitos</h2>
             <ul class="descargas glass-panel qm-card">
+                <li>
+                    <div><h3>Revisa tu Instagram en 10 puntos</h3><p>Autoevaluación gratuita: en 10 minutos sabes si tu Instagram está ayudando a vender. 4 páginas con checklist y resultado.</p></div>
+                    <a href="/assets/uploads/QORI_AI_Revisa_tu_Instagram_en_10_puntos.pdf" class="btn-oro">Descargar Gratis</a>
+                </li>
+                <li>
+                    <div><h3>30 ideas de publicaciones para tu negocio</h3><p>Un mes completo de contenido para restaurantes, tiendas, consultorios y negocios de servicios. 5 páginas listas para usar.</p></div>
+                    <a href="/assets/uploads/QORI_AI_30_ideas_de_publicaciones.pdf" class="btn-oro">Descargar Gratis</a>
+                </li>
+                <li>
+                    <div><h3>¿Tu negocio necesita web?</h3><p>8 preguntas para decidirlo en 5 minutos, más una plantilla de carta digital para restaurantes. 4 páginas.</p></div>
+                    <a href="/assets/uploads/QORI_AI_Tu_negocio_necesita_web.pdf" class="btn-oro">Descargar Gratis</a>
+                </li>
                 <li>
                     <div><h3>Biblioteca de Prompts</h3><p>Descarga gratis nuestro eBook con 100 prompts de IA listos para copiar, pegar y ahorrar horas de trabajo. Más de 40 páginas con herramientas prácticas organizadas en 4 categorías.</p></div>
                     <a href="https://qoriaiofficial.github.io/Downloads/100%20Prompts%20v1%20FINAL.pdf" class="btn-oro">Descargar Gratis</a>
@@ -356,14 +369,6 @@ modales: [manifiesto, terminos, privacidad, cookies, reembolsos, libro]
                     <a href="https://qoriaiofficial.github.io/Downloads/Qoribot%20en%20la%20ciudad%20sumergida.png" download class="btn-oro">Descargar Gratis</a>
                 </li>
             </ul>
-        </div>
-        <div id="cursos">
-            <h2 class="titulo">Cursos Premium</h2>
-            <div class="curso glass-panel qm-card">
-                <h3>IA para Principiantes</h3>
-                <p>De cero a tu primera automatización en 4 semanas.</p>
-                <a href="https://qoriaiofficial.github.io/Downloads/qori_metodo_curso_gratuito_1.pdf" download="QORI_Metodo_Curso_Gratuito.pdf" class="btn-oro">Ver Programa</a>
-            </div>
         </div>
     </div>
 </section>

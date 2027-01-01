@@ -286,7 +286,7 @@
     }
     function medio(e) { if (!e) return false; var q = e.getBoundingClientRect(); return q.top < H * .62 && q.bottom > H * .42; }
     function descarga(c, pie) {                                                                      // el botón de descarga más cercano al centro de la pantalla, en px del lienzo
-        var mejor = null, dm = 1e9; recursos.querySelectorAll('a[href*="/Downloads/"]').forEach(function (e) { var q = e.getBoundingClientRect(), y = q.top + q.height / 2, k = Math.abs(y - H * .5); if (y > 80 && y < H - 110 && k < dm) { dm = k; mejor = q; } });
+        var mejor = null, dm = 1e9; recursos.querySelectorAll('.descargas a').forEach(function (e) { var q = e.getBoundingClientRect(), y = q.top + q.height / 2, k = Math.abs(y - H * .5); if (y > 80 && y < H - 110 && k < dm) { dm = k; mejor = q; } });
         return mejor && { x: mejor.left + mejor.width / 2 - (c.left + c.width / 2 - largo / 2), y: mejor.top + mejor.height / 2 - (pie + escala * PIE - alto) };
     }
     // Si la pantalla no va fluida: menos resolución y luego menos cuadros. Mide lo que tarda la pantalla, no los cuadros que él se salta para ahorrar batería.
