@@ -171,6 +171,11 @@ html.sobre-pin { cursor: pointer; }
 .traza { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
 .traza text { font: inherit; fill: none; stroke: #F4D35E; stroke-width: 1.1; stroke-dasharray: 150; }
 
+/* Por qué QORI AI: ícono de línea, título y una frase. El título conserva la letra de la tarjeta */
+.razon-ico { display: block; margin: 0 0 16px; }
+#por-que p { margin-top: 10px; font-size: 16px; font-weight: 400; line-height: 1.55; color: #DDD8CC; }
+@media (min-width: 768px) { .razon-ico { margin-bottom: 20px; } #por-que p { margin-top: 12px; } }
+
 /* Los títulos de las tarjetas caben en su tarjeta en todos los anchos (tabletas y portátiles chicos incluidos) */
 @media (max-width: 359px) { #why .md\:grid-cols-4 h3 { font-size: 16px; } }
 @media (min-width: 768px) and (max-width: 1023px) {
